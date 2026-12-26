@@ -6,6 +6,7 @@ on:
       - "docs/**"
       - "mkdocs.yml"
       - ".github/workflows/docs-build.yml"
+      - ".github/workflows/loop-auto-engine.yml"
   push:
     branches:
       - main
@@ -13,6 +14,7 @@ on:
       - "docs/**"
       - "mkdocs.yml"
       - ".github/workflows/docs-build.yml"
+      - ".github/workflows/loop-auto-engine.yml"
 
 permissions:
   contents: read
