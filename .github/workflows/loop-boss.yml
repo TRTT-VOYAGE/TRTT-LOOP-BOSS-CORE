@@ -1,0 +1,138 @@
+name: LOOP BOSS — Owner-Gated Draft PR Runner
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: loop-boss-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  draft-pr:
+    name: Prepare one isolated Draft PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Enforce human Owner dispatch gate
+        env:
+          ACTOR: ${{ github.actor }}
+          OWNER_LOGIN: ${{ vars.LOOP_BOSS_OWNER_LOGIN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$OWNER_LOGIN" || "$ACTOR" != "$OWNER_LOGIN" ]]; then
+            echo "BLOCKED: manual run requires LOOP_BOSS_OWNER_LOGIN to match the dispatch actor."
+            exit 1
+          fi
+
+      - name: Checkout the Owner-selected trusted ref
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+
+      - name: Select the first PENDING queue item
+        id: queue
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import re
+          from pathlib import Path
+          path = Path("docs/architecture/TASK-QUEUE.md")
+          if not path.is_file():
+              raise SystemExit("FAIL: TASK-QUEUE.md is missing.")
+          pattern = re.compile(r"^\|\s*(\d{3})\s*\|\s*(.*?)\s*\|\s*(PENDING|DONE|FAIL|NOT TESTED)\s*\|", re.M)
+          rows = [{"id": m.group(1), "title": m.group(2).strip(), "status": m.group(3)} for m in pattern.finditer(path.read_text(encoding="utf-8"))]
+          pending = [row for row in rows if row["status"] == "PENDING"]
+          print(f"pending_count={len(pending)}")
+          if not pending:
+              print("no_work=true")
+              print("job_id=")
+              print("job_title=")
+          else:
+              row = pending[0]
+              print("no_work=false")
+              print(f"job_id={row['id']}")
+              print("job_title=" + row["title"].replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D"))
+          PY
+
+      - name: Report NO WORK and exit
+        if: steps.queue.outputs.no_work == 'true'
+        run: |
+          {
+            echo "## LOOP BOSS report"
+            echo "**NO WORK** — TASK-QUEUE.md contains zero PENDING jobs."
+            echo "No branch, file, commit or PR was created."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create isolated branch, deterministic file and commit
+        if: steps.queue.outputs.no_work != 'true'
+        env:
+          JOB_ID: ${{ steps.queue.outputs.job_id }}
+          JOB_TITLE: ${{ steps.queue.outputs.job_title }}
+          BASE_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ "$JOB_ID" =~ ^[0-9]{3}$ ]]
+          [[ "$BASE_BRANCH" =~ ^[A-Za-z0-9._/-]+$ ]]
+          BRANCH="loop-boss/task-$JOB_ID-run-$GITHUB_RUN_ID"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            echo "FAIL: unique run branch already exists; refusing to reuse it."
+            exit 1
+          fi
+          git switch --create "$BRANCH"
+          mkdir -p "draft-work/$JOB_ID"
+          JOB_TITLE="$JOB_TITLE" JOB_ID="$JOB_ID" python - <<'PY'
+          import os
+          from pathlib import Path
+          job_id = os.environ["JOB_ID"]
+          title = os.environ["JOB_TITLE"]
+          body = (
+              f"# Draft work item {job_id}\n\n"
+              f"**Queue task:** {title}\n\n"
+              "**Status:** Draft scaffold only — NOT TESTED.\n\n"
+              "This file is a deterministic runner proof artifact. It is not production code, "
+              "does not activate a leaf repository, and must be reviewed before any further work.\n"
+          )
+          Path("draft-work", job_id, "README.md").write_text(body, encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "draft-work/$JOB_ID/README.md"
+          git diff --cached --check
+          git commit -m "chore(loop-boss): prepare Draft work item $JOB_ID"
+          git push --set-upstream origin "$BRANCH"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+        id: prepare
+
+      - name: Open Draft PR and verify GitHub read-back
+        if: steps.queue.outputs.no_work != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_BRANCH: ${{ steps.prepare.outputs.branch }}
+          BASE_BRANCH: ${{ github.ref_name }}
+          JOB_ID: ${{ steps.queue.outputs.job_id }}
+          JOB_TITLE: ${{ steps.queue.outputs.job_title }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          gh pr create --repo "$GH_REPO" --base "$BASE_BRANCH" --head "$HEAD_BRANCH" --draft \
+            --title "[LOOP BOSS] $JOB_ID — $JOB_TITLE" \
+            --body "$(printf '%s\n' \
+              "## LOOP BOSS Draft work item" \
+              "- Queue item: $JOB_ID — $JOB_TITLE" \
+              "- Branch: $HEAD_BRANCH" \
+              "- Parent/base: $BASE_BRANCH" \
+              "- Run: $RUN_URL" \
+              "- Scope: deterministic scaffold only; no AI code generation, live leaf write, or merge.")"
+          readback="$(gh pr list --repo "$GH_REPO" --head "$HEAD_BRANCH" --base "$BASE_BRANCH" --state open --json number,url,isDraft)"
+          pr_number="$(jq -r '.[0].number // empty' <<< "$readback")"
+          [[ -n "$pr_number" ]]
+          [[ "$(jq -r '.[0].isDraft' <<< "$readback")" == "true" ]]
+          gh pr view "$pr_number" --repo "$GH_REPO" --json number,url,isDraft,headRefName,headRefOid,changedFiles,additions,deletions,commits > "$RUNNER_TEMP/pr-readback.json"
+          cat "$RUNNER_TEMP/pr-readback.json" >> "$GITHUB_STEP_SUMMARY"
+          echo "Draft PR created and read back: $GH_REPO#$pr_number"
