@@ -7,8 +7,8 @@ on:
     types: [opened, synchronize, reopened, ready_for_review, closed]
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  pull-requests: read
   issues: write
   checks: read
   actions: read
@@ -130,6 +130,34 @@ jobs:
               if (r.data.draft) throw new Error("GitHub did not confirm Ready state.");
               return r.data;
             }
+            async function validateChild(pr) {
+              const body = pr.body || "";
+              const match = body.match(/Parent-Loop:\\s*#(\\d+)/i);
+              if (!match || pr.base.ref !== "main" || !pr.head.ref.startsWith("docs/loop-013-connect-") ||
+                  !body.includes("Claimed-Loop: 013") || !body.includes("Claimed-Files: 1") ||
+                  !pr.title.startsWith("docs(loop-013): record third leaf")) {
+                throw new Error("L013 PR identity/parent/body contract failed.");
+              }
+              const parentNumber = Number(match[1]);
+              const parent = await api.rest.pulls.get({ owner, repo, pull_number: parentNumber });
+              if (!parent.data.merged || !(parent.data.body || "").includes("LOOP-ENGINE-START: L012") ||
+                  !/Parent-Loop:\\s*#748\\b/i.test(parent.data.body || "") ||
+                  parent.data.user.login !== pr.user.login) {
+                throw new Error("L013 parent is not the merged L012 engine PR or author lineage mismatches.");
+              }
+              const files = await api.paginate(api.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
+              if (files.length !== 1 || !files[0].filename.startsWith("docs/spider-web/records/")) {
+                throw new Error("L013 must contain exactly one Spider Web evidence record file.");
+              }
+              const all = await api.paginate(api.rest.pulls.list, { owner, repo, state: "all", per_page: 100 });
+              const siblings = all.filter(x => (x.body || "").includes("Claimed-Loop: 013") &&
+                new RegExp("Parent-Loop:\\\\s*#" + parentNumber + "\\\\b", "i").test(x.body || ""));
+              if (siblings.length !== 1 || siblings[0].number !== pr.number) {
+                throw new Error("One-shot cap violation: expected exactly one L013 child PR for this parent.");
+              }
+              return parent.data;
+            }
+
             async function finishChild(pr) {
               const m = await mother();
               if (!pr.merged || !pr.merge_commit_sha) throw new Error("L013 merge proof is incomplete.");
@@ -146,6 +174,7 @@ jobs:
               await comment("## LOOP L013 — MERGED\n\nPR #" + pr.number + " merged at the exact verified head. Merge SHA: " + pr.merge_commit_sha + ". All five required gates passed. Mother #744 updated. One-child cap reached. STOP — L014 was not started.");
             }
 
+            try {
             if (context.eventName === "push") {
               const sha = context.sha;
               const closed = await api.paginate(api.rest.pulls.list, { owner, repo, state: "closed", per_page: 100 });
@@ -292,6 +321,7 @@ jobs:
             if (context.eventName === "pull_request") {
               const pr = context.payload.pull_request;
               if (!(pr.body || "").includes("Claimed-Loop: 013")) return;
+              await validateChild(pr);
               if (context.payload.action === "closed") {
                 if (pr.merged) {
                   const r = await api.rest.pulls.get({ owner, repo, pull_number: pr.number });
@@ -325,4 +355,12 @@ jobs:
                 throw new Error("Post-merge read-back failed; Mother ledger not advanced.");
               }
               await finishChild(after.data);
+            }
+            } catch (error) {
+              try {
+                await comment("## LOOP AUTO ENGINE — ERROR / STOP\\n\\n" + String(error.message || error) + "\\n\\nNo bypass or further child loop was performed.");
+              } catch (commentError) {
+                core.warning("Could not post Mother #744 error comment: " + String(commentError));
+              }
+              core.setFailed(String(error.message || error));
             }
