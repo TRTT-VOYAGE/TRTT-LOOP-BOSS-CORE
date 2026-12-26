@@ -132,7 +132,7 @@ jobs:
             }
             async function validateChild(pr) {
               const body = pr.body || "";
-              const match = body.match(/Parent-Loop:\\s*#(\\d+)/i);
+              const match = body.match(/Parent-Loop:\s*#(\d+)/i);
               if (!match || pr.base.ref !== "main" || !pr.head.ref.startsWith("docs/loop-013-connect-") ||
                   !body.includes("Claimed-Loop: 013") || !body.includes("Claimed-Files: 1") ||
                   !pr.title.startsWith("docs(loop-013): record third leaf")) {
@@ -145,7 +145,6 @@ jobs:
                 throw new Error("L013 parent is not the merged L012 engine PR.");
               }
               await waitFive(parent.data.head.sha);
-              }
               const files = await api.paginate(api.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
               if (files.length !== 1 || !files[0].filename.startsWith("docs/spider-web/records/")) {
                 throw new Error("L013 must contain exactly one Spider Web evidence record file.");
