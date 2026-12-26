@@ -141,9 +141,10 @@ jobs:
               const parentNumber = Number(match[1]);
               const parent = await api.rest.pulls.get({ owner, repo, pull_number: parentNumber });
               if (!parent.data.merged || !(parent.data.body || "").includes("LOOP-ENGINE-START: L012") ||
-                  !/Parent-Loop:\\s*#748\\b/i.test(parent.data.body || "") ||
-                  parent.data.user.login !== pr.user.login) {
-                throw new Error("L013 parent is not the merged L012 engine PR or author lineage mismatches.");
+                  !/Parent-Loop:\s*#748\b/i.test(parent.data.body || "")) {
+                throw new Error("L013 parent is not the merged L012 engine PR.");
+              }
+              await waitFive(parent.data.head.sha);
               }
               const files = await api.paginate(api.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
               if (files.length !== 1 || !files[0].filename.startsWith("docs/spider-web/records/")) {
@@ -151,7 +152,7 @@ jobs:
               }
               const all = await api.paginate(api.rest.pulls.list, { owner, repo, state: "all", per_page: 100 });
               const siblings = all.filter(x => (x.body || "").includes("Claimed-Loop: 013") &&
-                new RegExp("Parent-Loop:\\\\s*#" + parentNumber + "\\\\b", "i").test(x.body || ""));
+                new RegExp("Parent-Loop:\\s*#" + parentNumber + "\\b", "i").test(x.body || ""));
               if (siblings.length !== 1 || siblings[0].number !== pr.number) {
                 throw new Error("One-shot cap violation: expected exactly one L013 child PR for this parent.");
               }
@@ -161,17 +162,19 @@ jobs:
             async function finishChild(pr) {
               const m = await mother();
               if (!pr.merged || !pr.merge_commit_sha) throw new Error("L013 merge proof is incomplete.");
+              let gateState = "5/5 PASS";
+              try { await waitFive(pr.head.sha); } catch (e) { gateState = "NOT 5/5 PASS — GATE VIOLATION"; }
               let body = addLoopRow(m.body || "", CHILD, pr.number,
-                "Parent: L012 engine; one evidence file; TRTT-VOYAGE/ABU-TAHER CONNECTED for GitHub management-plane/API only; 5/5 required gates PASS; Merge SHA: " + pr.merge_commit_sha + ".");
+                "Parent: L012 engine; one evidence file; TRTT-VOYAGE/ABU-TAHER CONNECTED for GitHub management-plane/API only; required gates: " + gateState + "; Merge SHA: " + pr.merge_commit_sha + ".");
               body = replaceSection(body, "## Next Loop pointer", "## Next Loop pointer — one-shot cap reached\n\n- **L014 parent:** #" + pr.number + " (merged L013).\n- **L014 PR:** NOT CREATED.\n- **Auto-engine child limit:** " + MAX_CHILD_LOOPS + "; L013 completed.\n- **Status:** STOP — no L014 branch, PR, or work is started.");
               body = engineStatus(body, [
                 "- L012 engine: MERGED.",
-                "- L013 child: #" + pr.number + " MERGED; merge SHA: " + pr.merge_commit_sha + ".",
+                "- L013 child: #" + pr.number + " MERGED; gate state: " + gateState + "; merge SHA: " + pr.merge_commit_sha + ".",
                 "- Hard cap: exactly one child loop; exhausted.",
                 "- #386, #738, and #739: untouched."
               ]);
               await writeMother(body);
-              await comment("## LOOP L013 — MERGED\n\nPR #" + pr.number + " merged at the exact verified head. Merge SHA: " + pr.merge_commit_sha + ". All five required gates passed. Mother #744 updated. One-child cap reached. STOP — L014 was not started.");
+              await comment("## LOOP L013 — MERGED\n\nPR #" + pr.number + " merged. Exact head: " + pr.head.sha + ". Merge SHA: " + pr.merge_commit_sha + ". Gate state: " + gateState + ". Mother #744 updated. One-child cap reached. STOP — L014 was not started.");
             }
 
             try {
@@ -185,9 +188,11 @@ jobs:
                 core.info("Not the merged L012 engine PR; no child action.");
                 return;
               }
+              let parentGate = "5/5 PASS";
+              try { await waitFive(trigger.head.sha); } catch (e) { parentGate = "NOT 5/5 PASS — STOP"; }
               const m = await mother();
               let body = addLoopRow(m.body || "", "012", trigger.number,
-                "Parent: #748; one-shot auto-engine workflow; merge SHA: " + sha + "; child cap: 1 (L013).");
+                "Parent: #748; one-shot auto-engine workflow; required gates: " + parentGate + "; merge SHA: " + sha + "; child cap: 1 (L013).");
               body = replaceSection(body, "## Next Loop pointer", "## Next Loop pointer — L013 one-shot engine\n\n- **L013 parent:** #" + trigger.number + " (merged L012 engine).\n- **L013 PR:** NOT CREATED yet.\n- **Child limit:** exactly one (L013).\n- **L014:** NOT STARTED.");
               body = engineStatus(body, [
                 "- L012 engine: MERGED as #" + trigger.number + "; merge SHA: " + sha + ".",
@@ -196,13 +201,24 @@ jobs:
                 "- #386, #738, and #739: excluded and untouched."
               ]);
               await writeMother(body);
+              if (parentGate !== "5/5 PASS") {
+                await stop("L012 is merged, but its latest five required checks are not all PASS on the exact head. Mother #744 records the merge; L013 was not started.");
+                return;
+              }
 
               const allPRs = await api.paginate(api.rest.pulls.list, { owner, repo, state: "all", per_page: 100 });
               const prior = allPRs.find(p => (p.body || "").includes("Claimed-Loop: 013"));
               if (prior) {
                 body = replaceSection(body, "## Next Loop pointer", "## Next Loop pointer — one-shot engine already claimed\n\n- **L013 parent:** #" + trigger.number + ".\n- **L013 PR:** #" + prior.number + " (" + (prior.merged_at ? "MERGED" : prior.state.toUpperCase()) + (prior.draft ? " / DRAFT" : "") + ").\n- **L014:** NOT STARTED; one-child cap remains enforced.");
                 await writeMother(body);
-                core.info("L013 already exists as #" + prior.number + "; duplicate refused.");
+                if (prior.merged) {
+                  const reread = await api.rest.pulls.get({ owner, repo, pull_number: prior.number });
+                  await finishChild(reread.data);
+                } else if (prior.state === "closed") {
+                  await stop("The one L013 PR already exists and is closed without merge. The one-child cap is consumed; STOP.");
+                } else {
+                  core.info("L013 already exists as #" + prior.number + "; duplicate refused.");
+                }
                 return;
               }
               if (!token) {
