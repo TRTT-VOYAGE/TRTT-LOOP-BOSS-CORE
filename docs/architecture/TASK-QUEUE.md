@@ -6,10 +6,10 @@
 
 | ID | Job | Status | Evidence |
 |---|---|---|---|
-| 001 | Verify one Owner-started manual hand-off: select one PENDING row, create one isolated scaffold branch, and open/read back one Draft PR | NOT TESTED | [Runbook](LOOP-BOSS-RUNBOOK.md) · [Workflow](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/.github/workflows/loop-boss.yml) |
-| 002 | Verify by workflow configuration that execution is manual-only and no scheduled/cron trigger exists | NOT TESTED | [Workflow](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/.github/workflows/loop-boss.yml) |
-| 003 | Verify the manual Owner gate with LOOP_BOSS_OWNER_LOGIN configured | NOT TESTED | [Runbook](LOOP-BOSS-RUNBOOK.md) · [Workflow](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/.github/workflows/loop-boss.yml) |
-| 004 | Verify that pull-request events alone do not start this workflow | NOT TESTED | [Workflow](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/.github/workflows/loop-boss.yml) |
+| 001 | Verify one Owner-started manual hand-off: select one PENDING row, create one isolated scaffold branch, and open/read back one Draft PR | NOT TESTED | [Runbook](LOOP-BOSS-RUNBOOK.md) · [Workflow](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/auto-machine-by-pull-request-20261226/.github/workflows/loop-boss.yml) |
+| 002 | Verify by workflow configuration that execution is manual-only and no scheduled/cron trigger exists | NOT TESTED | [Workflow](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/auto-machine-by-pull-request-20261226/.github/workflows/loop-boss.yml) |
+| 003 | Verify the manual Owner gate with LOOP_BOSS_OWNER_LOGIN configured | NOT TESTED | [Runbook](LOOP-BOSS-RUNBOOK.md) · [Workflow](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/auto-machine-by-pull-request-20261226/.github/workflows/loop-boss.yml) |
+| 004 | Verify that pull-request events alone do not start this workflow | NOT TESTED | [Workflow](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/auto-machine-by-pull-request-20261226/.github/workflows/loop-boss.yml) |
 | 005 | Verify NO WORK summary and no branch/PR creation when no PENDING jobs remain | NOT TESTED | [Runbook](LOOP-BOSS-RUNBOOK.md) |
 | 006 | Verify the Draft PR read-back metadata in the Actions run summary against GitHub | NOT TESTED | [Runbook](LOOP-BOSS-RUNBOOK.md) |
 
