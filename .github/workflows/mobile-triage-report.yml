@@ -65,16 +65,22 @@ jobs:
                 risk === 'MEDIUM' ? 'MEDIUM — expanded review recommended' :
                 'LOW — routine review still required';
 
-              summary.addTable([
+              // GitHub Actions job-summary table cells require string data.
+              // Convert every value explicitly so numeric API fields cannot render as blank cells.
+              const tableRows = [
                 [{data: 'Field', header: true}, {data: 'Result', header: true}],
-                ['PR', '#' + pr.number],
-                ['Risk', riskLabel],
-                ['Files changed', files.length],
-                ['Additions', additions],
-                ['Deletions', deletions],
-                ['Changed lines (additions + deletions)', changedLines],
-                ['Base → head', (pr.base && pr.base.ref || 'unknown') + ' → ' + (pr.head && pr.head.ref || 'unknown')]
-              ]);
+                [{data: 'PR'}, {data: String('#' + pr.number)}],
+                [{data: 'Risk'}, {data: String(riskLabel)}],
+                [{data: 'Files changed'}, {data: String(files.length)}],
+                [{data: 'Additions'}, {data: String(additions)}],
+                [{data: 'Deletions'}, {data: String(deletions)}],
+                [{data: 'Changed lines (additions + deletions)'}, {data: String(changedLines)}],
+                [{data: 'Base → head'}, {data: String((pr.base && pr.base.ref || 'unknown') + ' → ' + (pr.head && pr.head.ref || 'unknown'))}]
+              ];
+              if (tableRows.slice(1).some(row => row.some(cell => typeof cell.data !== 'string' || cell.data.length === 0))) {
+                throw new Error('Summary table contains a blank or non-string cell; refusing to publish incomplete metrics.');
+              }
+              summary.addTable(tableRows);
               summary.addHeading('Why this classification', 3);
               summary.addRaw(reasons.map(item => '- ' + item).join('\n') + '\n').addEOL();
               if (highPaths.length) {
@@ -90,6 +96,9 @@ jobs:
             } catch (error) {
               summary.addHeading('Triage unavailable', 3);
               summary.addRaw('GitHub changed-file evidence could not be retrieved. No risk level is asserted; review the PR manually.').addEOL();
+              summary.addHeading('Runtime note', 3);
+              summary.addRaw('This workflow uses actions/github-script@v7, which currently runs on the Node.js 20 action runtime. GitHub has issued a Node.js 20 runtime deprecation warning; this is disclosed here and must be revisited when a compatible supported action/runtime upgrade is available.').addEOL();
+              core.warning('Runtime note: actions/github-script@v7 uses Node.js 20; GitHub has issued a runtime deprecation warning.');
               await summary.write();
               core.warning('Mobile triage could not retrieve changed-file evidence: ' + error.message);
             }
