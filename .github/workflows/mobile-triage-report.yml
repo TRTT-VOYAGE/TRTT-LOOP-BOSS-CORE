@@ -25,6 +25,9 @@ jobs:
             const summary = core.summary;
             summary.addHeading('Mobile PR Triage', 2);
             summary.addRaw('**Report-only:** this workflow does not approve, reject, label, comment on, or block the pull request. Human Owner review remains authoritative.').addEOL();
+            summary.addHeading('Runtime note', 3);
+            summary.addRaw('GitHub reports that actions/github-script@v7 targets Node.js 20; the current runner is forcing it to Node.js 24 because Node.js 20 is deprecated. Keep this warning visible and plan a compatible action upgrade.').addEOL();
+            core.warning('GitHub runtime warning: actions/github-script@v7 targets Node.js 20 and is currently forced to Node.js 24.');
 
             if (!pr || !pr.number) {
               summary.addRaw('PR metadata unavailable; risk classification not produced.').addEOL();
@@ -81,6 +84,16 @@ jobs:
                 throw new Error('Summary table contains a blank or non-string cell; refusing to publish incomplete metrics.');
               }
               summary.addTable(tableRows);
+              core.info('MOBILE_TRIAGE_METRICS ' + JSON.stringify({
+                pr: pr.number,
+                risk,
+                filesChanged: files.length,
+                additions,
+                deletions,
+                changedLines,
+                base: pr.base && pr.base.ref || 'unknown',
+                head: pr.head && pr.head.ref || 'unknown'
+              }));
               summary.addHeading('Why this classification', 3);
               summary.addRaw(reasons.map(item => '- ' + item).join('\n') + '\n').addEOL();
               if (highPaths.length) {
@@ -96,9 +109,6 @@ jobs:
             } catch (error) {
               summary.addHeading('Triage unavailable', 3);
               summary.addRaw('GitHub changed-file evidence could not be retrieved. No risk level is asserted; review the PR manually.').addEOL();
-              summary.addHeading('Runtime note', 3);
-              summary.addRaw('This workflow uses actions/github-script@v7, which currently runs on the Node.js 20 action runtime. GitHub has issued a Node.js 20 runtime deprecation warning; this is disclosed here and must be revisited when a compatible supported action/runtime upgrade is available.').addEOL();
-              core.warning('Runtime note: actions/github-script@v7 uses Node.js 20; GitHub has issued a runtime deprecation warning.');
               await summary.write();
               core.warning('Mobile triage could not retrieve changed-file evidence: ' + error.message);
             }
