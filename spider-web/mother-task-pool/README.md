@@ -20,10 +20,10 @@
 | PR lifecycle | OPENED → REVIEW → TEST → ELIGIBLE FOR OWNER APPROVAL → OWNER-ONLY MERGE |
 | Assistant limit | Stage 4; stop and wait |
 | Mother #682 | OPEN / NEVER MERGE / NEVER CLOSE |
-| Task records | 125; status counts: DONE=36, ACTIVE=0, QUEUED=86, BLOCKED=2, WAITING_FOR_OWNER=1 |
-| Canonical public target set | 104 unique repositories |
+| Task records | 126; status counts: DONE=37, ACTIVE=1, QUEUED=86, BLOCKED=2, WAITING_FOR_OWNER=0 |
+| Canonical public target set | 104 unique non-fork repositories; 436 public identity inventory = 104 non-forks + 332 public fork candidates |
 | Last recorded public inventory | 436 = 104 non-forks + 332 fork candidates (2026-12-24 snapshot) |
-| Owner-stated 386 target | NOT_RECONCILED; DKLP-0122 WAITING_FOR_OWNER |
+| Owner-confirmed public identity denominator | 436 confirmed 2026-12-27; 386 superseded; DKLP-0122 DONE |
 | Event log | 103 records; event 27 is privacy-redacted with its original hash preserved as a chain anchor; records 97–103 use the integrity overlay |
 | Private lane | Separate; never publish private identities or contents |
 
@@ -33,7 +33,7 @@
 
 1. **Integrity governance — WAITING_FOR_OWNER.** Records 97–103 use the explicit overlay and the current validator verifies the effective chain, but no explicit Owner approval for the overlay method is recorded. The overlay has no raw-line SHA-256 anchors, so byte-for-byte source-line immutability is not independently proven.
 2. **Historical privacy audit — BLOCKED.** The current task-pool projection, event 27, and nine public contract/architecture files are redacted. Historical commits/tree/blob contents across 573 enumerated refs and fork content/provenance/licence have not been exhaustively audited. Owner-merged containment PR #701 does not clear historical exposure.
-3. **Inventory scope — WAITING_FOR_OWNER.** The Owner-stated 386 target is not reconciled against the recorded 436 public identities (104 non-forks + 332 fork candidates). DKLP-0122 remains WAITING_FOR_OWNER; do not silently remove 50 repositories.
+3. **Inventory denominator — RESOLVED BY OWNER.** ABU TAHER confirmed 436 public identities as the approved denominator on 2026-12-27. The 2026-12-24 complete paginated snapshot records 104 non-forks + 332 public fork candidates, 436 unique IDs/full_names, 104/104 canonical matches, zero duplicates and zero archived public entries. DKLP-0122 is DONE. Full current-state revalidation and fork content/provenance/licence audit remain separate blockers.
 4. **Shard registry — BLOCKED.** DKLP-0006 records the TheRules shard-index/materialization contract as blocked; candidate paths returned 404. Do not invent placeholder shards.
 5. **Repository-specific gate — BLOCKED.** DKLP-0023 records a visibility/confidentiality conflict. No content inspection may proceed until the Owner resolves it.
 
