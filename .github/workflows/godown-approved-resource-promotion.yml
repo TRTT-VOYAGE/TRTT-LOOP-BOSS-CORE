@@ -73,7 +73,7 @@ jobs:
           git checkout -b "$BRANCH"
 
           git add -- "${EXPECTED_PATHS[@]}"
-          printf '%s\\n' "${EXPECTED_PATHS[@]}" | LC_ALL=C sort > "$RUNNER_TEMP/expected-staged.txt"
+          printf '%s\n' "${EXPECTED_PATHS[@]}" | LC_ALL=C sort > "$RUNNER_TEMP/expected-staged.txt"
           git diff --cached --name-only | LC_ALL=C sort > "$RUNNER_TEMP/actual-staged.txt"
           diff -u "$RUNNER_TEMP/expected-staged.txt" "$RUNNER_TEMP/actual-staged.txt"
           git diff --cached --quiet && { echo "No approved files were staged"; exit 1; }
@@ -114,6 +114,6 @@ jobs:
           BRANCH: ${{ needs.promote-one-resource.outputs.branch }}
           TRANSFER_COMMIT: ${{ needs.promote-one-resource.outputs.transfer_commit }}
         run: |
-          gh pr create --base main --head "$BRANCH" \\
-            --title "feat: promote approved Godown resource $RESOURCE_ID" \\
+          gh pr create --base main --head "$BRANCH" \
+            --title "feat: promote approved Godown resource $RESOURCE_ID" \
             --body "Pinned source commit/blob SHAs, explicit file allowlist, five PASS reviews and Owner approval were validated before copying. The receipt independently verifies destination Git blob IDs and records per-file SHA-256 digests. Review provenance and exact files before merge."
