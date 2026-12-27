@@ -3,7 +3,7 @@
 **Owner:** ABU TAHER  
 **AI engineering partner:** DIAMOND KING  
 **Control record:** [TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682)  
-**Canonical architecture:** [TheRules Master Spider Web + GUP Blueprint](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md)  
+**Canonical architecture:** [TheRules Master Spider Web + GUP Blueprint](https://github.com/TRTT-VOYAGE/TheRules/blob/7a66058ba82e9adc7a7ce6a8625ec81b3703c319/docs/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md)  
 **Status:** PREPARED — AWAITING OWNER MASTER PROMOTION; execution is blocked until the preflight blockers below are resolved.
 
 > **BISMILLAH FIRST. TRUTH ALWAYS. HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
