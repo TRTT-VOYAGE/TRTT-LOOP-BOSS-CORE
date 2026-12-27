@@ -217,3 +217,28 @@ Owner signal `♾️👑🔓🤖` authorized bounded code remediation on the exi
 - Exact-head CI: PENDING for the latest commit.
 - Local test execution: NOT CLAIMED; CI must evaluate the regression suite.
 - Status: ACTIVE / OWNER REVIEW REQUIRED; Mother #682 remains OPEN / DRAFT / UNMERGED.
+
+
+## 11. Remediation code-commit verification — 2026-12-27
+
+This verification applies to the worker/workflow remediation code commit head `2da5f92636664968b315d273ddba4292c180785e` before this ledger-only continuation.
+
+### Exact-head results
+- **8 SUCCESS:** Local Brain Starter CI; LOOP BOSS Structure Validation; Mobile Triage Report (Report Only); DR-DK Independent Code Review Gate; Documentation Build; Loop Lineage; Permanent Mother Task Pool Validation; Godown Resource Transfer Worker CI.
+- **2 SKIPPED:** DR-DK Green Merger Scenario (Owner-Gated); One-Shot Loop Auto Engine — Draft-only verifier.
+- **0 FAILURE; 0 QUEUED; 0 IN_PROGRESS** at final poll.
+- The full Python test job in Local Brain Starter CI completed SUCCESS.
+- Godown Resource Transfer Worker CI completed SUCCESS, including worker compilation, promotion tests, receipt tests, canonical path tests, receipt-worker compilation and CLI help.
+- A first Godown CI attempt failed because the CI workflow itself still referenced nonexistent root-level `scripts/` and `tests/` paths. That workflow was corrected to use `operations/scripts/`, `operations/tests/`, `PYTHONPATH=operations`, and the canonical governance manifest. The corrected exact-head CI run passed. The first failed run is retained as a real failure, not erased or reclassified.
+
+### Run evidence
+- Local Brain Starter CI: [run 52100467656](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52100467656)
+- Godown Resource Transfer Worker CI: [run 52100467646](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52100467646)
+- LOOP BOSS Structure Validation: [run 52100467737](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52100467737)
+- Documentation Build: [run 52100467709](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52100467709)
+- Loop Lineage: [run 52100467671](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52100467671)
+- Mobile Triage Report: [run 52100467629](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52100467629)
+- Independent Code Review Gate: [run 52100467663](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52100467663)
+- Permanent Mother Task Pool Validation: [run 52100467683](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52100467683)
+
+**Interpretation:** This bounded code-remediation slice passed its relevant automated checks at the cited code head. Two owner-gated/draft-only jobs were skipped and are not PASS. The repository remains NOT READY for Master Promotion because the other governance, privacy, inventory, event-integrity, architecture and live-safety blockers remain open. No live workflow or fleet action was run.
