@@ -2,8 +2,8 @@
 
 **Owner:** ABU TAHER  
 **Control repository:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`  
-**Last updated:** 2026-12-27 — after DKLP-0028 final PR/check read-back  
-**Checkpoint status:** PASS — persistent state now reconciled against Owner-merged CORE Bridge #773 and completed DKLP-0028 Child PR #8
+**Last updated:** 2026-12-27 — Bridge Staircase v1.0 Phase A–F checkpoint
+**Checkpoint status:** PARTIAL PASS — CORE, Discovery, CRM and Publishing staircase checks PASS; TheRules RECOVERY; Presentation BLOCKED by unresolved licence preflight
 
 ## 1. Authority and non-negotiable boundaries
 
@@ -142,6 +142,71 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 **Update rule:** replace the current-state sections only with freshly verified evidence; preserve prior Loop rows as history. Never convert NOT TESTED / NOT VERIFIED / BLOCKED into PASS without a named check and read-back proof.
 
 
+## 8. Current Loop — BRIDGE-STAIRCASE-v1.0 (2026-12-27)
+
+**Owner authorization:** Phase A through Phase F execution authorized in the current conversation.  
+**Blueprint:** BRIDGE STAIRCASE v1.0  
+**Cycle state:** Phase A audit PASS; Phase B design PASS; Phase C implementation PARTIAL (5 of 6 Hubs); Phase D validation: 3 Hubs PASS, TheRules RECOVERY, CORE checks PASS; Phase E Mother accounting PASS (comment 8129944579); Phase F report delivered.  
+**CORE Parent / Mother Ledger:** [CORE #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) — OPEN / DRAFT / UNMERGED. CORE Bridge #773 was merged by Owner and is historical only.
+
+### Six-Hub Health Monitor
+
+| Hub | Repository / Bridge | Work location | Health State | Evidence / next action |
+|---|---|---|---|---|
+| CORE | TRTT-LOOP-BOSS-CORE / #773 MERGED | New Child PR #780, Parent #682 | ACTIVE | CORE Child PR #780 current head 18e55f134bbd1b4c7e621720f45b62ae909f0d0e; exact-head runs 52168029192, 52168029177, 52168029152 and 52168029185 SUCCESS; Draft-only verifier 52168029162 SKIPPED. PR OPEN / non-Draft / unmerged; Mother #682 is its direct Parent. |
+| Governance / TheRules | TheRules / #281 OPEN | Existing Bridge branch | RECOVERY | Repository Quality run 52167655144 failed because the changed Markdown lacked the required SVG preview. The fix used the existing SVG. Recovery run 52167881270 then failed on trailing whitespace. Removed trailing whitespace; current PR head is 139b844adfb3a61fa932bc52a856bacf9b8a1091. No workflow run surfaced on this final correction head; Health State remains RECOVERY / re-test NOT VERIFIED. |
+| Discovery | TRTT-LOOP-BOSS-DISCOVERY / #724 OPEN | Existing Bridge branch | PASS | Staircase file read back at current PR head 3f865c532ee757967de81b8ef96faf8953c8e3b0; workflow run 52167885751 SUCCESS. |
+| CRM | TRTT-LOOP-BOSS-CRM / #78 OPEN | Existing Bridge branch | PASS | Staircase file read back at current PR head 2c761c8a39c5596390bd354a4ebb1e9fe2de98a3; workflow run 52167887491 SUCCESS. |
+| Publishing | TRTT-Voyage-Publishing-Website / #266 OPEN | Existing Bridge branch | PASS | At current PR head 5f38e1c97211d871fe45b6f6e9459f98a22da513, five exact-head workflows SUCCESS: 52167892881, 52167892914, 52167892986, 52167892997, 52167892863. V106 protected check 52167892887 SKIPPED (not PASS). No live Blogger publication or production deployment. |
+| Presentation | TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER / #27 OPEN | No write; existing Bridge branch preserved | BLOCKED | No LICENSE, LICENSE.md, LICENSE.txt or COPYING found on inspected main; local preflight/provenance/licence gate not cleared. No file or branch modification. |
+
+### Phase A — Audit
+
+- Read CORE OWNER-LAW.md, CORE LOOP-STATE.md, CORE AGENTS.md, canonical TheRules policy, Mother #682 body and current Operating Playbook.
+- Verified Mother #682 OPEN / DRAFT / UNMERGED at head 29b8df54bfc3ab34e7a35ed0a8e055383c333874.
+- Verified CORE Bridge #773 CLOSED / MERGED by Owner at merge commit 27d5764b7d21fe9e7b2ccc2862b5502fd8b61917.
+- Verified all six target repositories are public, not archived, default branch main, with admin permission for authenticated Owner account.
+- Verified five existing non-CORE Bridge PRs remain OPEN / non-Draft / unmerged.
+- Root AGENTS.md was absent (404) in Discovery and CRM; README and LICENSE were inspected. Presentation has no inspected licence file and remains BLOCKED.
+- Existing historical audit/provenance/privacy blockers remain in force; no restricted Mother ledger, event chain, shard registry or private content was modified.
+
+### Phase B — Design
+
+- Shared six-level Staircase defined: ENTRY → LINEAGE → BOUNDED WORK → VALIDATION → RECOVERY → RETURN.
+- Health State vocabulary fixed to READY / ACTIVE / BLOCKED / RECOVERY / PASS.
+- Cross-repository links are navigation/traceability only; they do not prove Git ancestry, runtime integration or ONBOARDED status.
+
+### Phase C — Implementation
+
+- Added docs/governance/BRIDGE-STAIRCASE.md on existing Bridge branches:
+  - TheRules #281
+  - Discovery #724
+  - CRM #78
+  - Publishing #266
+- Added spider-web/BRIDGE-STAIRCASE.md on CORE feature branch; new Child PR #780 directly parented to Mother #682.
+- Presentation #27 was not changed due unresolved licensing preflight.
+- No new PRs in the five non-CORE Hub repositories; no duplicate Bridge branches.
+
+### Phase D — Validation and Recovery
+
+- Discovery: current head 3f865c532ee757967de81b8ef96faf8953c8e3b0; workflow run #52167885751 SUCCESS; exact branch file read-back completed.
+- CRM: current head 2c761c8a39c5596390bd354a4ebb1e9fe2de98a3; workflow run #52167887491 SUCCESS; exact branch file read-back completed.
+- Publishing: current head 5f38e1c97211d871fe45b47adc6536762711e261; runs #52167892881, #52167892914, #52167892986, #52167892997 and #52167892863 SUCCESS; #52167892887 SKIPPED. No publishing side-effect was initiated.
+- TheRules: run #52167655144 FAIL due missing SVG preview. Fixed by embedding the existing SVG asset at a correct relative path. Recovery run #52167881270 failed on trailing whitespace; final correction commit 139b844adfb3a61fa932bc52a856bacf9b8a1091 has no new workflow result yet.
+- CORE #780: current exact head 18e55f134bbd1b4c7e621720f45b62ae909f0d0e; runs #52168029192, #52168029177, #52168029152 and #52168029185 SUCCESS; #52168029162 SKIPPED. No merge or deployment.
+
+### Phase E — Return to CORE / Mother
+
+- CORE checkpoint updated on feature branch feat/bridge-staircase-core-20261227, not directly on main.
+- Mother #682 accounting comment 8129944579 posted and read back; outward Hub PR links and return ledger link verified.
+- Comment records all five active Hub PRs, Presentation's licensing blocker, exact heads and check evidence.
+- Keep Mother #682 OPEN / DRAFT / UNMERGED; do not merge any PR.
+
+### Phase F — Owner Report
+
+- Combined six-Hub Health State report delivered to Owner.
+- TheRules remains RECOVERY and Presentation remains BLOCKED; CORE validation PASS at tested implementation head dd3ac439c87699dfdde282218bf0650de49b3f98; latest checkpoint updates are documentation-only.
+- Owner alone decides and performs all merges.
 ## Current Loop — 21-Lane Spider Web PageRank Audit (2026-12-27)
 
 **Task:** Measure the evidence-backed PageRank of the six Hub lanes and 15 Team lanes.  
