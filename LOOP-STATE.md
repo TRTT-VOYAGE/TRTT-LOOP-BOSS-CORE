@@ -2,7 +2,7 @@
 
 **Owner:** ABU TAHER  
 **Control repository:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`  
-**Last updated:** 2026-12-27 — Bridge Staircase v1.0 Phase A–F checkpoint
+**Last updated:** 2026-12-28 — Six-Hub Architecture Map Child PR #785
 **Checkpoint status:** PARTIAL PASS — CORE, Governance, Discovery, CRM and Publishing have evidence-backed current statuses; Presentation remains BLOCKED by unresolved licence preflight.
 
 **Architecture map:** [ARCHITECTURE.md](ARCHITECTURE.md) — six-Hub topology, Bridge Staircase A–F, evidence-backed Health State Gate and Spider Web return path; prepared in Child PR [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785), Parent Mother #682.
@@ -257,6 +257,6 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 - **Hub Bridge PR lifecycle read-back:** CORE #773, Governance #281, Discovery #724, CRM #78, Publishing #266 and Presentation #27 are all CLOSED / MERGED. PR lifecycle does not replace Health State evidence.
 - **Health State snapshot:** CORE ACTIVE; Governance PASS; Discovery PASS; CRM PASS; Publishing PASS; Presentation BLOCKED pending licence/provenance clearance. Each state is tied to exact-head evidence in ARCHITECTURE.md. Presentation's successful package workflow does not clear the separate licence blocker.
 - **Phase F:** Owner Review only; not merge. Merge is Owner-only. Mother #682 remains OPEN / DRAFT / UNMERGED.
-- **Validation:** Exact-head content, six Hub/PR pairs, Phase A–F, links, diagrams, one-state-per-Hub rule and closing principle are being checked after final read-back. Do not claim workflow PASS before current-head workflow results complete.
+- **Validation:** Structural read-back PASS: all 7 requested content groups present; six Hub/PR pairs 6/6; Phase A–F meanings 6/6; six unique Health State rows; required references resolve; both diagrams and exact closing principle present. Latest exact-head CI: 3 SUCCESS, 2 SKIPPED (not PASS), 2 IN_PROGRESS at first final-head read; no failure observed. CI completion remains pending.
 - **Files:** `ARCHITECTURE.md` (new), `LOOP-STATE.md` (updated), `spider-web/golden-child/APPENDIX-LOOP-RULE.md` (updated).
 - **Owner decision:** Requested architecture map authorized. No merge, default-branch write, deployment, release, publication, workflow dispatch or runtime activation.
