@@ -29,6 +29,8 @@ def safe_relative_path(value: str) -> str:
     return path.as_posix()
 
 def validate_candidate(manifest: dict[str, Any], resource_id: str) -> dict[str, Any]:
+    if not RESOURCE_ID_RE.fullmatch(str(resource_id or "")):
+        raise PromotionError("resource ID must contain decimal digits only")
     if manifest.get("schema_version") != "1.0.0":
         raise PromotionError("unsupported manifest schema")
     policy = manifest.get("policy", {})
