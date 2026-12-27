@@ -49,8 +49,8 @@ jobs:
           git diff --cached --quiet && { echo "No new files to promote"; exit 1; }
           git commit -m "feat: promote approved Godown resource ${RESOURCE_ID}"
           TRANSFER_COMMIT="$(git rev-parse HEAD)"
-          python scripts/record_godown_transfer.py --resource-id "$RESOURCE_ID" --transfer-commit "$TRANSFER_COMMIT"
-          git add registry/godown-transfer-approvals.json
+          python operations/scripts/record_godown_transfer.py --manifest governance/registry/godown-transfer-approvals.json --resource-id "$RESOURCE_ID" --transfer-commit "$TRANSFER_COMMIT"
+          git add governance/registry/godown-transfer-approvals.json
           git commit -m "chore: record Godown transfer receipt ${RESOURCE_ID}"
           git push origin "$BRANCH"
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
