@@ -27,6 +27,53 @@
 | Event log | 103 records; event 27 is privacy-redacted with its original hash preserved as a chain anchor; records 97–103 use the integrity overlay |
 | Private lane | Separate; never publish private identities or contents |
 
+## Permanent PR #682 accounting contract — live register
+
+**Control point:** [Mother PR #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) is the single central PR ledger. It remains **OPEN / DRAFT / NEVER MERGE / NEVER CLOSE**. Do not create a second Mother PR or a competing PR ledger.
+
+**Latest account-scoped live snapshot — 2026-12-27:** GitHub search for open PRs in the `TRTT-VOYAGE` account scope and the core repository's live open-PR list both returned the same two open PRs:
+
+| PR | State | Draft | Branch | Exact head | Task / lineage |
+|---|---|---|---|---|---|
+| [#682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) | OPEN | YES | `feat/diamond-king-loop-mother-task-pool-20261224` | `cba87bdfb18a614ca0e6e9178765865d790a0726` | Permanent Mother |
+| [#761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761) | OPEN | YES | `feat/dklp-0126-owner-confirmed-436-baseline-20261227` | `d23fd51aa767dfcf28151281a6c720b000622db3` | DKLP-0126 · Generation 10 · direct Parent #698 (merged) · Mother #682 |
+
+This is a dated point-in-time snapshot, not an always-on monitor. Re-run the live search whenever the Owner wakes a new work cycle. Do not assume the count remains current between reads.
+
+### Required record for every PR lifecycle update
+
+After observing a PR opened, edited, retargeted, converted between Draft/Ready, closed, merged, or receiving new exact-head check/review evidence, append a dated reconciliation comment to Mother #682 and reconcile its task record where applicable. Record:
+
+1. Repository full name, PR number and canonical URL.
+2. OPEN / CLOSED / MERGED state and Draft / Ready state.
+3. Base branch, head branch, exact head SHA and observed timestamp.
+4. Stable task ID, pool, generation, direct Parent and child references.
+5. Typed edges separately: navigation reference, task lineage, Git ancestry, code dependency, API/workflow/runtime integration.
+6. Mother backlink and direct-Parent backlink, each read back from GitHub.
+7. PR Staircase stage, review result, every required check's exact-head result, skipped/queued/failed/not-tested labels and evidence URLs.
+8. Blocker, required Owner decision, next action, and merge SHA plus default-branch read-back only after an actual merge.
+
+Keep dated comments append-only: a newer snapshot supersedes an older snapshot without deleting history. The task-pool JSON remains the task-state projection. The `events.jsonl` file remains a separate hash-chained machine log; do not append to it while its raw-line SHA-256 anchor / overlay governance blocker is unresolved.
+
+### Five routing pools
+
+- **P01 — BRIDGE POOL:** six operating hubs / six hub diagrams.
+- **P02 — SPAN POOL:** 15-team routing and handoffs.
+- **P03 — STAIR POOL:** 104 + 2 repository cohorts.
+- **P04 — SPIDER-WEB POOL:** fork intake, provenance, licence and privacy.
+- **P05 — LOOP POOL:** S01-first serial checks, exact-SHA evidence and checkpoints.
+
+Pool labels are routing metadata, not proof of repository connection, onboarding, test success or runtime integration.
+
+### Non-negotiable continuity rules
+
+- Every Child PR links to Mother #682 and its exact direct Parent; Mother #682 links back to the exact Child PR.
+- Never skip a generation or infer a technical dependency from a PR cross-reference.
+- Preserve all valid PRs and history; no empty, duplicate, artificial or count-only PRs.
+- Mother #682 stays Draft and is never merged or closed by the assistant.
+- No background monitoring is claimed; ledger freshness is established by an explicit live read-back during an Owner-woken session.
+
+
 **Start here:** [Operating Playbook](../OPERATING-PLAYBOOK.md) · [Master Architecture Blueprint](../../loop-boss/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md) · [Architecture diagram](../../loop-boss/architecture/assets/master-spider-web-gup-blueprint.svg) · [Machine-readable task pool](task-pool.json) · [Schema](task-pool.schema.json) · [Append-only events](events.jsonl)
 
 ### Current hard blockers
