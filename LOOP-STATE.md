@@ -140,3 +140,41 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 
 
 **Update rule:** replace the current-state sections only with freshly verified evidence; preserve prior Loop rows as history. Never convert NOT TESTED / NOT VERIFIED / BLOCKED into PASS without a named check and read-back proof.
+
+
+## Current Loop — 21-Lane Spider Web PageRank Audit (2026-12-27)
+
+**Task:** Measure the evidence-backed PageRank of the six Hub lanes and 15 Team lanes.  
+**Task label:** PAGERANK-21-LANE-20261227.  
+**Parent / control:** Mother #682 — must remain OPEN / DRAFT / UNMERGED.  
+**Work branch:** `audit/pagerank-21-lane-20261227`.  
+**Status:** Calculation and source inventory reconciled; PR exact-head CI and Mother accounting are pending.
+
+### Scope and normalized graph
+- 21 distinct lane nodes: 6 Hubs + 15 Teams. Five Hub/Team pairs share a repository and Bridge PR, but remain separate lane nodes.
+- 6/6 `HUB-TEAMS.md` and 15/15 `MY-HUB.md` files read from their exact branch refs and blob SHAs; full manifest is in `spider-web/audit/pagerank_21_lane.py`.
+- Reciprocal Hub roster and Team-side Bridge PR comments read back; comment IDs are in the calculation script.
+- 73 unique directed in-graph edges after normalizing repeated links. Each node's full outgoing edge list is in `spider-web/audit/PAGERANK-21-LANE-20261227.md`.
+- Mother #682 is external to the requested 21-node universe: all 21 source documents link to Mother, and Mother master register comment #8127845987 links back to the 21 Bridge PRs. These links are recorded but excluded from the 21-node transition matrix.
+
+### PageRank result
+- Damping: 0.85; uniform initial rank; L1 convergence threshold: 1e-12.
+- Converged in 50 iterations; final L1 delta approximately 8.52e-13; rank sum 1.0.
+- H-CORE / Loop Boss is rank 1: 0.27303457.
+- 21 self-links found; no two-node-only link farm; no dangling nodes.
+- Duplicate references found in 68 source→target pairs (105 repeated references beyond the first); all were collapsed. The normalized graph has 73 unique edges and no duplicate adjacency entries.
+- Self-links are genuine navigation links and are included in the primary calculation, with the integrity caveat recorded in the report.
+
+### Artifacts on this feature branch
+- `spider-web/audit/pagerank_21_lane.py` — reproducible code and full evidence manifest.
+- `spider-web/audit/PAGERANK-21-LANE-20261227.md` — source evidence, all 73 edges, PageRank table and cheating checks.
+- `.github/workflows/pagerank-audit.yml` — PR check that executes the script and its assertions.
+- `LOOP-STATE.md` — this checkpoint update.
+- No default-branch write and no merge.
+
+### Next steps
+1. Open one focused Child PR with direct Parent Mother #682.
+2. Read back the exact PR head and wait for `21-Lane PageRank Audit / reproduce-pagerank` to complete.
+3. If the check fails, diagnose and repair only this audit code/report, then re-test.
+4. Post exact PR, SHA, workflow result, source evidence and final rank accounting to Mother #682.
+5. Read back Mother status and this checkpoint; stop without merging. Owner alone merges.
