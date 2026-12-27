@@ -124,3 +124,18 @@
 - **Screenshot evidence:** NONE.
 - **Owner decision:** PENDING review. No merge, workflow dispatch, cross-repository rollout, resource promotion, deployment, settings change or default-branch write authorized.
 - **Evidence:** Mother #682 code and remediation ledger; this Golden Child Appendix entry.
+
+
+## Appendix continuation — Security hardening preflight
+
+- **Loop:** Security hardening preflight continuation (after worker path remediation)
+- **Date:** 2026-12-27
+- **Title:** Godown promotion workflow security review; Owner-gated, least-privilege and file-integrity blockers recorded
+- **PR link:** [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) · [Golden Child #761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761)
+- **Status:** AUDIT RECORDED; remediation pending; both PRs remain OPEN / DRAFT / UNMERGED.
+- **Files changed:** Mother ledger `spider-web/MOTHER-682-BLOCKER-REMEDIATION-LEDGER.md`; this Appendix file.
+- **Checks and actual outcomes:** Before this documentation continuation, exact Mother head `e8212e73dd9668c67f2f45d68119e94c0e33a835` had 8 SUCCESS, 2 SKIPPED, 0 FAILURE; exact Golden Child head `ec5c9ee02110132a12c8555bea8eaeb543e72696` had 4 SUCCESS, 2 SKIPPED, 0 FAILURE. Godown Worker CI job and all nine listed steps completed SUCCESS. New documentation commits require fresh exact-head checks; those are not yet counted.
+- **Findings:** Godown Promotion lacks an explicit Owner actor condition; workflow-wide write permissions and persisted checkout credentials are broader than necessary; actions use mutable major tags; broad directory staging lacks exact manifest-path enforcement; receipt does not verify destination content digest; base64 decoding is permissive; destination path containment does not explicitly account for symlinked directories. Environment reviewer/bypass settings remain NOT VERIFIED.
+- **Screenshot evidence:** NONE.
+- **Owner decision:** PENDING. No environment/settings/secret/branch-protection changes, no workflow dispatch, no live promotion, no merge, no deployment, no default-branch write.
+- **Evidence:** Mother #682 security preflight section; exact-head Actions results linked in the Mother ledger.
