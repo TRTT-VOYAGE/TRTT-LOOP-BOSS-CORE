@@ -113,10 +113,14 @@
   - `operations/scripts/rollout_worker_receivers.py`
   - `operations/scripts/promote_godown_resource.py`
   - `operations/scripts/record_godown_transfer.py`
+  - `.github/workflows/godown-resource-transfer-ci.yml`
   - `operations/tests/test_worker_path_contracts.py`
   - `spider-web/MOTHER-682-BLOCKER-REMEDIATION-LEDGER.md`
 - **Files changed on Golden Child #761 branch:** `spider-web/golden-child/APPENDIX-LOOP-RULE.md` (this Appendix entry).
-- **Checks:** Mother #682 and Golden Child #761 exact-head checks for the new commits: PENDING / NOT YET VERIFIED. Prior-head SUCCESS results do not validate these commits.
+- **Checks for the worker-code commit `2da5f92636664968b315d273ddba4292c180785e` on Mother #682:** 8 SUCCESS, 2 SKIPPED, 0 FAILURE, 0 pending. SUCCESS included the full Python test job and Godown worker CI (including new canonical-path tests). SKIPPED: Owner-gated Green Merger Scenario and Draft-only verifier; neither is PASS.
+- **Golden Child #761 Appendix commit before this update `6597b2d083835b07dc95ef616575d5411dc72035`:** 4 SUCCESS, 2 SKIPPED, 0 FAILURE. SUCCESS: Loop Lineage, Golden Child Lineage Validation, Mobile Triage Report, Independent Code Review Gate. SKIPPED: Owner-gated Green Merger Scenario and Draft-only verifier.
+- **Run links:** [Mother Local Brain CI](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52100467656) · [Mother Godown worker CI](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52100467646) · [Golden Child Lineage](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52100396265).
+- **New ledger/Appendix commits:** Mother ledger continuation and this Appendix verification update each require their own exact-head CI refresh; those newer heads are PENDING until polled.
 - **Screenshot evidence:** NONE.
 - **Owner decision:** PENDING review. No merge, workflow dispatch, cross-repository rollout, resource promotion, deployment, settings change or default-branch write authorized.
 - **Evidence:** Mother #682 code and remediation ledger; this Golden Child Appendix entry.
