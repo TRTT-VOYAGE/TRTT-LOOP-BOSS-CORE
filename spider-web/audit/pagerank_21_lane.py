@@ -67,10 +67,6 @@ HUB_TO_CORE_MAP_COMMENTS = {
 }
 SPECIAL_LINKS = {
     ("H-CORE", "H-PRES"): "CORE Bridge PR #773 comment #8126525480",
-    ("H-PRES", "H-GOV"): "Presentation Bridge PR #27 body",
-    ("H-PRES", "H-DISC"): "Presentation Bridge PR #27 body",
-    ("H-PRES", "H-CRM"): "Presentation Bridge PR #27 body",
-    ("H-PRES", "H-PUB"): "Presentation Bridge PR #27 body",
 }
 MOTHER_REGISTER_COMMENT = 8127845987
 MOTHER_PR_URL = "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
