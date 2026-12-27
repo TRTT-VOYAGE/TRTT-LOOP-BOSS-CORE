@@ -156,3 +156,22 @@ This is a correction and deeper verification of the initial Automation Safety no
 7. Test only with static/unit tests first; any live canary, cross-repository dispatch, PR creation, or promotion requires separate explicit Owner approval.
 
 **Corrected Automation Safety result: BLOCKED — verified missing paths/imports, potential shell injection, private/public allowlist conflict, and unverified environment/permission controls.**
+
+
+## 8. Authoritative governance and workflow-state check — 2026-12-27
+
+Direct GitHub API read of the default branch and Actions workflow metadata:
+
+- `branches/main` returned `protected: false`.
+- Branch protection payload returned `enabled: false`, required status-check `enforcement_level: off`, and empty `contexts` / `checks`.
+- Repository rulesets endpoint returned an empty array `[]`.
+- The seven inspected workflows returned state `active`, including the two scheduled workflows:
+  - `gitops-repository-reconciliation.yml` (weekly scheduled PR creation/update).
+  - `daily-saas.yml` (daily scheduled Issue creation/reuse).
+- Therefore branch governance is now CONFIRMED ABSENT on `main`; it is no longer merely NOT VERIFIED. Scheduled workflows are CONFIRMED ACTIVE at the workflow metadata level. Whether their schedule has actually fired recently was not verified in this pass.
+- No protection/ruleset settings were changed and no workflow was enabled, disabled, or dispatched.
+
+### Governance remediation remains Owner-gated
+Proposed branch policy for Owner review: require pull requests, require the intended mandatory checks, prevent force pushes/deletions, and require independent approval where repository ownership/permissions allow it. Exact required checks and bypass policy must be agreed before applying. Do not apply a generic policy that could lock out the Owner or strand the two permanent Draft control PRs.
+
+**Governance result: BLOCKED — main is unprotected and has no repository rulesets. Owner decision required before settings changes.**
