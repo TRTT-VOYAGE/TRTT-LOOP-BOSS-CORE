@@ -23,7 +23,7 @@
 | Previous final Bridge head | `b579f6f1485db6196adf03b0f9a9c78dcf7aea21` |
 | File path | `LOOP-STATE.md` (repository root) |
 | Mother | #682 — OPEN / DRAFT / UNMERGED |
-| Current state-update branch / PR | `docs/loop-state-after-dklp-0030-20261227` / PR number pending creation |
+| Current state-update branch / PR | `docs/loop-state-after-dklp-0030-20261227` / #779 — OPEN / DRAFT / UNMERGED |
 
 The Owner merged Bridge PR #773 and checkpoint PR #778. This update is prepared on a new feature branch from the verified `main` head; `main` is not written directly. The state-update PR will remain Draft and unmerged for Owner review.
 
@@ -47,7 +47,7 @@ The Owner merged Bridge PR #773 and checkpoint PR #778. This update is prepared 
 | GREEN / re-test | PASS | Exact final head `0aa7d43d831c02d35c98c9ba69ddec089455fc72`; PR run #52166101495 SUCCESS; **7/7 Python 3.12 unit tests passed**. |
 | Safety / external services | PASS within scope | Missing approval exits before provider imports/network. No RSS fetch, Gemini/Facebook/Blogger call or publication. Explicit-true provider path remains NOT TESTED. |
 | Review / PR | PASS TO STAGE 3 | Exactly four files changed: `main.py`, `publishing_safety.py`, `tests/test_publishing_safety.py`, `README.md`. PR #11 remains OPEN / DRAFT / UNMERGED; Owner review pending. |
-| Mother accounting | PENDING | Add final exact-head proof and verify Mother comment after state update. |
+| Mother accounting | PENDING | Record final checkpoint PR #779 head and read-back in Mother #682 after validation. |
 | Task-pool projection | NOT UPDATED | Append-only event-integrity preconditions remain unresolved; no task-pool/event-log mutation or false DONE status. |
 
 **Runtime effect if Owner later merges:** the existing scheduled workflow does not pass `PUBLISH_APPROVED`, so publishing remains disabled by default until the Owner separately authorizes and configures the flag. This change does not constitute live editorial approval.
@@ -156,6 +156,6 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 | First / bootstrap | LOOP-STATE-BOOTSTRAP + 21-lane map reconciliation | PASS | Plan, Arrange, Implement, exact-branch read-back, 14/14 required fields, 21/21 lane-to-PR mappings, corrected 10/10 map assertions | One checker wording mismatch and one escaped-newline formatting defect; both corrected and re-tested PASS | 2026-12-27 — created checkpoint and reconciled 6 Hubs + 15 Teams to 16 unique repositories/Bridge PRs | Record final lane-map evidence in Mother #682; then select next eligible lane and run its First-Step Gate |
 | Second | DKLP-0028 — audit event text validation | PASS TO PR STAGE 3; later MERGED by Owner | First-Step Gate, test-first RED, fix, GREEN 9/9 on Python 3.11/3.12, 3 exact-head checks, PR #8 read-back, Mother #682 accounting | Test-authoring fixture defects corrected before clean RED; no remaining test failures | 2026-12-27 — PR #8 merged by Owner at `0fe27877527f0f14a3f6db4ce04d4fed29e12bc6` | Task-pool projection remains NOT UPDATED; next candidate DKLP-0029 |
 | Third | DKLP-0029 — Mobile Console reproducible npm install | BLOCKED | Public repo preflight; bounded issue and PR #9 documented | Actions workflow API state `deleted`; zero exact-head runs/artifacts; npm registry unavailable locally; no lockfile or build evidence | 2026-12-27 — PR #9 OPEN / DRAFT / UNMERGED at `5b73b724ff9fcf5a057a076d9f060bc0defeb0bf` | Continue to independent candidate DKLP-0030; do not claim a lockfile or test pass |
-| Fourth | DKLP-0030 — fail-closed news publishing approval | PASS TO PR STAGE 3 | First-Step Gate; RED reproduced; fix; final 7/7 Python 3.12 tests; exact-head PR run; four-file diff; Mother #682 plan | Expected RED ImportError on test-only head; repaired. Explicit-true provider path NOT TESTED. | 2026-12-27 — PR #11 OPEN / DRAFT / UNMERGED at `0aa7d43d831c02d35c98c9ba69ddec089455fc72` | Record final result in Mother #682; next queued candidate DKLP-0031; independent Owner review pending |
+| Fourth | DKLP-0030 — fail-closed news publishing approval | PASS TO PR STAGE 3 | First-Step Gate; RED reproduced; fix; final 7/7 Python 3.12 tests; exact-head PR run; four-file diff; Mother #682 plan | Expected RED ImportError on test-only head; repaired. Explicit-true provider path NOT TESTED. | 2026-12-27 — PR #11 OPEN / DRAFT / UNMERGED at `0aa7d43d831c02d35c98c9ba69ddec089455fc72` | Record final result in Mother #682; checkpoint PR #779 tracks this file; next queued candidate DKLP-0031; independent Owner review pending |
 
 **Update rule:** replace the current-state sections only with freshly verified evidence; preserve prior Loop rows as history. Never convert NOT TESTED / NOT VERIFIED / BLOCKED into PASS without a named check and read-back proof.
