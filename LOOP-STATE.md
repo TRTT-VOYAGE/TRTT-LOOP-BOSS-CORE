@@ -148,7 +148,7 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 **Task label:** PAGERANK-21-LANE-20261227.  
 **Parent / control:** Mother #682 — must remain OPEN / DRAFT / UNMERGED.  
 **Work branch:** `audit/pagerank-21-lane-20261227`.  
-**Status:** Calculation and source inventory reconciled; PR exact-head CI and Mother accounting are pending.
+**Status:** Recovery applied after initial PR check failure; corrected exact-head CI and Mother accounting are pending. Initial run #52169893968 exposed duplicate evidence registration for four Presentation cross-Hub links; removed the redundant map entries without changing the 73-edge graph or PageRank result.
 
 ### Scope and normalized graph
 - 21 distinct lane nodes: 6 Hubs + 15 Teams. Five Hub/Team pairs share a repository and Bridge PR, but remain separate lane nodes.
