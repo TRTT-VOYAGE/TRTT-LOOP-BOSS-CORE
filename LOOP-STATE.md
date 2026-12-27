@@ -40,9 +40,9 @@ This checkpoint is being added to the already-existing Bridge branch and PR #773
 | Implement | PASS | Created `LOOP-STATE.md`; GitHub commit `4ba7c15dc30e78a2bc59eaf413bbf39e585e5f3b`. |
 | Test | PASS | Exact-branch read-back succeeded; 14/14 required fields present; blob SHA `f980301427fcfc48ef2361052e9c2e37a2dfc23f`; 6,823 characters. |
 | Fix / re-test | N/A | No failure observed; no corrective pass required. |
-| Mother accounting | NEXT | Record this verified file commit, exact branch head, and repository-count discrepancy in Mother #682 immediately after this final read-back. |
+| Mother accounting | PASS | Recorded in Mother #682 comment `8129071198`; final file head/read-back is being reconciled in the follow-up ledger note. |
 
-**Next step:** Mother #682 accounting for this completed checkpoint; then reconcile the Owner's 21-repository target roster before selecting the next repository-side task.
+**Next step:** reconcile the Owner-approved 21-repository target roster and live per-repository state before selecting the next repository-side task.
 
 ## 4. Live repository-side snapshot
 
@@ -92,6 +92,6 @@ This checkpoint is being added to the already-existing Bridge branch and PR #773
 
 | Loop | Task | Stage | PASS | FAIL | Last work | Next |
 |---|---|---|---|---|---|---|
-| First / bootstrap | LOOP-STATE-BOOTSTRAP | PASS | Plan, Arrange, Implement, exact-branch read-back (14/14 fields) | None observed | 2026-12-27 20:50 CET — created and verified `LOOP-STATE.md` on Bridge #773 | Record proof in Mother #682; reconcile 21-repository target roster |
+| First / bootstrap | LOOP-STATE-BOOTSTRAP | PASS | Plan, Arrange, Implement, exact-branch read-back (14/14 fields), Mother #682 accounting | None observed | 2026-12-27 20:50 CET — created, verified, and recorded `LOOP-STATE.md` on Bridge #773 | Reconcile 21-repository target roster and live per-repository state |
 
 **Update rule:** replace the current-state sections only with freshly verified evidence; preserve prior Loop rows as history. Never convert NOT TESTED / NOT VERIFIED / BLOCKED into PASS without a named check and read-back proof.
