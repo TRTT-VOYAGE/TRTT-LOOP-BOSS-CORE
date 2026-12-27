@@ -30,6 +30,7 @@ Implementations must remain bounded by actual GitHub permissions, workflow contr
 - [Child manifest schema](./child-manifest.schema.json) — machine-readable minimum contract.
 - [Example manifest](./child-manifest.example.json) — historical repository-specific example.
 - [Current Child manifests](./instances/) — task-linked manifest records for active Golden Child PRs.
+- [Owner-confirmed 436 public identity baseline](./436-PUBLIC-IDENTITY-BASELINE-2026-12-27.md) — dated denominator decision, 104 non-fork + 332 public fork candidates, and explicit verification boundaries.
 - [Evidence record](./evidence-record.md) — required result labels and evidence fields.
 - [Permanent Mother Task Pool](../mother-task-pool/README.md) — durable task IDs, dependencies, lineage and append-only event history.
 - [Lineage validator](./validate_lineage.py) and [regression tests](./test_validate_lineage.py) — dynamically discover every current DKLP-####.json manifest and First-Step Gate sidecar, bind each gate to its Child PR, and preserve the historical baseline separately.
