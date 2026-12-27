@@ -205,5 +205,5 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 ### Phase F — Owner Report
 
 - Combined six-Hub Health State report delivered to Owner.
-- TheRules remains RECOVERY and Presentation remains BLOCKED; CORE remains ACTIVE until the post-checkpoint exact-head result is verified.
+- TheRules remains RECOVERY and Presentation remains BLOCKED; CORE validation PASS at tested implementation head dd3ac439c87699dfdde282218bf0650de49b3f98; latest checkpoint updates are documentation-only.
 - Owner alone decides and performs all merges.
