@@ -269,6 +269,8 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 - **Child PR:** [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785) — OPEN / DRAFT / UNMERGED; direct Parent Mother #682.
 - **Branch:** `feat/six-hub-architecture-map-parent-682-20261228`.
 - **Architecture commit:** `fe5eb132e51b5293384c4b20b7b54a3b5cee3d17`.
+- **Mother evidence:** [LOOP 019 structural record #8133116737](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8133116737); [corrected exact-head workflow tally #8133118227](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8133118227).
+- **Initial exact-head workflow snapshot:** 4 IN_PROGRESS, 1 PENDING, 1 QUEUED, 1 SKIPPED, 0 SUCCESS, 0 FAILURE. Pending/in-progress/queued/skipped are not PASS. A later exact-head run is required after final ledger updates.
 - **Files updated in this loop:** `ARCHITECTURE.md`, `LOOP-STATE.md`, `spider-web/golden-child/APPENDIX-LOOP-RULE.md`.
 - **Independent Hub diagram checks:** six Hub lanes represented; JOIN GATE present; both outcomes present — all PASS after exact-file read-back.
 - **Recovery Gate checks:** VERIFIED / FAILED branches present; three-failure stop limit present; Mother #682 + LOOP-STATE update present — all PASS after exact-file read-back.
