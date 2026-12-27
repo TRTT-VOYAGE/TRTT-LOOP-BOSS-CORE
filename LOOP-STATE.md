@@ -257,3 +257,14 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 **Diagram contract:** the verbatim diagram contains exactly 14 sequential step labels: START; READ OWNER LAW; READ LOOP STATE; AUDIT EXISTING GITHUB STATE; FIND ALL BLOCKERS; DECIDE SAFE NEXT ACTION; AUTHORIZATION GATE; EXECUTE BOUNDED WORK; RUN CHECKS; REVIEW REAL GITHUB EVIDENCE; UPDATE MOTHER #682 + APPENDIX; UPDATE LOOP STATE; REPORT TO OWNER; NEXT LOOP ♾️. The two authorization branches and FAIL/FIX/re-run branch remain inside their existing diagram steps; they are not extra sequential steps.  
 **Navigation:** LOOP-BODY.md links back to this file as [LOOP-STATE.md](LOOP-STATE.md); this file links to [LOOP-BODY.md](LOOP-BODY.md).  
 **Merge boundary:** no merge, default-branch write, deployment, release, publication or runtime activation. Child PR will remain unmerged; Mother #682 remains OPEN / DRAFT / UNMERGED.
+
+
+### LOOP 017 — Health Gate & Return Path addendum (2026-12-28)
+
+- **Change:** Added a separate `HEALTH GATE & RETURN PATH` section to [LOOP-BODY.md](LOOP-BODY.md), after the original 14-step meanings and before Navigation.
+- **Diagram integrity:** Original 14-step diagram remains verbatim and unchanged; the Health Gate is explicitly supplemental and does not alter the 14-step count.
+- **Flow:** PASS returns to CORE; BLOCKED / RECOVERY requires FIX → RE-TEST → HEALTH GATE again; PASS then requires Mother #682 + LOOP-STATE + Appendix accounting and an Owner report.
+- **Child PR:** [#784](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/784), direct Parent Mother #682.
+- **Files in this update:** `LOOP-BODY.md`, `LOOP-STATE.md`, `spider-web/golden-child/APPENDIX-LOOP-RULE.md`.
+- **Validation:** New exact-head checks and final read-back are pending until the commits below are complete. Prior head results do not validate this update.
+- **Owner decision:** Requested placement authorized. No merge, Mother state change, deployment, release, publication, workflow dispatch or runtime activation.
