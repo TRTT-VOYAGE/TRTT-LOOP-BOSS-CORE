@@ -150,7 +150,7 @@ The self-links are genuine repository-navigation pointers. They are not silently
 ## 5. Validation and recovery
 
 - Initial PR check #52169893968 failed at the duplicate-evidence assertion. Diagnosis: Presentation PR #27 cross-Hub references were represented once in the Presentation-body link loop and a second time in a redundant special-link map.
-- Recovery: removed the redundant evidence-map entries; the actual Presentation links remain represented once each. The 21-node edge set and PageRank model are unchanged. The dedicated `pagerank-audit.yml` workflow is present in this PR and runs the corrected script; its exact-head result must pass before this audit is marked fully PASS.
+- Recovery: removed the redundant evidence-map entries; the actual Presentation links remain represented once each. The 21-node edge set and PageRank model are unchanged. The dedicated `pagerank-audit.yml` workflow passed on corrected code-bearing head `50ff1e000407a88e59c66beb9f6bf7c44d14a426`: run #52170201640, job `reproduce-pagerank` SUCCESS. Final documentation/checkpoint head is re-tested automatically and its exact result is recorded in Mother #682.
 
 ## 6. Scope limitations
 
