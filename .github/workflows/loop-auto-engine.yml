@@ -19,7 +19,8 @@ concurrency:
 
 jobs:
   loop-engine:
-    if: "${{ github.event_name == 'push' || contains(github.event.pull_request.body, 'Claimed-Loop: 013') }}"
+    if: >-
+      github.event_name == 'push' || contains(github.event.pull_request.body, 'Claimed-Loop: 013')
     name: L013 lifecycle and one-shot gate
     runs-on: ubuntu-latest
     timeout-minutes: 45
