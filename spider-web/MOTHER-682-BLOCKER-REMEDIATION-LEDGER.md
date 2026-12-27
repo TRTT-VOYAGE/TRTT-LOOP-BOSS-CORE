@@ -193,3 +193,27 @@ Proposed branch policy for Owner review: require pull requests, require the inte
 **Pre-application validation required:** confirm exact required check contexts, independent reviewer availability, repository/account ownership behavior, admin enforcement and bypass semantics, and the effect on Draft PRs. The available integration received HTTP 403 for the branch-protection detail endpoint, but the branch object itself authoritatively reports protected=false, protection.enabled=false, and required-check enforcement off. No settings have been changed.
 
 **Decision:** PROPOSAL READY FOR OWNER REVIEW; implementation remains NOT AUTHORIZED.
+
+
+## 10. Draft-only worker path remediation — 2026-12-27
+
+Owner signal `♾️👑🔓🤖` authorized bounded code remediation on the existing Draft control branch. This change is limited to repository code and offline tests; it does not execute any workflow or alter live settings.
+
+### Changes recorded
+- Fleet dispatcher registry now resolves to `governance/registry/repositories.json`; its workflow sets `PYTHONPATH=operations` for the existing `scripts.*` import.
+- Receiver rollout template now resolves to repository-root `.github/templates/os-ai-worker-receiver.yml`; its registry now resolves to `governance/registry/repositories.json`. Its workflow invokes `operations/scripts/rollout_worker_receivers.py` with `PYTHONPATH=operations`.
+- Godown promotion and receipt workers share `governance/registry/godown-transfer-approvals.json` as their default manifest.
+- Godown workflow invokes the actual `operations/scripts/` paths, stages the canonical governance manifest, and passes `resource_id` through an environment variable. A digits-only shell guard runs before both promotion and receipt operations; the worker independently validates the ID.
+- Added `operations/tests/test_worker_path_contracts.py` to cover canonical paths and reject shell metacharacters in resource IDs.
+
+### Safety boundary
+- No workflow was dispatched; no cross-repository API call was made; no resource was promoted; no automation-created PR was opened.
+- No branch protection, ruleset, secret, environment, schedule, permission, default-branch or production setting was changed.
+- Godown promotion remains manually gated; the existing manifest still contains no approved resource.
+- These source changes do not prove live rollout or promotion readiness.
+
+### Validation
+- Source edits and regression tests are committed only to this existing Draft branch.
+- Exact-head CI: PENDING for the latest commit.
+- Local test execution: NOT CLAIMED; CI must evaluate the regression suite.
+- Status: ACTIVE / OWNER REVIEW REQUIRED; Mother #682 remains OPEN / DRAFT / UNMERGED.
