@@ -24,7 +24,7 @@
 | Canonical public target set | 104 unique repositories |
 | Last recorded public inventory | 436 = 104 non-forks + 332 fork candidates (2026-12-24 snapshot) |
 | Owner-stated 386 target | NOT_RECONCILED; DKLP-0122 WAITING_FOR_OWNER |
-| Event log | 103 records; event 27 is privacy-redacted with its original hash preserved as a chain anchor; records 97–101 use the integrity overlay |
+| Event log | 103 records; event 27 is privacy-redacted with its original hash preserved as a chain anchor; records 97–103 use the integrity overlay |
 | Private lane | Separate; never publish private identities or contents |
 
 **Start here:** [Operating Playbook](../OPERATING-PLAYBOOK.md) · [Master Architecture Blueprint](../../loop-boss/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md) · [Architecture diagram](../../loop-boss/architecture/assets/master-spider-web-gup-blueprint.svg) · [Machine-readable task pool](task-pool.json) · [Schema](task-pool.schema.json) · [Append-only events](events.jsonl)
