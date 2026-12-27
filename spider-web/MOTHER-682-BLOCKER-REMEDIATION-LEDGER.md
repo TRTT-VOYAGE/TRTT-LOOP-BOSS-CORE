@@ -71,3 +71,41 @@ Readiness may be declared only when:
 This ledger is an audit and plan, not authorization to execute fleet operations. No new PRs are to be opened before the Owner explicitly asks. Keep #682 and #761 OPEN / DRAFT / UNMERGED. Do not merge, deploy, publish, dispatch workflows, alter repository settings, or rewrite history without separate explicit authorization.
 
 **Current decision: NOT READY. Master promotion remains BLOCKED.**
+
+
+## 6. Automation Safety deep inspection — 2026-12-27
+
+This section records a second-pass read of the seven workflow files on the default branch and the corresponding worker paths. No workflow was dispatched and no settings were changed.
+
+### Confirmed scheduled side effects
+- `.github/workflows/gitops-repository-reconciliation.yml` is present on the default branch with a weekly schedule. It declares `contents: write` and `pull-requests: write`, observes repository metadata with a read credential, then uses `peter-evans/create-pull-request` with `GITHUB_TOKEN` to create/update a PR. This is scheduled PR creation, not strictly human-woken execution.
+- `.github/workflows/daily-saas.yml` is present on the default branch with a daily schedule and `issues: write`; it creates or reuses a daily issue. This is a scheduled write to the issue tracker.
+- Whether scheduled workflows are enabled in repository Actions settings was not exposed by the metadata endpoint; runtime enablement is NOT VERIFIED. Their default-branch workflow configuration is confirmed.
+
+### Cross-repository dispatch and rollout
+- `fleet-command-dispatcher.yml` and `sovereign-multi-repo-dispatcher.yml` are manually dispatched and actor-gated to the Owner login. They use `OS_AI_FLEET_TOKEN` and can send repository_dispatch events. HTTP 204 would only prove event acceptance, not recipient execution.
+- The sovereign dispatcher defaults to `ALL_CORE_REPOS`; its public workflow allowlist includes a destination classified as private elsewhere in project records. This is a public/private boundary conflict. Do not dispatch until the public allowlist is corrected and the intended private lane is separately governed. The private destination identity is intentionally omitted from this public ledger.
+- `fleet-worker-receiver-rollout.yml` is manually dispatched and actor-gated; it can open receiver-installation PRs across selected owned forks using `OS_AI_FLEET_TOKEN`. Its default is one repository, while batch and fleet-wide modes are also selectable.
+
+### Confirmed workflow-to-script path mismatches
+The workflow files are at repository root and run commands from the checkout root. The following root-level paths returned 404, while the corresponding worker source exists under `operations/scripts/`:
+- `scripts/dispatch_owned_forks.py` — actual source found at `operations/scripts/dispatch_owned_forks.py`.
+- `scripts/rollout_worker_receivers.py` — actual source found at `operations/scripts/rollout_worker_receivers.py`.
+- `scripts/promote_godown_resource.py` and `scripts/record_godown_transfer.py` — actual source found under `operations/scripts/`.
+The workflow commands currently reference the root-level paths/module names. Unless an additional root package or copy is supplied at runtime (not evidenced in the checked tree), these workflows are likely to fail before the intended worker executes. This is a source-path defect, not a successful safety gate.
+- `kings-trigger-app-write-probe.yml` references `scripts/probe_github_app_write.mjs`; the root path returned 404 and no matching worker source was located in this pass. Its executable target remains NOT VERIFIED.
+- The Godown workflow's root-level registry path also returned 404. A valid manifest path was not established in this pass.
+
+### Additional write-surface findings
+- `kings-trigger-app-write-probe.yml` requires the exact confirmation string and mints a GitHub App token scoped to one named repository with Contents and Pull Requests write. The token action is pinned to a full commit SHA. The workflow's worker path is unresolved, so the end-to-end probe is NOT VERIFIED.
+- `godown-approved-resource-promotion.yml` has workflow-level `contents: write` and `pull-requests: write`, checkout persists credentials, and the job uses a protected environment. It creates a branch, commits, pushes and opens a PR.
+- The Godown workflow interpolates the user-controlled `resource_id` directly into a shell command inside double quotes. Shell command substitution can still occur inside double quotes. This is a potential command-injection surface; no execution test was run. Pass the value through an environment variable and validate a strict numeric ID before use.
+- Several third-party actions are referenced by version tags rather than immutable commit SHAs (for example checkout/setup and create-pull-request). Pinning to verified full SHAs is recommended as supply-chain hardening.
+
+### Remediation decision
+1. Keep all fleet dispatch, receiver rollout, write-probe and promotion workflows unexecuted.
+2. Owner approval is required before changing schedules, disabling/enabling workflows, secrets, environment protection, repository permissions or workflow code.
+3. Before any future execution, repair and test script/manifest paths; resolve the private-target allowlist conflict; harden the Godown input handling; verify token scopes and environment reviewers; pin third-party actions; then test only in a single approved canary.
+4. Scheduled PR and Issue creation must receive an explicit Owner policy decision under the Human-wakes-machine rule.
+
+**Automation Safety result: BLOCKED — configuration and execution-path defects remain. No runtime execution was attempted.**
