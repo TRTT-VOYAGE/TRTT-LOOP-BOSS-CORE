@@ -32,7 +32,7 @@ jobs:
             const { owner, repo } = context.repo;
             const pr = context.payload.pull_request;
             const body = pr.body || "";
-            const parentMatch = body.match(/^Parent-Loop:\s*#(\\d+)\s*$/m);
+            const parentMatch = body.match(/^Parent-Loop:\s*#(\d+)\s*$/m);
 
             if (!parentMatch ||
                 pr.base.ref !== "main" ||
@@ -50,7 +50,7 @@ jobs:
             });
             if (!parent.data.merged ||
                 !(parent.data.body || "").includes("LOOP-ENGINE-START: L012") ||
-                !/Parent-Loop:\\s*#748\\b/i.test(parent.data.body || "")) {
+                !/Parent-Loop:\s*#748\b/i.test(parent.data.body || "")) {
               core.setFailed("L013 parent is not the verified merged L012 engine PR.");
               return;
             }
