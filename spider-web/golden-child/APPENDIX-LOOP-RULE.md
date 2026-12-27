@@ -56,3 +56,17 @@
 - **Screenshot evidence:** NONE.
 - **Owner decision:** PENDING. No merge, workflow activation, settings change, dispatch, or deployment authorized.
 - **Evidence:** [Mother automation audit record](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+
+
+## Continuation audit record — 2026-12-27 (corrected path verification)
+
+- **Loop number:** No new loop number assigned; continuation of the current Owner-started audit.
+- **Date:** 2026-12-27
+- **Title:** Corrected workflow execution-path and manifest verification
+- **PR:** [Golden Child #761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761) · [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682)
+- **Status:** ACTIVE / BLOCKED — canonical path defects and a potential shell-input vulnerability documented; no workflow executed.
+- **Files changed:** `spider-web/golden-child/APPENDIX-LOOP-RULE.md` (this entry); Mother ledger `spider-web/MOTHER-682-BLOCKER-REMEDIATION-LEDGER.md`.
+- **Checks:** Prior exact-head results before this update: Mother #682 6 SUCCESS / 2 SKIPPED; Golden Child #761 4 SUCCESS / 2 SKIPPED. These do not validate this new documentation commit. New exact-head checks: PENDING / NOT YET VERIFIED.
+- **Screenshot evidence:** NONE.
+- **Owner decision:** PENDING. Workflow-code changes, settings changes, secret changes, live canaries, dispatch, merge and deployment are not authorized by this record.
+- **Evidence:** [Mother automation audit record](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
