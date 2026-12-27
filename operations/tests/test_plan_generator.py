@@ -94,7 +94,7 @@ class PlanGeneratorTests(unittest.TestCase):
         with self.assertRaises(PlanRequestError):
             generate_plan(request(scope=duplicate_scope))
         with self.assertRaises(PlanRequestError):
-            generate_plan(request(objective="bad\\x00objective"))
+            generate_plan(request(objective="bad\x00objective"))
 
     def test_output_is_json_serializable_and_matches_output_schema_basics(self):
         plan = generate_plan(request())
