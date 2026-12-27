@@ -951,8 +951,7 @@
             "type": "object",
             "required": [
               "step",
-              "name",
-              "requirements"
+              "name"
             ],
             "additionalProperties": true
           }
@@ -1370,6 +1369,14 @@
         },
         "truth_boundary": {
           "type": "string"
+        },
+        "integrity_overlay_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "privacy_remediation_path": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },

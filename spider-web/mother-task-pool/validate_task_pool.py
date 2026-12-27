@@ -226,6 +226,42 @@ def validate(
     except OSError as exc:
         return errors + [f"cannot read event log: {exc}"]
 
+
+    snapshot = pool.get("execution_control", {}).get("current_snapshot", {})
+    if isinstance(snapshot, dict):
+        task_records = pool.get("tasks", [])
+        if isinstance(task_records, list):
+            if snapshot.get("task_records") != len(task_records):
+                errors.append("current_snapshot.task_records does not match tasks length")
+            actual_status_counts: dict[str, int] = {}
+            for task in task_records:
+                if isinstance(task, dict) and isinstance(task.get("status"), str):
+                    status = task["status"]
+                    actual_status_counts[status] = actual_status_counts.get(status, 0) + 1
+            recorded_counts = snapshot.get("task_status_counts", {})
+            if isinstance(recorded_counts, dict):
+                normalized_counts = {key: value for key, value in recorded_counts.items() if value != 0}
+                if normalized_counts != actual_status_counts:
+                    errors.append("current_snapshot.task_status_counts does not match task statuses")
+        targets = pool.get("target_repositories", [])
+        if isinstance(targets, list) and snapshot.get("canonical_public_target_repositories") != len(targets):
+            errors.append("current_snapshot.canonical_public_target_repositories does not match target_repositories length")
+        private_repositories = pool.get("private_repositories", [])
+        if isinstance(private_repositories, list) and snapshot.get("private_lane_records") != len(private_repositories):
+            errors.append("current_snapshot.private_lane_records does not match private_repositories length")
+        if snapshot.get("event_records") != len(lines):
+            errors.append("current_snapshot.event_records does not match events.jsonl length")
+        inventory = snapshot.get("last_recorded_public_inventory", {})
+        if isinstance(inventory, dict):
+            total = inventory.get("total")
+            non_fork = inventory.get("non_fork")
+            fork_candidates = inventory.get("fork_candidates")
+            if all(isinstance(value, int) and not isinstance(value, bool) for value in (total, non_fork, fork_candidates)):
+                if total != non_fork + fork_candidates:
+                    errors.append("current_snapshot public inventory total does not reconcile")
+                if snapshot.get("canonical_public_target_repositories") != non_fork:
+                    errors.append("current_snapshot canonical public target count does not match non-fork inventory")
+
     overlay_path = overlay_path or OVERLAY_PATH
     try:
         overlay = json.loads(overlay_path.read_text(encoding="utf-8"))

@@ -60,6 +60,16 @@ class MotherTaskPoolValidatorTests(unittest.TestCase):
         pool["tasks"][0]["unexpected"] = True
         self.assertTrue(any("additional property is not allowed" in item for item in self.run_with(pool)))
 
+    def test_snapshot_task_status_counts_must_match_registry(self):
+        pool = json.loads(json.dumps(self.pool))
+        pool["execution_control"]["current_snapshot"]["task_status_counts"]["DONE"] = 35
+        self.assertTrue(any("task_status_counts does not match" in item for item in self.run_with(pool)))
+
+    def test_snapshot_event_count_must_match_log(self):
+        pool = json.loads(json.dumps(self.pool))
+        pool["execution_control"]["current_snapshot"]["event_records"] = 102
+        self.assertTrue(any("event_records does not match" in item for item in self.run_with(pool)))
+
     def test_duplicate_task_id_is_rejected(self):
         pool = json.loads(json.dumps(self.pool))
         pool["tasks"].append(json.loads(json.dumps(pool["tasks"][0])))
