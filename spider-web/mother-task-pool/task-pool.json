@@ -5559,10 +5559,10 @@
       "observed_date": "2026-12-27",
       "task_records": 126,
       "task_status_counts": {
-        "DONE": 37,
-        "QUEUED": 86,
-        "BLOCKED": 2,
-        "ACTIVE": 1
+        "DONE": 38,
+        "BLOCKED": 3,
+        "ACTIVE": 3,
+        "QUEUED": 82
       },
       "canonical_public_target_repositories": 104,
       "last_recorded_public_inventory": {
