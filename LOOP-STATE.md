@@ -3,7 +3,7 @@
 **Owner:** ABU TAHER  
 **Control repository:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`  
 **Last updated:** 2026-12-27 — Bridge Staircase v1.0 Phase A–E checkpoint
-**Checkpoint status:** ACTIVE — CORE Child #780; four Hub branches updated; Presentation blocked by missing licence; TheRules recovery re-test in progress
+**Checkpoint status:** PARTIAL PASS — CORE, Discovery, CRM and Publishing staircase checks PASS; TheRules RECOVERY; Presentation BLOCKED by unresolved licence preflight
 
 ## 1. Authority and non-negotiable boundaries
 
@@ -198,7 +198,7 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 ### Phase E — Return to CORE / Mother
 
 - CORE checkpoint updated on feature branch feat/bridge-staircase-core-20261227, not directly on main.
-- Mother #682 accounting comment posted and read-back pending: comment 8129944579.
+- Mother #682 accounting comment 8129944579 posted and read back; outward Hub PR links and return ledger link verified.
 - Comment records all five active Hub PRs, Presentation's licensing blocker, exact heads and check evidence.
 - Keep Mother #682 OPEN / DRAFT / UNMERGED; do not merge any PR.
 
