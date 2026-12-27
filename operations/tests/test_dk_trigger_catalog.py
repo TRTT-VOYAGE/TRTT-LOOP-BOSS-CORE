@@ -4,6 +4,22 @@ from pathlib import Path
 from scripts.dk_trigger_catalog import TASKS, TRIGGER_NAMES, build_receipt, trigger_id
 
 class TriggerCatalogTests(unittest.TestCase):
+    def test_trigger_id_accepts_first_and_last_one_based_indexes(self):
+        self.assertEqual(trigger_id(1), "DK-TRIGGER-001-MASTER-WAKE")
+        self.assertEqual(trigger_id(100), "DK-TRIGGER-100-ROADMAP-OPTIMIZER")
+
+    def test_trigger_id_rejects_indexes_outside_one_to_one_hundred(self):
+        for index in (0, -1, 101):
+            with self.subTest(index=index):
+                with self.assertRaisesRegex(ValueError, "integer from 1 to 100"):
+                    trigger_id(index)
+
+    def test_trigger_id_rejects_non_integer_indexes(self):
+        for index in (True, False, 1.5, "1", None):
+            with self.subTest(index=index):
+                with self.assertRaisesRegex(ValueError, "integer from 1 to 100"):
+                    trigger_id(index)
+
     def test_exactly_100_canonical_owner_trigger_ids(self):
         self.assertEqual(len(TRIGGER_NAMES), 100)
         self.assertEqual(len(TASKS), 100)

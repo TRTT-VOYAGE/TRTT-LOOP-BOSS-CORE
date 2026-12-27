@@ -108,6 +108,11 @@ TRIGGER_NAMES = [
 ]
 
 def trigger_id(index: int) -> str:
+    """Return a canonical trigger ID for a one-based index from 1 through 100."""
+    if isinstance(index, bool) or not isinstance(index, int):
+        raise ValueError("Trigger index must be an integer from 1 to 100")
+    if not 1 <= index <= len(TRIGGER_NAMES):
+        raise ValueError("Trigger index must be an integer from 1 to 100")
     return f"DK-TRIGGER-{index:03d}-{TRIGGER_NAMES[index - 1]}"
 
 TASKS = {
