@@ -36,7 +36,11 @@ jobs:
         env:
           RESOURCE_ID: ${{ inputs.resource_id }}
           RUN_ID: ${{ github.run_id }}
+          PYTHONPATH: operations
         run: |
+          case "$RESOURCE_ID" in
+            ''|*[!0-9]*) echo "BLOCKED: resource_id must contain decimal digits only." >&2; exit 2 ;;
+          esac
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           BRANCH="promotion/godown-${RESOURCE_ID}-${RUN_ID}"
