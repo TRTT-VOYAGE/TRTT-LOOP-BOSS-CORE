@@ -12,7 +12,7 @@
 | 004 | Verify that pull-request events alone do not start this workflow | NOT TESTED | [Workflow](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/auto-machine-by-pull-request-20261226/.github/workflows/loop-boss.yml) |
 | 005 | Verify NO WORK summary and no branch/PR creation when no PENDING jobs remain | NOT TESTED | [Runbook](LOOP-BOSS-RUNBOOK.md) |
 | 006 | Verify the Draft PR read-back metadata in the Actions run summary against GitHub | NOT TESTED | [Runbook](LOOP-BOSS-RUNBOOK.md) |
-| 007 | Verify one Owner-started run selects this task and opens/read-backs exactly one isolated Draft PR with its generated scaffold | PENDING | — |
+| 007 | Verify one Owner-started run selects this task and opens/read-backs exactly one isolated Draft PR with its generated scaffold | DONE | [Run #52029191660](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52029191660) · [Draft PR #753](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/753) |
 
 ## Queue update rule
 
