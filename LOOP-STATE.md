@@ -147,7 +147,7 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 **Owner authorization:** Phase A through Phase F execution authorized in the current conversation.  
 **Blueprint:** BRIDGE STAIRCASE v1.0  
 **Cycle state:** Phase A audit PASS; Phase B design PASS; Phase C implementation PARTIAL (5 of 6 Hubs); Phase D validation: 3 Hubs PASS, TheRules RECOVERY, CORE checks PASS; Phase E Mother accounting in progress; Phase F report pending.  
-**CORE Parent:** Mother #682. CORE Bridge #773 was merged by Owner and is historical only.
+**CORE Parent / Mother Ledger:** [CORE #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) — OPEN / DRAFT / UNMERGED. CORE Bridge #773 was merged by Owner and is historical only.
 
 ### Six-Hub Health Monitor
 
