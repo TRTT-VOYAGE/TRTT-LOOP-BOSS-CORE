@@ -28,7 +28,7 @@ jobs:
             const byNumber = new Map(allPRs.map(item => [item.number, item]));
 
             function parentOf(item) {
-              const match = (item.body || "").match(/^Parent-Loop:\\s*#(\\d+)\\s*$/im);
+              const match = (item.body || "").match(/^Parent-Loop:\s*#(\d+)\s*$/im);
               return match ? Number(match[1]) : null;
             }
 
@@ -86,7 +86,7 @@ jobs:
               "| " + item.loop + " | [#" + item.pr + "](" +
               context.serverUrl + "/" + context.repo.owner + "/" +
               context.repo.repo + "/pull/" + item.pr + ") |"
-            ).join("\\n");
+            ).join("\n");
 
             const body = [
               marker,
@@ -100,7 +100,7 @@ jobs:
               "",
               "This record is written only on the current PR. Ancestor PR comments are never rewritten.",
               "The append-only lifecycle snapshots for this PR are recorded separately on Mother #744."
-            ].join("\\n");
+            ].join("\n");
 
             const comments = await github.paginate(
               github.rest.issues.listComments,
