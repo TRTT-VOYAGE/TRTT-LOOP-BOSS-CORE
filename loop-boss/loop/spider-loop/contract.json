@@ -115,7 +115,8 @@
   "notes": [
     "Repository links and graph edges do not prove runtime integration.",
     "A next candidate is a proposal only and requires a fresh LOOP BOSS authorization decision.",
-    "Discovery repository identity discrepancy remains HOLD until ABU TAHER reconciles it."
+    "Discovery repository identity discrepancy remains HOLD until ABU TAHER reconciles it.",
+    "TheRules PR #271 portfolio delegation does not override this local Spider Web contract. assistant_merge=false; all merges in this workflow remain Owner-only, and Mother PR #682 stays OPEN and unmerged."
   ],
   "gup_responsibility_bridge": {
     "charter_ref": "loop-boss/architecture/six-hub-responsibility-charter.json",
