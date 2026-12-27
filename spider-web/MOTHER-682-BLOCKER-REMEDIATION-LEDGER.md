@@ -242,3 +242,26 @@ This verification applies to the worker/workflow remediation code commit head `2
 - Permanent Mother Task Pool Validation: [run 52100467683](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52100467683)
 
 **Interpretation:** This bounded code-remediation slice passed its relevant automated checks at the cited code head. Two owner-gated/draft-only jobs were skipped and are not PASS. The repository remains NOT READY for Master Promotion because the other governance, privacy, inventory, event-integrity, architecture and live-safety blockers remain open. No live workflow or fleet action was run.
+
+
+### Security hardening preflight — 2026-12-27
+
+Scope: static review of the exact Mother #682 head `e8212e73dd9668c67f2f45d68119e94c0e33a835` and the Fleet/Receiver/Godown workflow and worker files. No workflow was dispatched.
+
+Confirmed positive controls:
+- Fleet Dispatcher and Receiver Rollout workflows are Owner-actor gated to `TRTT-VOYAGE`, use `contents: read`, and checkout with `persist-credentials: false`.
+- Godown resource ID is passed through a quoted environment variable and validated as decimal digits before shell use and again by the Python worker.
+- Godown source file pins, explicit allowlist, five review fields, owner approval metadata, non-overwrite policy, and shared canonical manifest path are checked by the worker.
+- Exact-head Mother checks: 8 SUCCESS, 2 SKIPPED, 0 FAILURE. Exact-head Golden Child checks: 4 SUCCESS, 2 SKIPPED, 0 FAILURE. SKIPPED is not PASS.
+
+New security blockers found in `.github/workflows/godown-approved-resource-promotion.yml` and related workers:
+1. The promotion job has no explicit `if: github.actor == 'TRTT-VOYAGE'` Owner-actor gate; environment protection is configured by name but actual reviewer/bypass settings are NOT VERIFIED.
+2. Workflow-wide `contents: write` and `pull-requests: write` permissions apply to every step; split read/validate and write/PR stages or otherwise minimize token exposure.
+3. Checkout uses `persist-credentials: true`; credential persistence is required by the current git-push implementation but increases exposure. Replace with a narrowly scoped, explicitly passed write credential only at the push step, after reviewing secret policy.
+4. Third-party actions use mutable tags (`actions/checkout@v4`, `actions/setup-python@v5`) rather than verified full commit SHAs; current runtime compatibility of these old major tags must be reviewed before pinning/upgrading.
+5. The promotion step stages the broad `promoted/godown` directory. Add a manifest-derived exact-path staging check and reject any unexpected staged path.
+6. Receipt validation checks that destination files exist but does not independently verify their content digest against the approved source blob pin after writing.
+7. File decoding uses permissive base64 decoding (`validate=False`); require strict decoding and test malformed input.
+8. Path checks reject traversal strings but do not explicitly prove resolved destination paths remain beneath the repository root in the presence of pre-existing symlinked directories.
+
+Disposition: remediation plan prepared; no settings, secrets, environments, branch protections, workflow dispatch, live promotion or default-branch changes made. Keep Godown Promotion dormant until the Owner gate, environment protection, least-privilege token design, immutable action pins, exact staging, receipt digest and path containment tests are verified. Master Promotion remains NOT CLEARED.
