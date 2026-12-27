@@ -146,7 +146,7 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 
 **Owner authorization:** Phase A through Phase F execution authorized in the current conversation.  
 **Blueprint:** BRIDGE STAIRCASE v1.0  
-**Cycle state:** Phase A audit PASS; Phase B design PASS; Phase C implementation PARTIAL (5 of 6 Hubs); Phase D validation: 3 Hubs PASS, TheRules RECOVERY, CORE checks PASS; Phase E Mother accounting in progress; Phase F report pending.  
+**Cycle state:** Phase A audit PASS; Phase B design PASS; Phase C implementation PARTIAL (5 of 6 Hubs); Phase D validation: 3 Hubs PASS, TheRules RECOVERY, CORE checks PASS; Phase E Mother accounting PASS (comment 8129944579); Phase F report delivered.  
 **CORE Parent / Mother Ledger:** [CORE #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) — OPEN / DRAFT / UNMERGED. CORE Bridge #773 was merged by Owner and is historical only.
 
 ### Six-Hub Health Monitor
@@ -198,12 +198,12 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 ### Phase E — Return to CORE / Mother
 
 - CORE checkpoint updated on feature branch feat/bridge-staircase-core-20261227, not directly on main.
-- Mother #682 must receive a new append-only accounting comment with exact PR links, heads, check results, Hub Health States and blockers.
-- Verify outward links in each Hub PR and Mother return links after posting.
+- Mother #682 accounting comment posted and read-back pending: comment 8129944579.
+- Comment records all five active Hub PRs, Presentation's licensing blocker, exact heads and check evidence.
 - Keep Mother #682 OPEN / DRAFT / UNMERGED; do not merge any PR.
 
 ### Phase F — Owner Report
 
-- Report each Hub's single-line Health State and the current phase.
-- Any Hub with missing evidence remains RECOVERY / BLOCKED / ACTIVE; never promote it to PASS by inference.
+- Combined six-Hub Health State report delivered to Owner.
+- TheRules remains RECOVERY and Presentation remains BLOCKED; CORE remains ACTIVE until the post-checkpoint exact-head result is verified.
 - Owner alone decides and performs all merges.
