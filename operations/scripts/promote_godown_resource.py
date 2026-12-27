@@ -179,7 +179,7 @@ def promote(manifest:dict[str,Any],resource_id:str,token:str,output_root:Path)->
 
 def main()->int:
     parser=argparse.ArgumentParser()
-    parser.add_argument("--manifest",default="registry/godown-transfer-approvals.json")
+    parser.add_argument("--manifest", default=str(DEFAULT_MANIFEST))
     parser.add_argument("--resource-id",required=True)
     parser.add_argument("--output-root",default=".")
     parser.add_argument("--token-env",default="GODOWN_READ_TOKEN")
