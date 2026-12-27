@@ -14,11 +14,11 @@ This file is the CORE control specification for the six Hub Bridge Staircases. I
 
 | Hub | Repository | Existing Bridge | Work location | Initial state |
 |---|---|---:|---|---|
-| CORE | TRTT-LOOP-BOSS-CORE | #773 merged | New Child PR; direct Parent #682 | ACTIVE |
-| Governance | TheRules | #281 open | Existing Bridge branch | ACTIVE |
-| Discovery | TRTT-LOOP-BOSS-DISCOVERY | #724 open | Existing Bridge branch | ACTIVE |
-| CRM | TRTT-LOOP-BOSS-CRM | #78 open | Existing Bridge branch | ACTIVE |
-| Publishing | TRTT-Voyage-Publishing-Website | #266 open | Existing Bridge branch | ACTIVE |
+| CORE | TRTT-LOOP-BOSS-CORE | #773 merged | New Child PR #780; direct Parent #682 | ACTIVE |
+| Governance | TheRules | #281 open | Existing Bridge branch | RECOVERY — SVG preview fix committed; exact-head re-test running |
+| Discovery | TRTT-LOOP-BOSS-DISCOVERY | #724 open | Existing Bridge branch | PASS — exact-head workflow + read-back |
+| CRM | TRTT-LOOP-BOSS-CRM | #78 open | Existing Bridge branch | PASS — exact-head workflow + read-back |
+| Publishing | TRTT-Voyage-Publishing-Website | #266 open | Existing Bridge branch | PASS — exact-head PR checks + read-back |
 | Presentation | TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER | #27 open | Existing Bridge branch | BLOCKED — LICENSE file not found on inspected Bridge branch; local instructions say unclear/missing licence means no change |
 
 The five non-CORE Hub Bridge branches are preserved. CORE work is a new Child PR whose direct Parent is Mother #682, not merged Bridge #773.
@@ -64,6 +64,15 @@ A state label without evidence is not a valid health result. NOT TESTED, SKIPPED
 - Cross-repository links prove navigation/traceability only, not Git ancestry, API integration, deployment, runtime operation or ONBOARDED status.
 - Child PRs remain OPEN / READY FOR REVIEW. Mother #682 remains OPEN / DRAFT / UNMERGED.
 - Owner alone merges. No assistant merge, self-approval, bypass, default-branch write, deployment, release, publication or runtime activation.
+
+## Evidence snapshot — 2026-12-27
+
+- CORE Child PR #780: OPEN / READY FOR REVIEW / UNMERGED; exact head `e7340f7f580282ce3ae50b5e63b106257e002351`; Parent Mother #682.
+- TheRules #281: current head `e299a9dad7c7269a03e58d981f7db5354d58c0ed`; Repository Quality recovery run `52167881270` is in progress. Previous failure `52167655144` was the missing SVG preview and has been corrected using the existing SVG asset.
+- Discovery #724: current head `3f865c532ee757967de81b8ef96faf8953c8e3b0`; workflow run `52167657129` SUCCESS.
+- CRM #78: current head `2c761c8a39c5596390bd354a4ebb1e9fe2de98a3`; workflow run `52167661325` SUCCESS.
+- Publishing #266: current head `5f38e1c97211d871fe45b47adc6536762711e261`; five exact-head PR workflows SUCCESS; V106 protected check `52167666058` SKIPPED and not counted as PASS. No live publication/deployment.
+- Presentation #27: BLOCKED — LICENSE, LICENSE.md, LICENSE.txt and COPYING are absent on inspected main; no changes made.
 
 ## Recovery and continuity
 
