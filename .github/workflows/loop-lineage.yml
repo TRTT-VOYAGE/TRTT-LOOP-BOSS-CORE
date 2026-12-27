@@ -5,101 +5,119 @@ on:
     types: [opened, reopened, edited, synchronize]
 
 permissions:
-  pull-requests: write
+  pull-requests: read
   issues: write
 
 jobs:
   lineage:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/github-script@v7
+      - name: Build verified ancestry and update only this PR
+        uses: actions/github-script@v7
         with:
           script: |
-            const pr = context.payload.pull_request;
-            const body = pr.body || "";
-            const match = body.match(/Parent-Loop:\s*#(\d+)/i);
-            const parent = match ? Number(match[1]) : null;
-            const marker = "<!-- loop-lineage -->";
+            const current = context.payload.pull_request;
+            if (!current) throw new Error("Missing pull_request payload.");
 
-            async function getData(num) {
-              const comments = await github.paginate(
-                github.rest.issues.listComments,
-                { ...context.repo, issue_number: num }
-              );
-              const found = comments.find(c => c.body.includes(marker));
-              if (!found) return { chain: [], commentId: null };
-              const json = found.body.match(/<!-- lineage-json: (.*) -->/);
-              return {
-                chain: json ? JSON.parse(json[1]) : [],
-                commentId: found.id
-              };
+            const marker = "<!-- loop-lineage-record -->";
+            const allPRs = await github.paginate(
+              github.rest.pulls.list,
+              { ...context.repo, state: "all", per_page: 100 }
+            );
+            const byNumber = new Map(allPRs.map(item => [item.number, item]));
+
+            function parentOf(item) {
+              const match = (item.body || "").match(/^Parent-Loop:\\s*#(\\d+)\\s*$/im);
+              return match ? Number(match[1]) : null;
             }
 
-            async function siblings(parentNum) {
-              const prs = await github.paginate(
-                github.rest.pulls.list,
-                { ...context.repo, state: "all", per_page: 100 }
-              );
-              return prs
-                .filter(p => new RegExp(`Parent-Loop:\\s*#${parentNum}\\b`, "i").test(p.body || ""))
-                .sort((a, b) => a.number - b.number)
-                .map(p => p.number);
-            }
+            // Follow each PR's own Parent-Loop declaration. Never trust a
+            // copied descendant chain from an ancestor's mutable comment.
+            const reversePath = [];
+            const visited = new Set();
+            let cursor = current;
 
-            let chain = [];
-            let myLoop = "001";
-
-            if (parent) {
-              const p = await getData(parent);
-              chain = p.chain;
-              if (!chain.length) chain = [{ pr: parent, loop: "001" }];
-              const parentLoop = chain.length ? chain[chain.length - 1].loop : "001";
-              const depth = chain.length + 1;
-              const sibs = await siblings(parent);
-              const idx = sibs.indexOf(pr.number);
-              const letter = String.fromCharCode(65 + Math.max(idx, 0));
-              const base = String(depth).padStart(3, "0");
-              const parentSuffix = parentLoop.includes("-") ? parentLoop.split("-")[1] : "";
-              myLoop = sibs.length > 1 || parentSuffix
-                ? `${base}-${parentSuffix}${letter}`
-                : base;
-            }
-
-            if (!chain.some(e => e.pr === pr.number)) {
-              chain.push({ pr: pr.number, loop: myLoop });
-            } else {
-              chain = chain.map(e => e.pr === pr.number ? { ...e, loop: myLoop } : e);
-            }
-
-            const rows = chain.map(e =>
-              `| ${e.loop} | #${e.pr} | ${e.pr === pr.number ? "এই pull" : ""} |`
-            ).join("\n");
-
-            const text = `${marker}
-            <!-- lineage-json: ${JSON.stringify(chain)} -->
-            ## Loop Lineage
-            | Loop | Pull | Note |
-            | --- | --- | --- |
-            ${rows}
-
-            Parent: ${parent ? "#" + parent : "none"}
-            Chain: ${chain.map(e => e.loop + " (#" + e.pr + ")").join(" -> ")}`;
-
-            for (const e of chain) {
-              const old = await getData(e.pr);
-              if (old.commentId) {
-                await github.rest.issues.updateComment({
-                  ...context.repo, comment_id: old.commentId, body: text
-                });
-              } else {
-                await github.rest.issues.createComment({
-                  ...context.repo, issue_number: e.pr, body: text
-                });
+            while (cursor) {
+              if (visited.has(cursor.number)) {
+                throw new Error("Cycle detected in Parent-Loop ancestry at #" + cursor.number);
               }
+              visited.add(cursor.number);
+              reversePath.push(cursor);
+              const parentNumber = parentOf(cursor);
+              if (parentNumber === null) break;
+              const parent = byNumber.get(parentNumber);
+              if (!parent) {
+                throw new Error("Parent-Loop references missing PR #" + parentNumber);
+              }
+              cursor = parent;
             }
 
-            await github.rest.issues.addLabels({
-              ...context.repo,
-              issue_number: pr.number,
-              labels: ["loop-" + myLoop]
-            }).catch(() => {});
+            const path = reversePath.reverse();
+            if (path[path.length - 1].number !== current.number) {
+              throw new Error("Ancestry did not terminate at the current PR.");
+            }
+            if (new Set(path.map(item => item.number)).size !== path.length) {
+              throw new Error("Duplicate PR detected in ancestry.");
+            }
+
+            function siblings(parentNumber) {
+              return allPRs
+                .filter(item => parentOf(item) === parentNumber)
+                .sort((a, b) => a.number - b.number);
+            }
+
+            const chain = path.map((item, index) => {
+              if (index === 0) return { pr: item.number, loop: "001" };
+              const parentNumber = path[index - 1].number;
+              const peers = siblings(parentNumber);
+              const peerIndex = peers.findIndex(peer => peer.number === item.number);
+              if (peerIndex < 0) {
+                throw new Error("Current PR is absent from its verified sibling set.");
+              }
+              const depth = String(index + 1).padStart(3, "0");
+              const suffix = peers.length > 1
+                ? String.fromCharCode(65 + peerIndex)
+                : "";
+              return { pr: item.number, loop: depth + suffix };
+            });
+
+            const rows = chain.map(item =>
+              "| " + item.loop + " | [#" + item.pr + "](" +
+              context.serverUrl + "/" + context.repo.owner + "/" +
+              context.repo.repo + "/pull/" + item.pr + ") |"
+            ).join("\\n");
+
+            const body = [
+              marker,
+              "## Verified PR ancestry",
+              "",
+              "| Loop | Pull request |",
+              "| --- | --- |",
+              rows,
+              "",
+              "Parent-Loop: " + (parentOf(current) === null ? "none" : "#" + parentOf(current)),
+              "",
+              "This record is written only on the current PR. Ancestor PR comments are never rewritten.",
+              "The append-only lifecycle snapshots for this PR are recorded separately on Mother #744."
+            ].join("\\n");
+
+            const comments = await github.paginate(
+              github.rest.issues.listComments,
+              { ...context.repo, issue_number: current.number, per_page: 100 }
+            );
+            const existing = comments.find(comment => comment.body.includes(marker));
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                ...context.repo,
+                comment_id: existing.id,
+                body
+              });
+            } else {
+              await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number: current.number,
+                body
+              });
+            }
