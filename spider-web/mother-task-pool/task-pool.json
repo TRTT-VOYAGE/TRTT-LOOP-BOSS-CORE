@@ -5019,9 +5019,9 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52114569551",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761#issuecomment-8121282699"
       ],
-      "next_action": "Keep Golden Child PR #761 OPEN / DRAFT at current exact head db7c4b6a2e95d423d8f5265d48af20c6f408ccdf. Exact-head automatic pull_request validation: 4 distinct workflow categories SUCCESS, 2 SKIPPED, 0 FAILURE, 0 QUEUED; SKIPPED is not PASS. Remaining acceptance work: full current-state refresh of the 436 public identity inventory and fork content/provenance/licence/privacy audit. Do not mark DONE or reduce remaining count until these gates are complete. No event appended: overlay raw-line SHA-256 anchors and explicit Owner approval remain unresolved.",
+      "next_action": "Keep Golden Child PR #761 OPEN / DRAFT / UNMERGED. Current exact head 58440fea047e11398ef8b09478ff3a7ebfb849d9 adds the Discovery admission read-only audit to the Appendix. Its own exact-head workflow runs/statuses were absent at read-back: NOT RUN / NOT VERIFIED. Prior head db7c4b6a2e95d423d8f5265d48af20c6f408ccdf had 4 distinct workflow categories SUCCESS and 2 SKIPPED; those results do not validate the current head. Remaining acceptance work: full current-state refresh of the 436 public identity inventory and fork content/provenance/licence/privacy audit. Do not mark DONE. Discovery DKLP-0004 remains QUEUED / First-Step Gate NOT_RUN; no Discovery PR was opened because task-specific PR-event test authorization and Gate PASS evidence are absent.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761",
-      "head_sha": "db7c4b6a2e95d423d8f5265d48af20c6f408ccdf",
+      "head_sha": "58440fea047e11398ef8b09478ff3a7ebfb849d9",
       "created_on": "2026-12-27",
       "updated_on": "2026-12-27",
       "branch": "feat/dklp-0126-owner-confirmed-436-baseline-20261227"
