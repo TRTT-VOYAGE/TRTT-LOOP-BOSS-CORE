@@ -236,3 +236,15 @@
 - **Checks:** this documentation commit requires fresh exact-head checks. No result is claimed until GitHub reports it.
 - **Screenshot evidence:** NONE.
 - **Owner decision:** PENDING for any exception that would permit Discovery PR-event tests. No Discovery branch/PR, test dispatch, crawler/network run, cross-repository write, merge, deployment, settings change or default-branch write was performed.
+
+
+## LOOP 017 — LOOP-BODY.md 14-Step Operating Contract
+
+- **Date:** 2026-12-28
+- **Title:** Add Owner-supplied LOOP-BODY.md with exact 14-step diagram and one-line explanations.
+- **PR:** Pending creation; Parent Mother #682.
+- **Status:** ACTIVE — exact diagram/file/link/count verification pending.
+- **Files changed:** `LOOP-BODY.md` (new); `LOOP-STATE.md`; this Appendix.
+- **Checks and actual outcomes:** File creation API returned commit `6a2429e36e914daabc964c4b4efb7419b98ddb71`; read-back, bidirectional links, exact diagram comparison and 14-step count not yet run at this checkpoint.
+- **Owner decision:** No merge. Mother #682 remains OPEN / DRAFT / UNMERGED.
+- **Screenshot evidence:** NONE.
