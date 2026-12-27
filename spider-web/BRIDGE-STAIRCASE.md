@@ -4,7 +4,7 @@
 **Control Hub:** TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE  
 **Direct Parent:** [Mother PR #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) — OPEN / DRAFT / UNMERGED  
 **Former CORE Bridge:** [#773](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/773) — CLOSED / MERGED by Owner; historical reference only  
-**Current Health State:** ACTIVE — CORE staircase Child PR under construction
+**Current Health State:** PASS — exact-head workflow evidence and Mother return accounting recorded
 
 ## Purpose
 
@@ -14,7 +14,7 @@ This file is the CORE control specification for the six Hub Bridge Staircases. I
 
 | Hub | Repository | Existing Bridge | Work location | Initial state |
 |---|---|---:|---|---|
-| CORE | TRTT-LOOP-BOSS-CORE | #773 merged | New Child PR #780; direct Parent #682 | ACTIVE |
+| CORE | TRTT-LOOP-BOSS-CORE | #773 merged | New Child PR #780; direct Parent #682 | PASS — exact-head checks and Mother return link verified |
 | Governance | TheRules | #281 open | Existing Bridge branch | RECOVERY — SVG preview fix committed; exact-head re-test running |
 | Discovery | TRTT-LOOP-BOSS-DISCOVERY | #724 open | Existing Bridge branch | PASS — exact-head workflow + read-back |
 | CRM | TRTT-LOOP-BOSS-CRM | #78 open | Existing Bridge branch | PASS — exact-head workflow + read-back |
