@@ -39,7 +39,7 @@
 
 ### Latest technical validation
 
-The task-pool validator now enforces the checked-in JSON Schema, reconciles snapshot counts against task/event/target/private-lane records, and supports append-only events after the historical overlay by using the effective hash head. The exact-head run on `20c8cb2c387dc37880d781a08f689b29aaabfe6e` passed the validator and all 17 then-current regression tests. The next revision adds a broken-effective-link regression test; its exact-head run must pass before this revision is marked verified. No production event was appended.
+The task-pool validator now enforces the checked-in JSON Schema, reconciles snapshot counts against task/event/target/private-lane records, and supports append-only events after the historical overlay by using the effective hash head. Exact-head run on `255eb27d1df97e0dc668aed105968f8191be4ac9` passed the validator, JSON Schema, snapshot reconciliation and all 18 regression tests. Eight check runs succeeded; two were skipped (not passes) under the Draft-only workflow conditions. No production event was appended.
 
 
 The current four-step LOOP and PR Staircase in the machine-readable contracts are authoritative. Older five-step cycle descriptions below are retained as historical context only; they do not override the current four-step LOOP.

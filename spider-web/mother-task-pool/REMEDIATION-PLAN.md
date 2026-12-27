@@ -7,7 +7,7 @@
 ## 1. Current evidence
 
 - The original failure snapshot concerned event-hash mismatches on records 97–101. That is historical context, not the current validator result.
-- The checked-in overlay covers historical records 97–103; the event log contains 103 records. On exact head `20c8cb2c387dc37880d781a08f689b29aaabfe6e`, JSON Schema enforcement, snapshot reconciliation, append-after-overlay validation and all 17 regression tests passed. The next revision adds an explicit broken-effective-link regression test and requires a fresh exact-head run.
+- The checked-in overlay covers historical records 97–103; the event log contains 103 records. On exact head `255eb27d1df97e0dc668aed105968f8191be4ac9`, JSON Schema enforcement, snapshot reconciliation, append-after-overlay validation and all 18 regression tests passed. Eight check runs succeeded; two were skipped under Draft-only conditions and are not passes.
 - Historical failed run on intermediate head `6ea32a73ac98f15c40ab0fb47a7e11876c9caa7a` exposed an unsafe dependency-cycle traversal; the workflow log was inspected and the defect was corrected in commit `a03933bf15b3506bfd3b80e20ae9d77412b77983`.
 - The overlay compares parsed JSON source payloads and preserves original event hashes as anchors. It does not currently store raw-line SHA-256 digests, so byte-for-byte source-line immutability is not independently proven.
 - No explicit Owner approval for the overlay-based repair method was found in the reviewed decision record. Technical validator success does not imply governance approval; this decision remains WAITING_FOR_OWNER.
@@ -26,7 +26,7 @@
    - the effective previous-event hash after applying the repair overlay;
    - the reason, repair version, and validation method.
 4. The validator now verifies the parsed source payload against the overlay and verifies the effective event chain, including new append-only records after the overlay. Remaining work: add raw-line SHA-256 anchors to the overlay and validate them to prove byte-for-byte source-line immutability.
-5. The current suite covers untouched history, overlay tampering/missing records, modified payloads, broken dependencies, snapshot drift and appended events. The next revision adds the explicit broken effective previous-hash-link case; raw-line tamper testing remains pending until raw-line digests exist.
+5. The current 18-test suite covers untouched history, overlay tampering/missing records, modified payloads, broken effective previous-hash links, malformed dependencies, schema constraints, snapshot drift and appended events. Raw-line tamper testing remains pending until raw-line digests exist.
 6. Keep the original `event_hash` values visible in the source log; never silently replace them. The validator must clearly report that records are verified through an explicit repair overlay, not pretend the original embedded hashes were valid.
 
 **Owner decision still required:** approve or reject the already-implemented overlay-based repair method. No embedded event hashes have been rewritten as part of this update. Any future event-log rewrite, raw-history rewrite or force-push is a separate decision requiring explicit Owner authorization and a preservation plan.
@@ -52,7 +52,7 @@ All of the following must be true:
 
 - [ ] Owner has explicitly approved the overlay-based event-integrity repair method (approval not found in the reviewed record).
 - [ ] Raw-line SHA-256 anchors are added and independently validated.
-- [x] Schema-enforcing validator, snapshot reconciliation and append-after-overlay support passed with 17 tests on exact head `20c8cb2c387dc37880d781a08f689b29aaabfe6e`; next revision requires fresh exact-head revalidation.
+- [x] Schema-enforcing validator, snapshot reconciliation and append-after-overlay support passed with 18 tests on exact head `255eb27d1df97e0dc668aed105968f8191be4ac9`.
 - [ ] Owner has approved the privacy-remediation scope and any required history operation.
 - [ ] Public surfaces have been sanitized and independently rescanned; no private identifiers remain in the approved public scope.
 - [ ] All required workflows on the exact current PR head have completed successfully.
