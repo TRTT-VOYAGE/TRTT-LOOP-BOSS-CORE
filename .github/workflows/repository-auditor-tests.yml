@@ -6,12 +6,14 @@ on:
       - "tools/**"
       - "tests/**"
       - ".github/workflows/repository-auditor-tests.yml"
+      - "spider-web/audit/**"
   push:
     branches: [main]
     paths:
       - "tools/**"
       - "tests/**"
       - ".github/workflows/repository-auditor-tests.yml"
+      - "spider-web/audit/**"
 
 permissions:
   contents: read
@@ -26,3 +28,5 @@ jobs:
           python-version: "3.11"
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+      - name: Reproduce 21-lane PageRank and integrity assertions
+        run: python spider-web/audit/pagerank_21_lane.py
