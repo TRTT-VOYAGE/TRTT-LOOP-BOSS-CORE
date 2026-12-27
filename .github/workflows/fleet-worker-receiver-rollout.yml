@@ -48,4 +48,5 @@ jobs:
           TARGET_SCOPE: ${{ inputs.target_scope }}
           TARGET_REPO: ${{ inputs.repo_name }}
           TARGET_BATCH_INDEX: ${{ inputs.batch_index }}
-        run: python3 scripts/rollout_worker_receivers.py
+          PYTHONPATH: operations
+        run: python3 operations/scripts/rollout_worker_receivers.py
