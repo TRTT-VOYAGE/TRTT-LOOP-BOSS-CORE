@@ -303,3 +303,31 @@ Scope: remediate the eight security findings from the preceding security preflig
 - Mother #682 and Golden Child #761 remain OPEN / DRAFT / UNMERGED. Master Promotion remains NOT CLEARED.
 
 **Owner decision:** PENDING review. No merge or live action is authorized by this remediation record.
+
+
+#### Corrective test cycle and exact-head verification — 2026-12-27
+
+The first validation of code head `684c9832ecbec7e2ca6733b0b84eb7049026261c` exposed two receipt regressions. These failures are preserved:
+- [Godown Resource Transfer Worker CI — run 52103336200](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103336200): **FAILURE**. Two receipt tests exposed a missing-root exception escaping as `FileNotFoundError` and an old fixture using a placeholder blob SHA that no longer satisfied independent Git blob verification.
+- [Local Brain Starter CI — run 52103336141](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103336141): **FAILURE**. The full 647-test suite surfaced the same two receipt errors. The C native tests, Python compilation and other successful steps did not erase those failures.
+
+Corrective changes:
+- Receipt worker now converts a missing/inaccessible transfer root into the declared fail-closed `ReceiptError`.
+- Existing receipt fixture now derives the expected Git blob SHA-1 from the exact `MIT License\\n` bytes rather than a placeholder.
+- Corrective commits: `e0c34e65c64bbaa6bc5b423aa783a5f4cf7f920f` (receipt worker) and `682beb4c2d3b58e4d7fa9b79ba5e07527de60bba` (receipt regression fixture / final code head).
+
+**Final exact-code-head results for `682beb4c2d3b58e4d7fa9b79ba5e07527de60bba`:**
+- [Godown Resource Transfer Worker CI — run 52103441548](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441548): **SUCCESS**. Promotion tests, receipt tests, canonical worker-path tests, both worker compilations and CLI help all succeeded.
+- [Local Brain Starter CI — run 52103441566](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441566): **SUCCESS**. Full Python suite: **647 tests, OK**; C native tests with sanitizers, Python compilation and browser-client syntax also succeeded.
+- [Permanent Mother Task Pool Validation — run 52103441538](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441538): **SUCCESS**.
+- [DR-DK Independent Code Review Gate — run 52103441559](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441559): **SUCCESS**.
+- [LOOP BOSS Structure Validation — run 52103441585](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441585): **SUCCESS**.
+- [Documentation Build — run 52103441621](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441621): **SUCCESS**.
+- [Loop Lineage — run 52103441528](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441528): **SUCCESS**.
+- [Mobile Triage Report — run 52103441541](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441541): **SUCCESS**.
+- [DR-DK Green Merger Scenario — run 52103441734](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441734): **SKIPPED**.
+- [One-Shot Loop Auto Engine Draft-only verifier — run 52103441537](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441537): **SKIPPED**.
+
+Summary at the final code head: **8 SUCCESS / 2 SKIPPED / 0 remaining pending / 0 active failures**. SKIPPED jobs are not counted as PASS. The two initial failed runs remain part of the audit history and are not deleted or reclassified.
+
+The above checks validate the code head only. Subsequent ledger and Appendix documentation commits require their own exact-head refresh. Environment reviewer/bypass settings remain NOT VERIFIED; no workflow dispatch or live resource promotion was attempted. Mother #682 and Golden Child #761 remain OPEN / DRAFT / UNMERGED; Master Promotion remains NOT CLEARED.
