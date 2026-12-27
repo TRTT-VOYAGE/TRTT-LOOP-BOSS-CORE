@@ -20,7 +20,7 @@
 | PR lifecycle | OPENED → REVIEW → TEST → ELIGIBLE FOR OWNER APPROVAL → OWNER-ONLY MERGE |
 | Assistant limit | Stage 4; stop and wait |
 | Mother #682 | OPEN / NEVER MERGE / NEVER CLOSE |
-| Task records | 125; status counts: DONE=34, ACTIVE=2, QUEUED=86, BLOCKED=2, WAITING_FOR_OWNER=1 |
+| Task records | 125; status counts: DONE=36, ACTIVE=0, QUEUED=86, BLOCKED=2, WAITING_FOR_OWNER=1 |
 | Canonical public target set | 104 unique repositories |
 | Last recorded public inventory | 436 = 104 non-forks + 332 fork candidates (2026-12-24 snapshot) |
 | Owner-stated 386 target | NOT_RECONCILED; DKLP-0122 WAITING_FOR_OWNER |
@@ -260,7 +260,7 @@ This is a navigation, lineage and traceability structure only; it does not creat
 
 ## Master GitHub Architecture Blueprint — imported to Mother #682
 
-**Canonical architecture:** [TRTT-VOYAGE/TheRules — MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md)  
+**Canonical architecture:** [TRTT-VOYAGE/TheRules — MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md](https://github.com/TRTT-VOYAGE/TheRules/blob/7a66058ba82e9adc7a7ce6a8625ec81b3703c319/docs/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md)  
 **Approval record:** [TheRules PR #220](https://github.com/TRTT-VOYAGE/TheRules/pull/220) — merged; approval merge SHA `b791aabc9733b4d1c96f54c5b9594a73a92600ed).  
 **Mother #682 snapshot:** [local blueprint copy](../loop-boss/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md) and [architecture diagram](../loop-boss/architecture/assets/master-spider-web-gup-blueprint.svg).
 
