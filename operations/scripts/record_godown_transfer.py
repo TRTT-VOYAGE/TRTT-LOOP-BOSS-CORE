@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Record a transfer receipt in the same PR that carries the approved files."""
 from __future__ import annotations
-import argparse, json, re
+import argparse, hashlib, json, re
 from pathlib import Path
 from typing import Any
-from scripts.promote_godown_resource import DEFAULT_MANIFEST, validate_candidate
+from scripts.promote_godown_resource import (
+    DEFAULT_MANIFEST, PromotionError, git_blob_sha, safe_destination, validate_candidate,
+)
 
 SHA_RE=re.compile(r"^[0-9a-f]{40}$")
 
@@ -27,19 +29,30 @@ def record_transfer(manifest:dict[str,Any],resource_id:str,transfer_commit:str,r
     files=candidate.get("files",[])
     if not files:
         raise ReceiptError("transfer receipt requires the approved file allowlist")
+    root=root.resolve(strict=True)
     paths=[]
+    sha256_by_path={}
     for item in files:
         destination=item.get("destination_path")
         if not isinstance(destination,str) or not destination.startswith("promoted/godown/"):
             raise ReceiptError("invalid transfer destination in approved file list")
-        if not (root/destination).is_file():
-            raise ReceiptError(f"transferred file missing from working tree: {destination}")
+        try:
+            target=safe_destination(root,destination,create_parent=False)
+        except PromotionError as exc:
+            raise ReceiptError(str(exc)) from exc
+        if not target.is_file() or target.is_symlink():
+            raise ReceiptError(f"transferred regular file missing or symlinked: {destination}")
+        raw=target.read_bytes()
+        if git_blob_sha(raw)!=item.get("source_blob_sha"):
+            raise ReceiptError(f"destination Git blob digest does not match approved source pin: {destination}")
         paths.append(destination)
+        sha256_by_path[destination]=hashlib.sha256(raw).hexdigest()
     if len(paths)!=len(set(paths)):
         raise ReceiptError("duplicate transfer destinations")
     candidate["transfer_status"]="TRANSFERRED"
     candidate["transfer_commit"]=transfer_commit
     candidate["transfer_paths"]=paths
+    candidate["transfer_file_sha256"]=sha256_by_path
     summary=manifest.setdefault("summary",{})
     summary["candidate_count"]=len(manifest.get("candidates",[]))
     summary["approved_count"]=sum(c.get("decision")=="APPROVED" for c in manifest["candidates"])
