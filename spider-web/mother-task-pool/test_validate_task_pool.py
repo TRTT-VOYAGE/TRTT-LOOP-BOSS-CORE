@@ -139,6 +139,17 @@ class MotherTaskPoolValidatorTests(unittest.TestCase):
         pool["tasks"][1]["depends_on"] = None
         self.assertTrue(any("depends_on must be an array" in item for item in self.run_with(pool)))
 
+
+    def test_broken_effective_previous_hash_link_is_rejected(self):
+        lines = self.events.splitlines()
+        event = json.loads(lines[97])
+        event["previous_event_hash"] = "BROKEN_PREVIOUS_HASH"
+        lines[97] = json.dumps(event, separators=(",", ":"), ensure_ascii=False)
+        overlay = json.loads(OVERLAY_PATH.read_text(encoding="utf-8"))
+        overlay["records"]["98"]["source_payload"]["previous_event_hash"] = "BROKEN_PREVIOUS_HASH"
+        errors = self.run_with(self.pool, "\n".join(lines) + "\n", overlay)
+        self.assertTrue(any("source previous hash mismatch" in item for item in errors))
+
     def test_tampered_event_is_rejected(self):
         event = json.loads(self.events.splitlines()[0])
         event["status"] = "DONE"

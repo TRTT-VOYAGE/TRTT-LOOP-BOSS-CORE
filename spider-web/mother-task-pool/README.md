@@ -31,9 +31,16 @@
 
 ### Current hard blockers
 
-1. Event records 97–103 are verified through the explicit integrity overlay. Event 27 is a documented privacy-redaction exception: its sensitive payload fields are replaced in the current public projection, its original event hash remains the chain anchor, and the redacted payload is pinned in the overlay. Technical validation does not establish Owner approval of the overlay method; no explicit approval record has been located, so that governance decision remains WAITING_FOR_OWNER.
-2. The current task-pool projection, event 27, and nine public contract/architecture files on this branch are redacted. Historical commits and tree/blob contents across 573 enumerated head refs, plus repository fork inventory/content, have not been exhaustively audited; full history remediation remains blocked. Current-head containment PR #701 was merged by Owner on 2026-12-25T17:50:54Z.
-3. The append-only validator must support new records after the historical integrity overlay by chaining from the effective hash head. This behavior is covered by a regression test; the latest exact-head workflow result is still required before it can be called PASS.
+1. **Integrity governance — WAITING_FOR_OWNER.** Records 97–103 use the explicit overlay and the current validator verifies the effective chain, but no explicit Owner approval for the overlay method is recorded. The overlay has no raw-line SHA-256 anchors, so byte-for-byte source-line immutability is not independently proven.
+2. **Historical privacy audit — BLOCKED.** The current task-pool projection, event 27, and nine public contract/architecture files are redacted. Historical commits/tree/blob contents across 573 enumerated refs and fork content/provenance/licence have not been exhaustively audited. Owner-merged containment PR #701 does not clear historical exposure.
+3. **Inventory scope — WAITING_FOR_OWNER.** The Owner-stated 386 target is not reconciled against the recorded 436 public identities (104 non-forks + 332 fork candidates). DKLP-0122 remains WAITING_FOR_OWNER; do not silently remove 50 repositories.
+4. **Shard registry — BLOCKED.** DKLP-0006 records the TheRules shard-index/materialization contract as blocked; candidate paths returned 404. Do not invent placeholder shards.
+5. **Repository-specific gate — BLOCKED.** DKLP-0023 records a visibility/confidentiality conflict. No content inspection may proceed until the Owner resolves it.
+
+### Latest technical validation
+
+The task-pool validator now enforces the checked-in JSON Schema, reconciles snapshot counts against task/event/target/private-lane records, and supports append-only events after the historical overlay by using the effective hash head. The exact-head run on `20c8cb2c387dc37880d781a08f689b29aaabfe6e` passed the validator and all 17 then-current regression tests. The next revision adds a broken-effective-link regression test; its exact-head run must pass before this revision is marked verified. No production event was appended.
+
 
 The current four-step LOOP and PR Staircase in the machine-readable contracts are authoritative. Older five-step cycle descriptions below are retained as historical context only; they do not override the current four-step LOOP.
 

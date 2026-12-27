@@ -5472,7 +5472,11 @@
     "activation_gate": "ALL_HARD_PREFLIGHT_BLOCKERS_RESOLVED_AND_EXACT_HEAD_VALIDATION_PASS",
     "preflight_status": "BLOCKED",
     "preflight_blockers": [
-      "Current Mother branch content has been redacted in the task-pool projection, events.jsonl line 27, and nine identified public contract/architecture files. The original event hash remains the chain anchor through an explicit privacy-redaction tombstone. All 573 current head refs were enumerated, but historical commit/tree/blob contents remain unaudited. The merged PR #695 public inventory snapshot verifies 436 unique public identities (104 non-forks + 332 fork candidates), zero duplicates, complete recorded pagination and 104/104 canonical target matching; five current metadata spot-checks passed, but full 436 current-state revalidation and historical fork content/provenance/licence audit remain incomplete. Current-head containment PR #701 was merged by Owner on 2026-12-25T17:50:54Z; it does not remediate historical commits, refs or forks."
+      "Overlay-based event repair is technically validated, but explicit Owner approval is not recorded and raw-line SHA-256 anchors are absent.",
+      "Historical privacy audit remains incomplete across 573 enumerated refs; full current-state revalidation of 436 public identities and fork content/provenance/licence audit remain outstanding after current-branch containment.",
+      "Owner-stated 386 target is not reconciled against the 436 public inventory; DKLP-0122 remains WAITING_FOR_OWNER.",
+      "DKLP-0006: TheRules shard-index/materialization contract remains BLOCKED; candidate paths returned 404. Do not invent placeholder shards.",
+      "DKLP-0023: repository visibility/confidentiality conflict remains BLOCKED pending explicit Owner resolution."
     ],
     "operating_manual_path": "spider-web/OPERATING-PLAYBOOK.md",
     "loop_model": "OWNER_FOUR_STEP_LOOP",
@@ -5502,7 +5506,7 @@
       },
       "owner_stated_386_target_status": "NOT_RECONCILED — DKLP-0122 WAITING_FOR_OWNER",
       "event_records": 103,
-      "event_chain_status": "EVENT 27 PRIVACY-REDACTION TOMBSTONE PRESERVES ORIGINAL HASH; RECORDS 97-103 USE EXPLICIT INTEGRITY OVERLAY; APPEND-AFTER-OVERLAY VALIDATOR AND REGRESSION TEST IMPLEMENTED; OWNER APPROVAL FOR OVERLAY METHOD NOT RECORDED; RAW-LINE SHA256 ANCHORS ABSENT",
+      "event_chain_status": "EVENT 27 PRIVACY-REDACTION TOMBSTONE PRESERVES ORIGINAL HASH; RECORDS 97-103 USE EXPLICIT INTEGRITY OVERLAY; JSON SCHEMA, SNAPSHOT RECONCILIATION AND APPEND-AFTER-OVERLAY VALIDATOR PASSED WITH 17 TESTS ON 20c8cb2; OWNER APPROVAL NOT RECORDED; RAW-LINE SHA256 ANCHORS ABSENT",
       "private_lane_records": 2
     },
     "truth_boundary": "Prepared control-plane configuration only. No cross-repository promotion, new Child PR, merge, deployment, runtime activation or background worker is started by this record.",
