@@ -159,5 +159,3 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 | Fourth | DKLP-0030 — fail-closed news publishing approval | PASS TO PR STAGE 3 | First-Step Gate; RED reproduced; fix; final 7/7 Python 3.12 tests; exact-head PR run; four-file diff; Mother #682 plan | Expected RED ImportError on test-only head; repaired. Explicit-true provider path NOT TESTED. | 2026-12-27 — PR #11 OPEN / DRAFT / UNMERGED at `0aa7d43d831c02d35c98c9ba69ddec089455fc72` | Record final result in Mother #682; next queued candidate DKLP-0031; independent Owner review pending |
 
 **Update rule:** replace the current-state sections only with freshly verified evidence; preserve prior Loop rows as history. Never convert NOT TESTED / NOT VERIFIED / BLOCKED into PASS without a named check and read-back proof.
-
-**Update rule:** replace the current-state sections only with freshly verified evidence; preserve prior Loop rows as history. Never convert NOT TESTED / NOT VERIFIED / BLOCKED into PASS without a named check and read-back proof.
