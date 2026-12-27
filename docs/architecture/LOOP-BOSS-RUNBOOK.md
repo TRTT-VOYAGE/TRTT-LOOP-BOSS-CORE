@@ -39,6 +39,13 @@ The job checks out the Owner-selected ref (`github.ref_name`) with checkout cred
 
 The scaffold is a runner proof artifact, not generated application code. This workflow does not call an AI model, write production code, activate leaf repositories, merge, release, or deploy.
 
+### Task 008 — duplicate-guard verification sequence
+
+1. Owner starts the workflow manually on the branch containing the PENDING Task 008 row. Confirm the run passes the Owner gate, reports no existing open PR for Task 008, creates exactly one isolated branch and scaffold, opens one Draft PR titled `[LOOP BOSS] 008 — ...`, and reads it back from GitHub.
+2. Do not close or merge that Draft PR. With Task 008 still PENDING, the Owner may start the workflow once more to exercise the duplicate path. The expected result is `DUPLICATE BLOCKED`, with the existing PR URL in the summary and no new branch, file, commit, or PR.
+3. Read back both run summaries and the existing PR. Only then may a separate reviewed queue update mark Task 008 DONE with both run URLs and the PR URL. If either run differs from the expected result, record FAIL with the exact evidence; do not retry blindly.
+4. Both runs are Owner-started and finite. No schedule, cron, background worker, Ready conversion, merge, deployment, or live activation is part of this test.
+
 ## 4. Queue status contract
 
 Allowed statuses are:
