@@ -20,9 +20,10 @@ This is an operating plan, not an always-on worker. No background execution, aut
 |---|---|
 | `MASTER PROMOTE` (also `মাস্টার প্রমোট`) | Authorizes one master promotion attempt. First re-read Mother #682 and re-run all preflight gates. Start repository work only if every hard blocker is cleared and exact-head validation passes. |
 | `CONTINUE` | Starts the next finite LOOP cycle from Step 1, after the previous cycle's complete ledger update and combined report. |
+| `OWNER-APPROVED SIX-HUB CHILD BATCH` (this recorded order, 2026-12-27) | Authorizes exactly one focused Draft Child PR in each of the six canonical Operating Hub repositories listed in Section 15, each on its own feature branch. This is a one-time, scope-limited authorization; it does not authorize any additional repository, merge, publication, deployment, history rewrite, private-data disclosure, or bypass of GitHub protections. |
 | No command | Do not start a new promotion or cycle. Preparation, review and reporting already authorized in the current request may continue; no new cross-repository PR work starts. |
 
-A master promotion is not permission to bypass a blocker. If the event chain, privacy, repository identity, permissions, required checks or another hard gate is unresolved, report the exact blocker and stop before creating new repository PRs.
+A master promotion is not permission to bypass a blocker. The Owner's recorded SIX-HUB CHILD BATCH order is a separate, one-time authorization for the six named hub PRs only. It approves the integrity-overlay method for this batch and resolves the previously recorded repository visibility/scope authorization conflict for these six explicitly named public hub repositories. It does not clear the historical public-ledger privacy/provenance audit or authorize edits to redacted historical records; it does not clear or permit fabrication of the TheRules shard registry. Each child must avoid those restricted surfaces and must still pass repository identity, branch, permissions, local instructions, scoped-diff, and exact-head checks. Any child that cannot do so remains unopened.
 
 ## 3. Authority and precedence
 
@@ -36,7 +37,7 @@ Mother #682 itself is permanent: **OPEN / NEVER MERGE / NEVER CLOSE**.
 
 ### Current Spider Web execution mode — DRAFT-ONLY
 
-The active mode for this preparation and subsequent Spider Web work is **DRAFT-ONLY**. The assistant may open a focused Draft PR only after the First-Step Gate and task authorization pass. The assistant must not convert it to Ready, merge it, publish, release, deploy, write to a default branch, or activate runtime. The broader TheRules PR #271 portfolio delegation does not override this stricter local workflow rule. ABU TAHER may explicitly change this local mode.
+The active mode for this preparation and subsequent Spider Web work is **DRAFT-ONLY**. The assistant may open a focused Draft PR only after the First-Step Gate and task authorization pass. The assistant must not convert it to Ready, merge it, publish, release, deploy, write to a default branch, or activate runtime. The broader TheRules PR #271 portfolio delegation does not override this stricter local workflow rule. ABU TAHER may explicitly change this local mode. For the one-time six-hub batch ordered on 2026-12-27, the Owner expressly confirms DRAFT-ONLY child PR creation; Mother #682 remains OPEN, DRAFT, NEVER MERGED and NEVER CLOSED.
 
 ## 4. One LOOP — the Owner's four steps
 
@@ -182,3 +183,19 @@ The Repository Spider Web, Trigger Spider Web/GUP namespace and 15-repository te
 - Event records 97–103 are checked through `spider-web/mother-task-pool/event-integrity-overlay.json`. The validator enforces the task-pool schema and snapshot counts and supports append-after-overlay using the effective hash head; 17 tests passed on exact head `20c8cb2c387dc37880d781a08f689b29aaabfe6e`. Raw-line SHA-256 anchors and explicit Owner approval for the overlay method remain outstanding.
 - Private identifiers were removed from the current `task-pool.json` projection, event 27, and nine public contract/architecture files on the Mother branch. Event 27 is protected by a redaction tombstone with the original hash retained as a chain anchor. Prior public Git history and historical commit/tree/blob contents across 573 enumerated current head refs, plus forks, require further audit. Current-head containment PR #701 was merged by Owner on 2026-12-25T17:50:54Z. No history rewrite or force-push has been performed.
 - Master Promote remains BLOCKED until all historical refs and forks are audited and any required history remediation has an approved, safe disposition.
+
+
+## 15. Owner authorization — six Spider Web hub Child PRs (2026-12-27)
+
+The Owner expressly approves the integrity-governance overlay method recorded in blocker #1 and authorizes exactly six Spider Web Child PRs, one in each canonical Operating Hub repository:
+
+1. `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`
+2. `TRTT-VOYAGE/TheRules`
+3. `TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM`
+4. `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY`
+5. `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website`
+6. `TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER`
+
+Each Child must use its own repository-local feature branch, link to Mother #682, state its precise scope and acceptance criteria, and remain Draft. Record exact PR URL, branch, head SHA, and evidence in Mother #682 after read-back. Do not invent a shard/materialization path in TheRules, modify the redacted historical ledger or its hash chain, inspect or disclose private material, or claim a child is ONBOARDED before review, tests, and bidirectional lineage evidence pass.
+
+This authorization changes the execution contract only for this exact six-repository batch. It does not authorize merge, Ready conversion, deployment, publishing, runtime activation, history rewriting, or further fan-out. Mother #682 remains **OPEN / DRAFT / NEVER MERGED / NEVER CLOSED**.
