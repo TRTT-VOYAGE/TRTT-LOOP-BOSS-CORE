@@ -248,3 +248,17 @@
 - **Checks and actual outcomes:** File creation commit `6a2429e36e914daabc964c4b4efb7419b98ddb71`; exact diagram comparison = MATCH; sequential step labels = 14/14; LOOP-BODY.md → LOOP-STATE.md and LOOP-STATE.md → LOOP-BODY.md = both present. First exact-head PR workflow set: 6 SUCCESS, 1 SKIPPED (not PASS), 0 FAILURE. Current final-head rerun follows this checkpoint update; no PASS claim is made for checks not yet rerun.
 - **Owner decision:** No merge. Mother #682 remains OPEN / DRAFT / UNMERGED.
 - **Screenshot evidence:** NONE.
+
+
+## LOOP 017 — Health Gate & Return Path addendum (2026-12-28)
+
+- **Date:** 2026-12-28
+- **Title:** Add supplemental Health Gate and Return-to-CORE control path to LOOP-BODY.md.
+- **PR:** [CORE Child #784](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/784) · direct Parent [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+- **Status:** IMPLEMENTED ON CHILD BRANCH / EXACT-HEAD VALIDATION PENDING.
+- **Files changed:** `LOOP-BODY.md`, `LOOP-STATE.md`, `spider-web/golden-child/APPENDIX-LOOP-RULE.md`.
+- **Change:** Added the Owner-supplied Health Gate diagram after the 14-step meanings and before Navigation. The original 14-step diagram remains unchanged; the added gate is supplemental and does not increase its step count.
+- **Gate semantics:** PASS → RETURN TO CORE → Mother #682 + LOOP-STATE update → report to Owner → next loop. BLOCKED / RECOVERY → FIX → RE-TEST → HEALTH GATE again. SKIPPED/CANCELLED/QUEUED/PENDING/NOT TESTED are not PASS.
+- **Checks:** New exact-head checks are pending; previous #784 results apply only to the earlier head and are not reused as evidence for this update.
+- **Screenshot evidence:** NONE.
+- **Owner decision:** Placement requested and authorized. No merge, Mother state transition, default-branch write, dispatch, deployment, release, publication or runtime activation.
