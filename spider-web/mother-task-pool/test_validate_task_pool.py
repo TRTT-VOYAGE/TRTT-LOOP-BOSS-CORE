@@ -70,6 +70,14 @@ class MotherTaskPoolValidatorTests(unittest.TestCase):
         pool["execution_control"]["current_snapshot"]["event_records"] = 102
         self.assertTrue(any("event_records does not match" in item for item in self.run_with(pool)))
 
+    def test_spider_web_execution_mode_is_draft_only(self):
+        pool = json.loads(json.dumps(self.pool))
+        pool["execution_control"]["assistant_pr_mode"] = "READY"
+        self.assertTrue(any("assistant_pr_mode" in item for item in self.run_with(pool)))
+        pool = json.loads(json.dumps(self.pool))
+        pool["execution_control"]["assistant_may_merge"] = True
+        self.assertTrue(any("assistant_may_merge" in item for item in self.run_with(pool)))
+
     def test_duplicate_task_id_is_rejected(self):
         pool = json.loads(json.dumps(self.pool))
         pool["tasks"].append(json.loads(json.dumps(pool["tasks"][0])))

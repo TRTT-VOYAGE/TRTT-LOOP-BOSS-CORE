@@ -1377,6 +1377,24 @@
         "privacy_remediation_path": {
           "type": "string",
           "minLength": 1
+        },
+        "assistant_pr_mode": {
+          "const": "DRAFT_ONLY"
+        },
+        "assistant_may_open_draft_pr": {
+          "const": true
+        },
+        "assistant_may_mark_ready": {
+          "const": false
+        },
+        "assistant_may_merge": {
+          "const": false
+        },
+        "assistant_may_publish": {
+          "const": false
+        },
+        "assistant_may_deploy": {
+          "const": false
         }
       }
     },

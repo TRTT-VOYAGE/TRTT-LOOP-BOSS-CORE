@@ -5285,7 +5285,7 @@
         "name": "BRIDGE — OPEN THE PASSAGE",
         "requirements": [
           "Choose a distinct eligible repository not yet onboarded; verify identity, visibility, permissions, instructions, licence, existing PRs/issues, scope and First-Step Gates.",
-          "Make one bounded, real, reviewable change and open a PR in that repository's permitted base branch.",
+          "Make one bounded, real, reviewable change and open one Draft PR in the repository's permitted base branch; keep it Draft-only.",
           "The PR description links Mother #682; Child/later PRs also link the exact direct Parent PR.",
           "Record exact PR URL and number; no empty, duplicate, artificial or count-only PRs."
         ]
@@ -5331,7 +5331,8 @@
           "Never skip or reorder stages.",
           "Review/test FAIL returns to correction; fix and repeat review/test before advancing.",
           "NOT_TESTED, queued workflows, mergeable status or successful file writes are not PASS evidence.",
-          "Assistant stops at Stage 4; Stage 5 is Owner-only."
+          "Assistant stops at Stage 4; Stage 5 is Owner-only.",
+          "Assistant-created PRs remain Draft; the assistant never converts them to Ready or merges them. Owner-only actions remain Owner-only."
         ]
       },
       {
@@ -5511,6 +5512,12 @@
     },
     "truth_boundary": "Prepared control-plane configuration only. No cross-repository promotion, new Child PR, merge, deployment, runtime activation or background worker is started by this record.",
     "integrity_overlay_path": "spider-web/mother-task-pool/event-integrity-overlay.json",
-    "privacy_remediation_path": "spider-web/mother-task-pool/privacy-remediation.json"
+    "privacy_remediation_path": "spider-web/mother-task-pool/privacy-remediation.json",
+    "assistant_pr_mode": "DRAFT_ONLY",
+    "assistant_may_open_draft_pr": true,
+    "assistant_may_mark_ready": false,
+    "assistant_may_merge": false,
+    "assistant_may_publish": false,
+    "assistant_may_deploy": false
   }
 }

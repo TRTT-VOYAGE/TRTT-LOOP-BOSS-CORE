@@ -6,7 +6,9 @@
     "human": "ABU TAHER",
     "final_authority": true,
     "assistant": "DIAMOND KING ASSISTANT",
-    "assistant_may_merge": false
+    "assistant_may_merge": false,
+    "assistant_may_open_draft_pr": true,
+    "assistant_may_mark_ready": false
   },
   "status": "STRUCTURE_SPECIFICATION_NOT_RUNTIME_PROOF",
   "canonical_references": {
@@ -293,7 +295,10 @@
     "force_push": false,
     "branch_deletion": false,
     "production_deployment": false,
-    "delegated_gup_child_pr_merge": "THE_RULES_PR_271_PORTFOLIO_DELEGATION_EXISTS_BUT_NOT_ACTIVATED_BY_THIS_MANIFEST; OWNER_ONLY_FOR_THIS_SPIDER_WEB_WORKFLOW"
+    "delegated_gup_child_pr_merge": "THE_RULES_PR_271_PORTFOLIO_DELEGATION_EXISTS_BUT_NOT_ACTIVATED_BY_THIS_MANIFEST; OWNER_ONLY_FOR_THIS_SPIDER_WEB_WORKFLOW",
+    "assistant_pr_mode": "DRAFT_ONLY",
+    "assistant_mark_ready": false,
+    "assistant_publish": false
   },
   "readiness": {
     "structure_specification": "IMPLEMENTED_IN_THIS_PR",
@@ -340,7 +345,8 @@
     "Five supporting repositories have existence verified; source contents and technical fit remain NOT INSPECTED. TRTT-Repo-Standards returned 404 and is excluded pending verification.",
     "Canonical Discovery identity is TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY (ID 1491147427); task routing still requires fresh authorization, GUP preflight and LOOP BOSS acceptance.",
     "The 15-slot topology comprises six operating hubs, five supporting engines and four domain/portfolio slots; 14 are repository-backed and ALL-LIVE is a reserved logical module with no repository assigned.",
-    "TheRules PR #271 records portfolio-wide delegation, but this manifest deliberately sets assistant_may_merge=false and does not activate it for this Spider Web workflow. Mother PR #682 remains Owner-only and must stay open."
+    "TheRules PR #271 records portfolio-wide delegation, but this manifest deliberately sets assistant_may_merge=false and does not activate it for this Spider Web workflow. Mother PR #682 remains Owner-only and must stay open.",
+    "Current Spider Web workflow is DRAFT-ONLY: assistant may open Draft PRs only and may not mark Ready, merge, publish, release, deploy or activate runtime. This local restriction is stricter than TheRules PR #271."
   ],
   "assistant_component": {
     "id": "DIAMOND-KING-ASSISTANT-001",

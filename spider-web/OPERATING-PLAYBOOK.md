@@ -30,14 +30,18 @@ A master promotion is not permission to bypass a blocker. If the event chain, pr
 2. The current Mother #682 integrated Spider Web LOOP and PR Staircase are the active execution contract for this program.
 3. The approved TheRules Master Blueprint is the architecture source; Mother #682 carries its reference snapshot.
 4. Repository-local `AGENTS.md`, contribution rules, branch protections, required reviews/checks, security and licence rules apply to every target repository.
-5. Where a general portfolio delegation or historical document conflicts with the current Mother #682 Staircase, follow the stricter Mother-specific rule for this workflow: **the assistant stops at Stage 4; Stage 5 merge is Owner-only.** Never weaken GitHub platform controls.
+5. Where a general portfolio delegation or historical document conflicts with the current Mother #682 Staircase, follow the stricter Mother-specific rule for this workflow: **assistant-created PRs remain Draft-only, the assistant stops at Stage 4, and Stage 5 merge is Owner-only. Never convert a Draft PR to Ready.** Never weaken GitHub platform controls.
 
 Mother #682 itself is permanent: **OPEN / NEVER MERGE / NEVER CLOSE**.
+
+### Current Spider Web execution mode — DRAFT-ONLY
+
+The active mode for this preparation and subsequent Spider Web work is **DRAFT-ONLY**. The assistant may open a focused Draft PR only after the First-Step Gate and task authorization pass. The assistant must not convert it to Ready, merge it, publish, release, deploy, write to a default branch, or activate runtime. The broader TheRules PR #271 portfolio delegation does not override this stricter local workflow rule. ABU TAHER may explicitly change this local mode.
 
 ## 4. One LOOP — the Owner's four steps
 
 1. **🕸️ INSPECT THE WEB.** Read Mother #682, task-pool, current event-log tail, this playbook, relevant repository instructions and the latest workflow results. Identify remaining eligible, unonboarded repositories from a freshly reconciled inventory.
-2. **🌉 BUILD THE BRIDGE.** Select an eligible repository, pass its First-Step Gate, implement one bounded real task and open a PR from that repository's permitted default branch. The repository PR must link to Mother #682; Child/later generations must also link to their exact direct Parent PR.
+2. **🌉 BUILD THE BRIDGE.** Select an eligible repository, pass its First-Step Gate, implement one bounded real task and open a **Draft PR** from that repository's permitted base branch. Keep it Draft-only. The repository PR must link to Mother #682; Child/later generations must also link to their exact direct Parent PR.
 3. **🕸️ BIND THE WEB.** Read back the PR and verify both directions: repository PR → Mother #682, and Mother #682 → that exact PR. Record task, repository, PR number/URL, head SHA, generation, direct Parent, current Staircase stage, review/test evidence, blocker and next action in Mother #682. Reconcile the remaining count using the agreed inventory denominator.
 4. **🔁 STOP FOR THE NEXT COMMAND.** Complete one finite cycle, publish one combined report and stop. Only Owner `CONTINUE` starts the next cycle at Step 1. If no eligible repositories remain, report LOOP COMPLETE and stop.
 
