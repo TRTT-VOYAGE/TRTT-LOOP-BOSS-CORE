@@ -13,6 +13,7 @@
 | 005 | Verify NO WORK summary and no branch/PR creation when no PENDING jobs remain | NOT TESTED | [Runbook](LOOP-BOSS-RUNBOOK.md) |
 | 006 | Verify the Draft PR read-back metadata in the Actions run summary against GitHub | NOT TESTED | [Runbook](LOOP-BOSS-RUNBOOK.md) |
 | 007 | Verify one Owner-started run selects this task and opens/read-backs exactly one isolated Draft PR with its generated scaffold | DONE | [Run #52029191660](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52029191660) · [Draft PR #753](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/753) |
+| 008 | Verify the duplicate guard: first Owner-started run creates one Draft PR; a second run for the still-PENDING task reports DUPLICATE BLOCKED and creates no second branch/commit/PR | PENDING | [Runbook](LOOP-BOSS-RUNBOOK.md) |
 
 ## Queue update rule
 
