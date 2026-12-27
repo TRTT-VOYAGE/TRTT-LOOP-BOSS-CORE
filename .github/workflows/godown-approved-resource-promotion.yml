@@ -24,7 +24,13 @@ jobs:
       - name: Validate and fetch explicitly approved files
         env:
           GODOWN_READ_TOKEN: ${{ secrets.GODOWN_READ_TOKEN }}
-        run: python scripts/promote_godown_resource.py --resource-id "${{ inputs.resource_id }}"
+          RESOURCE_ID: ${{ inputs.resource_id }}
+          PYTHONPATH: operations
+        run: |
+          case "$RESOURCE_ID" in
+            ''|*[!0-9]*) echo "BLOCKED: resource_id must contain decimal digits only." >&2; exit 2 ;;
+          esac
+          python operations/scripts/promote_godown_resource.py --manifest governance/registry/godown-transfer-approvals.json --resource-id "$RESOURCE_ID"
       - name: Create isolated branch and commit
         id: commit
         env:
