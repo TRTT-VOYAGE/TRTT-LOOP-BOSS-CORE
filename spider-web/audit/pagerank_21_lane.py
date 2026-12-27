@@ -108,6 +108,7 @@ for hub in ["H-GOV", "H-DISC", "H-CRM", "H-PUB", "H-PRES"]:
 # Presentation PR #27 also directly links to the five other canonical Hub PRs.
 for hub in ["H-CORE", "H-GOV", "H-DISC", "H-CRM", "H-PUB"]:
     record("H-PRES", hub, "Presentation Bridge PR #27 body — Hub-side PR reference")
+record("H-PRES", "H-PRES", "Presentation Bridge PR #27 body — own Hub-side PR reference")
 
 for (source, target), reference in SPECIAL_LINKS.items():
     record(source, target, reference)
@@ -160,7 +161,7 @@ assert len(self_links) == 21
 assert not dangling_nodes
 assert not link_farms
 assert len(duplicate_pairs) == 68
-assert duplicate_reference_count == 104
+assert duplicate_reference_count == 105
 
 print(f"nodes={len(NODES)} unique_edges={len(EDGES)} damping={DAMPING}")
 print(f"iterations={iteration} L1_delta={delta:.15g} rank_sum={sum(rank.values()):.15f}")
