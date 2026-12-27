@@ -84,3 +84,15 @@
 - **Screenshot evidence:** NONE.
 - **Owner decision:** PENDING. No branch protection/ruleset changes, schedule changes, workflow dispatch, merge or deployment authorized by this record.
 - **Evidence:** [Mother governance audit record](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+
+
+### Continuation audit — proposed governance policy (2026-12-27)
+
+- **Loop:** continuation; no new loop number assigned.
+- **Title:** Main branch protection proposal — review-only.
+- **PRs:** [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) · [Golden Child #761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761)
+- **Status:** Proposal recorded; settings implementation not authorized.
+- **Files changed:** Mother remediation ledger and this Appendix.
+- **Checks before this documentation commit:** Mother #682 6 SUCCESS / 2 SKIPPED; Golden Child #761 4 SUCCESS / 2 SKIPPED. These are for the prior exact heads, not this new documentation commit.
+- **Owner decision:** PENDING. Do not configure branch protection or rulesets until explicit approval.
+- **Evidence:** branch object reports protected=false; protection disabled; required checks enforcement off; rulesets endpoint returned an empty array.
