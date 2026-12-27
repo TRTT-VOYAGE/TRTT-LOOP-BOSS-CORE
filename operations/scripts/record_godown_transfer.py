@@ -48,7 +48,7 @@ def record_transfer(manifest:dict[str,Any],resource_id:str,transfer_commit:str,r
 
 def main()->int:
     parser=argparse.ArgumentParser()
-    parser.add_argument("--manifest",default="registry/godown-transfer-approvals.json")
+    parser.add_argument("--manifest", default=str(DEFAULT_MANIFEST))
     parser.add_argument("--resource-id",required=True)
     parser.add_argument("--transfer-commit",required=True)
     parser.add_argument("--root",default=".")
