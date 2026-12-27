@@ -139,3 +139,27 @@
 - **Screenshot evidence:** NONE.
 - **Owner decision:** PENDING. No environment/settings/secret/branch-protection changes, no workflow dispatch, no live promotion, no merge, no deployment, no default-branch write.
 - **Evidence:** Mother #682 security preflight section; exact-head Actions results linked in the Mother ledger.
+
+
+## Appendix continuation — Godown promotion security remediation (2026-12-27)
+
+- **Loop number:** No new loop number assigned; continuation of the current Owner-started Draft-only remediation.
+- **Date:** 2026-12-27
+- **Title:** Godown promotion Owner gate, least-privilege permissions, immutable action pins, exact staging and transfer-integrity guards
+- **PR links:** [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) · [Golden Child #761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761)
+- **Status:** CODE UPDATED / EXACT-HEAD VALIDATION PENDING / OWNER REVIEW REQUIRED.
+- **Files changed on Mother #682 branch:**
+  - `.github/workflows/godown-approved-resource-promotion.yml`
+  - `operations/scripts/promote_godown_resource.py`
+  - `operations/scripts/record_godown_transfer.py`
+  - `operations/tests/test_worker_path_contracts.py`
+  - `spider-web/MOTHER-682-BLOCKER-REMEDIATION-LEDGER.md`
+- **Files changed on Golden Child #761 branch:** `spider-web/golden-child/APPENDIX-LOOP-RULE.md` (this Appendix entry).
+- **Code update commit:** `684c9832ecbec7e2ca6733b0b84eb7049026261c` (workflow, promotion worker, receipt worker and regression tests).
+- **Ledger commit:** `501796006c593221b6ed94a63b1504a6e43d9fcb`.
+- **Checks and actual outcomes:** Godown Resource Transfer Worker CI [run 52103336200](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103336200) was QUEUED when recorded. Other checks on code head `684c9832ecbec7e2ca6733b0b84eb7049026261c` were queued/in progress or skipped. No PASS is claimed for a queued/in-progress run; SKIPPED is not PASS. Exact-head results must be refreshed after the documentation commits.
+- **Implemented:** explicit Owner actor condition on both jobs; separate contents-write and PR-write jobs; checkout credentials not persisted; write token supplied only at the push step; checkout/setup-python pinned to full commit SHAs; manifest-derived exact staging; destination Git blob SHA-1 revalidation and recorded per-file SHA-256; strict base64 decoding; symlink, traversal and control-character path guards; exclusive file creation; regression tests for integrity and symlink cases.
+- **Still NOT VERIFIED:** actual environment reviewer/bypass protection settings. The workflow was not dispatched and no real resource was promoted.
+- **Screenshot evidence:** NONE.
+- **Owner decision:** PENDING. No new PR, merge, dispatch, promotion, deployment, settings/secret/branch-protection change or default-branch write.
+- **Evidence:** [Mother #682 remediation ledger](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) and the exact-head Actions run links above.
