@@ -148,7 +148,7 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 **Task label:** PAGERANK-21-LANE-20261227.  
 **Parent / control:** Mother #682 — must remain OPEN / DRAFT / UNMERGED.  
 **Work branch:** `audit/pagerank-21-lane-20261227`.  
-**Status:** Recovery applied after initial PR check failure; corrected exact-head CI and Mother accounting are pending. Initial run #52169893968 exposed duplicate evidence registration for four Presentation cross-Hub links; removed the redundant map entries without changing the 73-edge graph or PageRank result. The audit was then wired into the existing base-branch `repository-auditor-tests.yml` PR workflow for reliable exact-head re-testing.
+**Status:** Recovery applied after initial PR check failure; corrected exact-head CI and Mother accounting are pending. Initial run #52169893968 exposed duplicate evidence registration for four Presentation cross-Hub links; removed the redundant map entries without changing the 73-edge graph or PageRank result. The dedicated `pagerank-audit.yml` PR workflow was restored so this audit has its own focused exact-head check.
 
 ### Scope and normalized graph
 - 21 distinct lane nodes: 6 Hubs + 15 Teams. Five Hub/Team pairs share a repository and Bridge PR, but remain separate lane nodes.
@@ -168,7 +168,7 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 ### Artifacts on this feature branch
 - `spider-web/audit/pagerank_21_lane.py` — reproducible code and full evidence manifest.
 - `spider-web/audit/PAGERANK-21-LANE-20261227.md` — source evidence, all 73 edges, PageRank table and cheating checks.
-- `.github/workflows/repository-auditor-tests.yml` — existing base-branch PR workflow extended to run the audit script on `spider-web/audit/**` changes.
+- `.github/workflows/pagerank-audit.yml` — dedicated PR workflow executes the audit script and its assertions.
 - `LOOP-STATE.md` — this checkpoint update.
 - No default-branch write and no merge.
 
