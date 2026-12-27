@@ -147,7 +147,12 @@ Ties are ordered by node ID for deterministic display. Votes received/given coun
 
 The self-links are genuine repository-navigation pointers. They are not silently discarded: the primary calculation includes them, and the integrity report flags all 21. As a sensitivity check, removing all self-loops still leaves H-CORE ranked first (approximately 0.33558739); that is a separate model, not the primary requested result.
 
-## 5. Scope limitations
+## 5. Validation and recovery
+
+- Initial PR check #52169893968 failed at the duplicate-evidence assertion. Diagnosis: Presentation PR #27 cross-Hub references were represented once in the Presentation-body link loop and a second time in a redundant special-link map.
+- Recovery: removed the redundant evidence-map entries; the actual Presentation links remain represented once each. The 21-node edge set and PageRank model are unchanged. The corrected exact-head workflow must pass before this audit is marked fully PASS.
+
+## 6. Scope limitations
 
 - This measures only the observed navigation/PR-link graph at the stated snapshot. It does **not** prove code dependency, runtime/API integration, deployment, actual work contribution, repository quality or business value.
 - The graph treats Hub and Team roles as separate nodes even where they share one repository/PR; this is required to preserve the requested 21-lane model.
@@ -155,7 +160,7 @@ The self-links are genuine repository-navigation pointers. They are not silently
 - Link existence is evidence of a hyperlink, not proof that the target PR is merged or technically onboarded.
 - The audit is a point-in-time snapshot; edits to files/comments can change future scores.
 
-## 6. Reproduction
+## 7. Reproduction
 
 Run from the repository root:
 
