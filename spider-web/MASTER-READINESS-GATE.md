@@ -54,7 +54,7 @@ The Independent Code Review Gate can report success in **SOLO OWNER MODE** when 
 
 ## 3. GitHub branch-protection safety finding
 
-<badge>BLOCKER — PLATFORM ENFORCEMENT NOT ENABLED</badge>
+**BLOCKER — PLATFORM ENFORCEMENT NOT ENABLED**
 
 Live GitHub branch metadata for `main` reports:
 
