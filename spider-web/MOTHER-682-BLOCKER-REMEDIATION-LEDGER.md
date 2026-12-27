@@ -175,3 +175,21 @@ Direct GitHub API read of the default branch and Actions workflow metadata:
 Proposed branch policy for Owner review: require pull requests, require the intended mandatory checks, prevent force pushes/deletions, and require independent approval where repository ownership/permissions allow it. Exact required checks and bypass policy must be agreed before applying. Do not apply a generic policy that could lock out the Owner or strand the two permanent Draft control PRs.
 
 **Governance result: BLOCKED — main is unprotected and has no repository rulesets. Owner decision required before settings changes.**
+
+
+## 9. Proposed main-branch governance policy (proposal only; 2026-12-27)
+
+**Current verified state:** main is unprotected; branch protection is disabled; required status-check enforcement is off; repository rulesets list is empty.
+
+**Proposed policy for Owner review — NOT APPLIED:**
+1. Require changes to enter main through a pull request; prohibit direct pushes for ordinary contributors.
+2. Require at least one approval from a reviewer other than the PR author; dismiss stale approvals when the diff changes; require review conversations to be resolved.
+3. Require the exact stable CI check contexts that apply to the relevant PR class. Do not blindly require Mother-only or Golden-Child-only checks for every PR. Before configuration, enumerate check names from representative PR classes and verify that each required check is emitted consistently and cannot be bypassed by path filters.
+4. Require branches to be up to date before merge only if the resulting check behavior is stable and does not strand legitimate Draft control work.
+5. Prevent force pushes and branch deletion on main.
+6. Preserve an explicit, documented Owner recovery/bypass route so a bad rule cannot lock the repository owner out. Any bypass must be narrow, auditable, and never used to bypass required safety checks casually.
+7. Keep Mother #682 and Golden Child #761 OPEN / DRAFT / UNMERGED; this proposal does not authorize either merge or Ready-for-Review conversion.
+
+**Pre-application validation required:** confirm exact required check contexts, independent reviewer availability, repository/account ownership behavior, admin enforcement and bypass semantics, and the effect on Draft PRs. The available integration received HTTP 403 for the branch-protection detail endpoint, but the branch object itself authoritatively reports protected=false, protection.enabled=false, and required-check enforcement off. No settings have been changed.
+
+**Decision:** PROPOSAL READY FOR OWNER REVIEW; implementation remains NOT AUTHORIZED.
