@@ -241,6 +241,55 @@
           "updated_on": {
             "type": "string",
             "format": "date"
+          },
+          "branch": {
+            "type": "string",
+            "minLength": 1
+          },
+          "collaboration": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "collaboration_group",
+              "collaboration_mode",
+              "collaborates_with_repositories",
+              "collaboration_status",
+              "scope"
+            ],
+            "properties": {
+              "collaboration_group": {
+                "type": "string",
+                "minLength": 1
+              },
+              "collaboration_mode": {
+                "type": "string",
+                "minLength": 1
+              },
+              "collaborates_with_repositories": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"
+                }
+              },
+              "collaboration_status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "merge_commit_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "merged_at": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       }
@@ -1319,6 +1368,85 @@
           "type": "string"
         }
       }
+    },
+    "private_repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "repository",
+          "visibility",
+          "archived",
+          "default_branch",
+          "observed_date",
+          "metadata_access",
+          "permissions_observed",
+          "content_inspection",
+          "gate_status",
+          "handling"
+        ],
+        "properties": {
+          "repository": {
+            "const": "TRTT-VOYAGE/PRIVATE_REPOSITORY_REDACTED"
+          },
+          "visibility": {
+            "const": "private"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "default_branch": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "metadata_access": {
+            "enum": [
+              "VERIFIED",
+              "NOT_VERIFIED",
+              "BLOCKED"
+            ]
+          },
+          "permissions_observed": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "content_inspection": {
+            "enum": [
+              "NOT_STARTED",
+              "IN_PROGRESS",
+              "PASS",
+              "NOT_VERIFIED",
+              "BLOCKED"
+            ]
+          },
+          "gate_status": {
+            "enum": [
+              "NOT_RUN",
+              "PASS",
+              "FAIL",
+              "BLOCKED",
+              "NOT_VERIFIED"
+            ]
+          },
+          "handling": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "private_inventory_boundary": {
+      "type": "string",
+      "minLength": 1
     }
   }
 }

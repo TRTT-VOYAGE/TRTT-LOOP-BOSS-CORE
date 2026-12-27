@@ -45,6 +45,21 @@ class MotherTaskPoolValidatorTests(unittest.TestCase):
     def test_current_registry_and_event_chain_pass(self):
         self.assertEqual(validate(), [])
 
+    def test_schema_rejects_unknown_root_property(self):
+        pool = json.loads(json.dumps(self.pool))
+        pool["unexpected"] = True
+        self.assertTrue(any("additional property is not allowed" in item for item in self.run_with(pool)))
+
+    def test_schema_rejects_duplicate_target_repository(self):
+        pool = json.loads(json.dumps(self.pool))
+        pool["target_repositories"].append(pool["target_repositories"][0])
+        self.assertTrue(any("uniqueItems" in item for item in self.run_with(pool)))
+
+    def test_schema_rejects_unknown_task_property(self):
+        pool = json.loads(json.dumps(self.pool))
+        pool["tasks"][0]["unexpected"] = True
+        self.assertTrue(any("additional property is not allowed" in item for item in self.run_with(pool)))
+
     def test_duplicate_task_id_is_rejected(self):
         pool = json.loads(json.dumps(self.pool))
         pool["tasks"].append(json.loads(json.dumps(pool["tasks"][0])))

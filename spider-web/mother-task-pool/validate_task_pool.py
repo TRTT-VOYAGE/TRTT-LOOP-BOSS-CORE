@@ -5,7 +5,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+from datetime import date, datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 from typing import Any
 
 
@@ -13,6 +16,7 @@ ROOT = Path(__file__).resolve().parent
 POOL_PATH = ROOT / "task-pool.json"
 EVENTS_PATH = ROOT / "events.jsonl"
 OVERLAY_PATH = ROOT / "event-integrity-overlay.json"
+SCHEMA_PATH = ROOT / "task-pool.schema.json"
 TASK_STATUSES = {
     "QUEUED", "ACTIVE", "BLOCKED", "WAITING_FOR_OWNER",
     "WAITING_FOR_MERGE", "DONE", "CANCELLED",
@@ -24,6 +28,101 @@ def canonical_hash(event: dict[str, Any]) -> str:
     payload = {key: value for key, value in event.items() if key != "event_hash"}
     encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+
+
+def validate_schema(instance: Any, schema: dict[str, Any], path: str = "$") -> list[str]:
+    """Validate the checked-in task-pool schema using its supported JSON Schema keywords."""
+    errors: list[str] = []
+    expected = schema.get("type")
+    expected_types = expected if isinstance(expected, list) else [expected]
+
+    def matches(value: Any, kind: str) -> bool:
+        if kind == "object":
+            return isinstance(value, dict)
+        if kind == "array":
+            return isinstance(value, list)
+        if kind == "string":
+            return isinstance(value, str)
+        if kind == "integer":
+            return isinstance(value, int) and not isinstance(value, bool)
+        if kind == "number":
+            return isinstance(value, (int, float)) and not isinstance(value, bool)
+        if kind == "boolean":
+            return isinstance(value, bool)
+        if kind == "null":
+            return value is None
+        return True
+
+    if expected is not None and not any(matches(instance, kind) for kind in expected_types):
+        errors.append(f"{path}: expected type {expected}")
+        return errors
+
+    if "const" in schema and instance != schema["const"]:
+        errors.append(f"{path}: value must equal const {schema['const']!r}")
+    if "enum" in schema and instance not in schema["enum"]:
+        errors.append(f"{path}: value is not in enum {schema['enum']!r}")
+
+    if isinstance(instance, dict):
+        for required in schema.get("required", []):
+            if required not in instance:
+                errors.append(f"{path}: missing required property {required}")
+        properties = schema.get("properties", {})
+        additional = schema.get("additionalProperties", True)
+        for key, value in instance.items():
+            child_path = f"{path}.{key}"
+            if key in properties:
+                errors.extend(validate_schema(value, properties[key], child_path))
+            elif additional is False:
+                errors.append(f"{child_path}: additional property is not allowed")
+            elif isinstance(additional, dict):
+                errors.extend(validate_schema(value, additional, child_path))
+
+    if isinstance(instance, list):
+        if len(instance) < schema.get("minItems", 0):
+            errors.append(f"{path}: fewer than minItems={schema['minItems']}")
+        if "maxItems" in schema and len(instance) > schema["maxItems"]:
+            errors.append(f"{path}: more than maxItems={schema['maxItems']}")
+        if schema.get("uniqueItems"):
+            serialized = [json.dumps(item, sort_keys=True, separators=(",", ":"), ensure_ascii=False) for item in instance]
+            if len(serialized) != len(set(serialized)):
+                errors.append(f"{path}: items must satisfy uniqueItems")
+        item_schema = schema.get("items")
+        if isinstance(item_schema, dict):
+            for index, value in enumerate(instance):
+                errors.extend(validate_schema(value, item_schema, f"{path}[{index}]"))
+
+    if isinstance(instance, str):
+        if len(instance) < schema.get("minLength", 0):
+            errors.append(f"{path}: shorter than minLength={schema['minLength']}")
+        if "maxLength" in schema and len(instance) > schema["maxLength"]:
+            errors.append(f"{path}: longer than maxLength={schema['maxLength']}")
+        pattern = schema.get("pattern")
+        if pattern and re.search(pattern, instance) is None:
+            errors.append(f"{path}: does not match pattern {pattern!r}")
+        fmt = schema.get("format")
+        if fmt == "uri":
+            parsed = urlsplit(instance)
+            if not parsed.scheme or (parsed.scheme in {"http", "https"} and not parsed.netloc):
+                errors.append(f"{path}: is not a valid absolute URI")
+        elif fmt == "date":
+            try:
+                date.fromisoformat(instance)
+            except ValueError:
+                errors.append(f"{path}: is not a valid ISO date")
+        elif fmt == "date-time":
+            try:
+                datetime.fromisoformat(instance.replace("Z", "+00:00"))
+            except ValueError:
+                errors.append(f"{path}: is not a valid ISO date-time")
+
+    if isinstance(instance, (int, float)) and not isinstance(instance, bool):
+        if "minimum" in schema and instance < schema["minimum"]:
+            errors.append(f"{path}: below minimum={schema['minimum']}")
+        if "maximum" in schema and instance > schema["maximum"]:
+            errors.append(f"{path}: above maximum={schema['maximum']}")
+
+    return errors
 
 
 def validate(
@@ -39,6 +138,12 @@ def validate(
 
     if pool.get("schema_version") != "1.0.0":
         errors.append("unsupported schema_version")
+    try:
+        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"cannot read task-pool schema: {exc}"]
+    errors.extend(validate_schema(pool, schema))
+
     policy = pool.get("mother_pr_policy", {})
     if policy.get("never_merge") is not True:
         errors.append("Mother PR must be marked never_merge=true")
