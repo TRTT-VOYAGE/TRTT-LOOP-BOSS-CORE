@@ -96,3 +96,27 @@
 - **Checks before this documentation commit:** Mother #682 6 SUCCESS / 2 SKIPPED; Golden Child #761 4 SUCCESS / 2 SKIPPED. These are for the prior exact heads, not this new documentation commit.
 - **Owner decision:** PENDING. Do not configure branch protection or rulesets until explicit approval.
 - **Evidence:** branch object reports protected=false; protection disabled; required checks enforcement off; rulesets endpoint returned an empty array.
+
+
+## Continuation audit record — 2026-12-27 (Draft-only worker path remediation)
+
+- **Loop number:** Continuation of the current Owner-started remediation; no new loop number assigned.
+- **Date:** 2026-12-27
+- **Title:** Fleet dispatcher, receiver rollout and Godown worker path remediation
+- **PRs:** [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) · [Golden Child #761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761)
+- **Status:** ACTIVE / OWNER REVIEW REQUIRED — code changes are Draft-only and not live-tested.
+- **Files changed on Mother #682 branch:**
+  - `.github/workflows/fleet-command-dispatcher.yml`
+  - `.github/workflows/fleet-worker-receiver-rollout.yml`
+  - `.github/workflows/godown-approved-resource-promotion.yml`
+  - `operations/scripts/dispatch_owned_forks.py`
+  - `operations/scripts/rollout_worker_receivers.py`
+  - `operations/scripts/promote_godown_resource.py`
+  - `operations/scripts/record_godown_transfer.py`
+  - `operations/tests/test_worker_path_contracts.py`
+  - `spider-web/MOTHER-682-BLOCKER-REMEDIATION-LEDGER.md`
+- **Files changed on Golden Child #761 branch:** `spider-web/golden-child/APPENDIX-LOOP-RULE.md` (this Appendix entry).
+- **Checks:** Mother #682 and Golden Child #761 exact-head checks for the new commits: PENDING / NOT YET VERIFIED. Prior-head SUCCESS results do not validate these commits.
+- **Screenshot evidence:** NONE.
+- **Owner decision:** PENDING review. No merge, workflow dispatch, cross-repository rollout, resource promotion, deployment, settings change or default-branch write authorized.
+- **Evidence:** Mother #682 code and remediation ledger; this Golden Child Appendix entry.
