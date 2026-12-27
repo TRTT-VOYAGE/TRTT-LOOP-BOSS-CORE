@@ -109,3 +109,50 @@ The workflow commands currently reference the root-level paths/module names. Unl
 4. Scheduled PR and Issue creation must receive an explicit Owner policy decision under the Human-wakes-machine rule.
 
 **Automation Safety result: BLOCKED — configuration and execution-path defects remain. No runtime execution was attempted.**
+
+
+## 7. Corrected execution-path verification — 2026-12-27
+
+This is a correction and deeper verification of the initial Automation Safety note. The earlier note correctly identified path mismatches, but this pass resolved the canonical target paths and found additional missing dependencies. All checks were read-only against the default branch. No workflow was executed.
+
+### Fleet dispatcher
+- Workflow command: `python3 -m scripts.dispatch_owned_forks`.
+- Root `scripts/__init__.py` and `scripts/dispatch_owned_forks.py` both return 404.
+- Actual worker: `operations/scripts/dispatch_owned_forks.py`.
+- The worker imports `scripts.rollout_worker_receivers`, but no root `scripts` package or module exists; sibling worker is `operations/scripts/rollout_worker_receivers.py`.
+- Worker registry path resolves to `operations/registry/repositories.json`, which returns 404. The canonical registry exists at `governance/registry/repositories.json`.
+- Result: current command/import/registry chain is not executable as written; NOT TESTED at runtime.
+
+### Receiver rollout
+- Workflow command: `python3 scripts/rollout_worker_receivers.py`; root script path returns 404.
+- Actual worker: `operations/scripts/rollout_worker_receivers.py`.
+- Its template path resolves to `operations/.github/templates/os-ai-worker-receiver.yml`, which returns 404. The existing template is `.github/templates/os-ai-worker-receiver.yml`.
+- Its registry path resolves to `operations/registry/repositories.json`, which returns 404. Canonical registry: `governance/registry/repositories.json`.
+- The adjacent worker template `operations/scripts/os_ai_worker.py` exists and is found by the worker's same-directory path calculation.
+- Result: at least three path/import defects block a verified rollout; no rollout attempted.
+
+### Godown promotion
+- Workflow commands reference root `scripts/promote_godown_resource.py` and `scripts/record_godown_transfer.py`; both root paths return 404. Actual scripts are under `operations/scripts/`.
+- Both Python workers default to `registry/godown-transfer-approvals.json`; this root path returns 404. The existing manifest is `governance/registry/godown-transfer-approvals.json`.
+- Workflow stages `git add registry/godown-transfer-approvals.json`; that path is absent. Canonical manifest is under `governance/registry/`.
+- `resource_id` is interpolated directly into the shell command in the first Python step. This remains a potential command-injection surface; use an environment variable and validate a digits-only ID before passing it as an argument.
+- The worker requires explicit per-resource approval, five PASS reviews, pinned commit/blob SHAs, and an allowlist. The live manifest preview shows 30 candidates and zero approved/transferred; the promotion plan is explicitly BLUEPRINT_ONLY_NOT_APPROVED. No resource is authorized by this audit.
+- Workflow-level token permissions include Contents and Pull Requests write; checkout persists credentials. The environment reviewer/protection configuration is NOT VERIFIED through available metadata.
+
+### Existing canonical files confirmed
+- `.github/templates/os-ai-worker-receiver.yml` exists.
+- `governance/registry/repositories.json` exists (inventory snapshot says 352; this is a dated registry and not the 436 identity baseline).
+- `governance/registry/godown-transfer-approvals.json` exists (30 candidates; approved 0; transferred 0).
+- `operations/scripts/os_ai_worker.py` exists.
+- `governance/registry/godown-promotion-intake.json` exists but is a metadata-only intake manifest, not the executable transfer approval manifest.
+
+### Required patch plan — awaiting Owner authorization for workflow-code changes
+1. Standardize Python invocation/imports to the actual `operations.scripts` package layout (or explicitly establish a tested package entry point); eliminate references to a nonexistent root `scripts` package.
+2. Point fleet worker registry lookup to the canonical `governance/registry/repositories.json`, with freshness/schema checks before any write.
+3. Point receiver template lookup to `.github/templates/os-ai-worker-receiver.yml`; point registry lookup to the canonical governance registry; add unit tests for resolved paths and fail-closed behavior.
+4. Point Godown scripts and manifest/receipt paths to `operations/scripts/` and `governance/registry/godown-transfer-approvals.json`; ensure the same canonical manifest is used for read and receipt write.
+5. Pass `resource_id` through an environment variable; enforce a strict numeric format before any shell/Python call.
+6. Verify environment protection/reviewer configuration, narrow token permissions to the job that needs them, add an explicit Owner actor gate, and pin third-party actions to reviewed immutable SHAs.
+7. Test only with static/unit tests first; any live canary, cross-repository dispatch, PR creation, or promotion requires separate explicit Owner approval.
+
+**Corrected Automation Safety result: BLOCKED — verified missing paths/imports, potential shell injection, private/public allowlist conflict, and unverified environment/permission controls.**
