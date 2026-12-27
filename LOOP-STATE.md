@@ -253,7 +253,7 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 **Parent / control:** [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) — OPEN / DRAFT / UNMERGED.  
 **Work branch:** `feat/loop-body-14-step-operating-contract-20261228`  
 **File-creation commit:** `6a2429e36e914daabc964c4b4efb7419b98ddb71`  
-**Status at checkpoint creation:** ACTIVE — final PR creation, exact-head read-back, bidirectional link check and 14-step count check pending.  
+**Child PR:** [#784](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/784) — OPEN / READY FOR REVIEW / UNMERGED; direct Parent Mother #682. **Status:** exact diagram, 14-step count, file existence and bidirectional file links verified; exact-head workflow checks pending.  
 **Diagram contract:** the verbatim diagram contains exactly 14 sequential step labels: START; READ OWNER LAW; READ LOOP STATE; AUDIT EXISTING GITHUB STATE; FIND ALL BLOCKERS; DECIDE SAFE NEXT ACTION; AUTHORIZATION GATE; EXECUTE BOUNDED WORK; RUN CHECKS; REVIEW REAL GITHUB EVIDENCE; UPDATE MOTHER #682 + APPENDIX; UPDATE LOOP STATE; REPORT TO OWNER; NEXT LOOP ♾️. The two authorization branches and FAIL/FIX/re-run branch remain inside their existing diagram steps; they are not extra sequential steps.  
 **Navigation:** LOOP-BODY.md links back to this file as [LOOP-STATE.md](LOOP-STATE.md); this file links to [LOOP-BODY.md](LOOP-BODY.md).  
 **Merge boundary:** no merge, default-branch write, deployment, release, publication or runtime activation. Child PR will remain unmerged; Mother #682 remains OPEN / DRAFT / UNMERGED.
