@@ -276,8 +276,8 @@
       "title": "Run a permission and technical-connection pilot for the 104-public-repository Spider Web",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
-      "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "status": "BLOCKED",
+      "gate_status": "BLOCKED",
       "priority": "P1",
       "generation": 1,
       "depends_on": [
@@ -294,14 +294,17 @@
         "No claim of 104/104 technical integration is made before per-repository evidence exists."
       ],
       "evidence_refs": [
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/spider-web/mother-task-pool/gate-results/DKLP-0004-first-step-gate-2026-12-27.md",
+        "https://api.github.com/repos/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/blob/main/SPIDER-WEB/pilot-manifest.json"
       ],
-      "next_action": "Reconcile the existing 104-node metadata snapshot and permission evidence; choose one safe pilot only after First-Step Gate PASS.",
+      "next_action": "Gate evaluated read-only on 2026-12-27 and BLOCKED. Resolve the exact pilot/change paths, current inventory and provenance/privacy evidence, task-specific authorization for PR-event tests, and direct Parent/Child lineage; then re-run the Gate. No Discovery Child PR was opened.",
       "pr_url": null,
       "parent_pr_url": null,
       "head_sha": null,
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-27"
     },
     {
       "task_id": "DKLP-0005",
