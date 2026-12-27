@@ -42,7 +42,7 @@ This checkpoint is being added to the already-existing Bridge branch and PR #773
 | Fix / re-test | N/A | No failure observed; no corrective pass required. |
 | Mother accounting | PASS | Recorded in Mother #682 comment `8129071198`; final file head/read-back is being reconciled in the follow-up ledger note. |
 
-**Next step:** reconcile the Owner-approved 21-repository target roster and live per-repository state before selecting the next repository-side task.
+**Next step:** start the first eligible task on the verified 21-lane map, after the target lane's First-Step Gate; do not assume 21 unique repositories.
 
 ## 4. Live repository-side snapshot
 
@@ -72,6 +72,38 @@ This checkpoint is being added to the already-existing Bridge branch and PR #773
 - **Owner's 21-repository target roster:** NOT VERIFIED. Do not substitute 21 PRs for 21 repositories. Reconcile the intended 21-repository roster from an authoritative Owner-approved source before claiming 21/21 coverage.
 - Cross-repository PR links are navigation/traceability only; they do not prove code/API/runtime integration or onboarding.
 
+## 4A. Verified 21-lane Hub + Team bridge map
+
+The operating design contains **21 role lanes = 6 Hubs + 15 Teams**. Five Team lanes share the same repository/Bridge PR as their corresponding Hub lane, so this is **16 unique repositories and 16 unique Bridge PRs**, not 21 distinct repositories.
+
+| Lane | Repository | Existing Bridge PR | Live status |
+|---|---|---:|---|
+| Hub — CORE | TRTT-LOOP-BOSS-CORE | #773 | OPEN / non-Draft |
+| Hub — Governance | TheRules | #281 | OPEN / non-Draft |
+| Hub — Discovery | TRTT-LOOP-BOSS-DISCOVERY | #724 | OPEN / non-Draft |
+| Hub — CRM | TRTT-LOOP-BOSS-CRM | #78 | OPEN / non-Draft |
+| Hub — Publishing | TRTT-Voyage-Publishing-Website | #266 | OPEN / non-Draft |
+| Hub — Presentation | TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER | #27 | OPEN / non-Draft |
+| Team T01 — Discovery | TRTT-LOOP-BOSS-DISCOVERY | #724 | OPEN / non-Draft |
+| Team T02 — Graph Engine | TRTT-LOOP-BOSS-GRAPH-ENGINE | #11 | OPEN / non-Draft |
+| Team T03 — Project Directory | TRTT-LOOP-BOSS-PROJECT-DIRECTORY | #10 | OPEN / non-Draft |
+| Team T04 — AI Team Platform | TRTT-AI-TEAM-PLATFORM | #7 | OPEN / non-Draft |
+| Team T05 — TheRules | TheRules | #281 | OPEN / non-Draft |
+| Team T06 — Framework | TRTT-LOOP-BOSS-FRAMEWORK | #11 | OPEN / non-Draft |
+| Team T07 — Publishing | TRTT-Voyage-Publishing-Website | #266 | OPEN / non-Draft |
+| Team T08 — Workflow Engine | TRTT-LOOP-BOSS-WORKFLOW-ENGINE | #13 | OPEN / non-Draft |
+| Team T09 — Governance Memory Vault | Personal-AI-Governance-Memory-Vault | #11 | OPEN / non-Draft |
+| Team T10 — Zero Trust | Zero-Trust-Secret-Backup-Guardian | #9 | OPEN / non-Draft |
+| Team T11 — CRM | TRTT-LOOP-BOSS-CRM | #78 | OPEN / non-Draft |
+| Team T12 — Utility Hub | Private-Algorithm-Free-Utility-Hub | #14 | OPEN / non-Draft |
+| Team T13 — Agent Engine | TRTT-LOOP-BOSS-AGENT-ENGINE | #10 | OPEN / non-Draft |
+| Team T14 — Central Scheduler / CORE | TRTT-LOOP-BOSS-CORE | #773 | OPEN / non-Draft |
+| Team T15 — GitHub Insights | TRTT-LOOP-BOSS-GITHUB-INSIGHTS | #11 | OPEN / non-Draft |
+
+**Reconciliation result:** 21/21 role lanes mapped; 16 unique repositories; 16 unique Bridge PRs. Five co-located pairs are Hub/Team: CORE/T14, TheRules/T05, Discovery/T01, CRM/T11, Publishing/T07. The separate Presentation Hub accounts for the sixth Hub. This is the verified 21-lane Spider Web map. If “21 repositories” means 21 distinct repository identities rather than 21 Hub/Team lanes, that separate 21-identity roster remains **NOT VERIFIED**.
+
+The organization-wide 21-OPEN-PR snapshot is a separate count: it includes the 16 Bridge PRs plus five additional CORE PRs (#682, #772, #774, #775, #777).
+
 ## 5. Known task-pool and promotion discrepancies / blockers
 
 - Mother task pool currently lists `DKLP-0126` as ACTIVE, but live GitHub read-back shows PR #761 is **CLOSED / MERGED** at merge commit `4483a5b14554d07f265efc9dee43603f9cb7a77a`. The task projection is stale and needs a controlled reconciliation; do not silently rewrite the append-only event log.
@@ -92,6 +124,6 @@ This checkpoint is being added to the already-existing Bridge branch and PR #773
 
 | Loop | Task | Stage | PASS | FAIL | Last work | Next |
 |---|---|---|---|---|---|---|
-| First / bootstrap | LOOP-STATE-BOOTSTRAP | PASS | Plan, Arrange, Implement, exact-branch read-back (14/14 fields), Mother #682 accounting | None observed | 2026-12-27 20:50 CET — created, verified, and recorded `LOOP-STATE.md` on Bridge #773 | Reconcile 21-repository target roster and live per-repository state |
+| First / bootstrap | LOOP-STATE-BOOTSTRAP + 21-lane map reconciliation | PASS | Plan, Arrange, Implement, exact-branch read-back, 14/14 required fields, 21/21 lane-to-PR mappings, Mother #682 accounting | None observed | 2026-12-27 20:50 CET — created checkpoint and reconciled 6 Hubs + 15 Teams to 16 unique repositories/Bridge PRs | Select next eligible lane and run its First-Step Gate |
 
 **Update rule:** replace the current-state sections only with freshly verified evidence; preserve prior Loop rows as history. Never convert NOT TESTED / NOT VERIFIED / BLOCKED into PASS without a named check and read-back proof.
