@@ -90,10 +90,10 @@ class WorkerPathContractTests(unittest.TestCase):
             validate_candidate({}, "123; echo unsafe")
 
     def test_base64_decoder_accepts_wrapped_valid_content_and_checks_git_blob(self):
-        raw = b"license text\\n"
+        raw = b"license text\n"
         encoded = base64.b64encode(raw).decode("ascii")
         payload = {"type": "file", "encoding": "base64", "sha": git_blob_sha(raw),
-                   "content": encoded[:4] + "\\n" + encoded[4:]}
+                   "content": encoded[:4] + "\n" + encoded[4:]}
         self.assertEqual(decode_github_file(payload, git_blob_sha(raw)), raw)
 
     def test_base64_decoder_rejects_malformed_input(self):
@@ -122,7 +122,7 @@ class WorkerPathContractTests(unittest.TestCase):
 
     def test_receipt_rechecks_approved_blob_and_records_sha256(self):
         import hashlib
-        raw = b"approved license\\n"
+        raw = b"approved license\n"
         manifest = approved_manifest(raw)
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -135,7 +135,7 @@ class WorkerPathContractTests(unittest.TestCase):
                              hashlib.sha256(raw).hexdigest())
 
     def test_receipt_rejects_destination_with_wrong_blob_digest(self):
-        raw = b"approved license\\n"
+        raw = b"approved license\n"
         manifest = approved_manifest(raw)
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
