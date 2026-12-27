@@ -146,18 +146,18 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 
 **Owner authorization:** Phase A through Phase F execution authorized in the current conversation.  
 **Blueprint:** BRIDGE STAIRCASE v1.0  
-**Cycle state:** Phase A audit PASS; Phase B design PASS; Phase C implementation PARTIAL (5 of 6 Hubs); Phase D validation PARTIAL; Phase E Mother accounting pending; Phase F report pending.  
+**Cycle state:** Phase A audit PASS; Phase B design PASS; Phase C implementation PARTIAL (5 of 6 Hubs); Phase D validation: 3 Hubs PASS, TheRules RECOVERY, CORE checks PASS; Phase E Mother accounting in progress; Phase F report pending.  
 **CORE Parent:** Mother #682. CORE Bridge #773 was merged by Owner and is historical only.
 
 ### Six-Hub Health Monitor
 
 | Hub | Repository / Bridge | Work location | Health State | Evidence / next action |
 |---|---|---|---|---|
-| CORE | TRTT-LOOP-BOSS-CORE / #773 MERGED | New Child PR #780, Parent #682 | ACTIVE | Staircase control file commit efe7ec3d3437e378a01243726f80c88284cf6c2c; PR exact head and checks to be re-read after checkpoint update. |
-| Governance / TheRules | TheRules / #281 OPEN | Existing Bridge branch | RECOVERY | First Repository Quality run 52167655144 failed because changed Markdown lacked the required SVG preview. Reused existing asset assets/brand/diamond-king-sovereign-gitops.svg; corrected head e299a9dad7c7269a03e58d981f7db5354d58c0ed; recovery run 52167881270 was IN_PROGRESS at last read. Poll and record final result; do not mark PASS until completed. |
-| Discovery | TRTT-LOOP-BOSS-DISCOVERY / #724 OPEN | Existing Bridge branch | PASS | Staircase file read back; workflow run 52167657129 SUCCESS. Evidence-annotation head 3f865c532ee757967de81b8ef96faf8953c8e3b0 read back; no new run surfaced for that docs-only annotation. |
-| CRM | TRTT-LOOP-BOSS-CRM / #78 OPEN | Existing Bridge branch | PASS | Staircase file read back; workflow run 52167661325 SUCCESS. Evidence-annotation head 2c761c8a39c5596390bd354a4ebb1e9fe2de98a3 read back; no new run surfaced. |
-| Publishing | TRTT-Voyage-Publishing-Website / #266 OPEN | Existing Bridge branch | PASS | Five exact-head PR workflows SUCCESS on content head f623515780c169b77135b6f6e9459f98a22da513; V106 protected check 52167666058 SKIPPED (not PASS). Evidence-annotation head 5f38e1c97211d871fe45b47adc6536762711e261 read back; no new run surfaced. No live Blogger publication or production deployment. |
+| CORE | TRTT-LOOP-BOSS-CORE / #773 MERGED | New Child PR #780, Parent #682 | ACTIVE | CORE Child PR #780 current head 18e55f134bbd1b4c7e621720f45b62ae909f0d0e; exact-head runs 52168029192, 52168029177, 52168029152 and 52168029185 SUCCESS; Draft-only verifier 52168029162 SKIPPED. PR OPEN / non-Draft / unmerged; Mother #682 is its direct Parent. |
+| Governance / TheRules | TheRules / #281 OPEN | Existing Bridge branch | RECOVERY | Repository Quality run 52167655144 failed because the changed Markdown lacked the required SVG preview. The fix used the existing SVG. Recovery run 52167881270 then failed on trailing whitespace. Removed trailing whitespace; current PR head is 139b844adfb3a61fa932bc52a856bacf9b8a1091. No workflow run surfaced on this final correction head; Health State remains RECOVERY / re-test NOT VERIFIED. |
+| Discovery | TRTT-LOOP-BOSS-DISCOVERY / #724 OPEN | Existing Bridge branch | PASS | Staircase file read back at current PR head 3f865c532ee757967de81b8ef96faf8953c8e3b0; workflow run 52167885751 SUCCESS. |
+| CRM | TRTT-LOOP-BOSS-CRM / #78 OPEN | Existing Bridge branch | PASS | Staircase file read back at current PR head 2c761c8a39c5596390bd354a4ebb1e9fe2de98a3; workflow run 52167887491 SUCCESS. |
+| Publishing | TRTT-Voyage-Publishing-Website / #266 OPEN | Existing Bridge branch | PASS | At current PR head 5f38e1c97211d871fe45b6f6e9459f98a22da513, five exact-head workflows SUCCESS: 52167892881, 52167892914, 52167892986, 52167892997, 52167892863. V106 protected check 52167892887 SKIPPED (not PASS). No live Blogger publication or production deployment. |
 | Presentation | TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER / #27 OPEN | No write; existing Bridge branch preserved | BLOCKED | No LICENSE, LICENSE.md, LICENSE.txt or COPYING found on inspected main; local preflight/provenance/licence gate not cleared. No file or branch modification. |
 
 ### Phase A — Audit
@@ -189,15 +189,15 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 
 ### Phase D — Validation and Recovery
 
-- Discovery: workflow run #52167657129 SUCCESS; exact branch file read-back completed.
-- CRM: workflow run #52167661325 SUCCESS; exact branch file read-back completed.
-- Publishing: runs #52167666344, #52167666076, #52167666091, #52167666059 and #52167666362 SUCCESS; #52167666058 SKIPPED. A separate push-event failure was not treated as a PR check and was not manually rerun. No publishing side-effect was initiated.
-- TheRules: run #52167655144 FAIL due missing SVG preview. Fixed by embedding the existing SVG asset at a correct relative path. Recovery run #52167881270 was still IN_PROGRESS at last read; final state pending.
-- CORE #780: initial exact-head runs #52167772188, #52167772191, #52167772180 and #52167772217 SUCCESS; #52167772228 SKIPPED. This check set applies to original CORE file commit e7340f7f580282ce3ae50b5e63b106257e002351; matrix update and checkpoint commit require fresh exact-head read-back.
+- Discovery: current head 3f865c532ee757967de81b8ef96faf8953c8e3b0; workflow run #52167885751 SUCCESS; exact branch file read-back completed.
+- CRM: current head 2c761c8a39c5596390bd354a4ebb1e9fe2de98a3; workflow run #52167887491 SUCCESS; exact branch file read-back completed.
+- Publishing: current head 5f38e1c97211d871fe45b47adc6536762711e261; runs #52167892881, #52167892914, #52167892986, #52167892997 and #52167892863 SUCCESS; #52167892887 SKIPPED. No publishing side-effect was initiated.
+- TheRules: run #52167655144 FAIL due missing SVG preview. Fixed by embedding the existing SVG asset at a correct relative path. Recovery run #52167881270 failed on trailing whitespace; final correction commit 139b844adfb3a61fa932bc52a856bacf9b8a1091 has no new workflow result yet.
+- CORE #780: current exact head 18e55f134bbd1b4c7e621720f45b62ae909f0d0e; runs #52168029192, #52168029177, #52168029152 and #52168029185 SUCCESS; #52168029162 SKIPPED. No merge or deployment.
 
 ### Phase E — Return to CORE / Mother
 
-- CORE checkpoint is being updated on feature branch feat/bridge-staircase-core-20261227, not directly on main.
+- CORE checkpoint updated on feature branch feat/bridge-staircase-core-20261227, not directly on main.
 - Mother #682 must receive a new append-only accounting comment with exact PR links, heads, check results, Hub Health States and blockers.
 - Verify outward links in each Hub PR and Mother return links after posting.
 - Keep Mother #682 OPEN / DRAFT / UNMERGED; do not merge any PR.
