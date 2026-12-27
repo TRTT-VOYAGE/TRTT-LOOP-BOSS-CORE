@@ -68,7 +68,7 @@ This is a live GitHub management-plane/API access path to this specific reposito
 - The manifest's `technical_edge_status: NOT_RUNTIME_TESTED`, `workflow_status: PENDING`, and `integration_status: NOT_YET_MERGED_OR_RUNTIME_TESTED` remain unchanged.
 - No write was made to `TRTT-VOYAGE/TRTT-Spider-Repo-Standards`; only this control-plane evidence record is added.
 - No source code is copied or reused. GitHub returned no licence metadata and no root `LICENSE` file was found.
-- L009 TheRules and L010 this leaf are the two bounded management-plane connections recorded so far. The other 436 inventory entries remain recorded as NOT CONNECTED; this is a ledger calculation, not a fresh live fleet scan.
+- L010 TheRules and L011 this leaf are the two bounded management-plane connections recorded so far. The other 436 inventory entries remain recorded as NOT CONNECTED; this is a ledger calculation, not a fresh live fleet scan.
 
 ## 7. Rule comparison — L011 versus L009/L010
 
