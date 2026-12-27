@@ -1,4 +1,5 @@
 name: 21-Lane PageRank Audit
+# Recovery verification: rerun on the corrected duplicate-evidence manifest
 on:
   pull_request:
     paths:
