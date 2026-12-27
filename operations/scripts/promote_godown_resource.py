@@ -21,6 +21,8 @@ class PromotionError(ValueError):
 def safe_relative_path(value: str) -> str:
     if not isinstance(value, str) or not value or "\\" in value:
         raise PromotionError("path must be a non-empty POSIX relative path")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
+        raise PromotionError("path must not contain control characters")
     path = PurePosixPath(value)
     if path.is_absolute() or any(part in ("", ".", "..") for part in path.parts):
         raise PromotionError(f"unsafe path: {value!r}")
