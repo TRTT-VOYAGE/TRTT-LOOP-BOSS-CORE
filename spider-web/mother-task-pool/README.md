@@ -35,8 +35,8 @@
 
 | PR | State | Draft | Branch | Exact head | Task / lineage |
 |---|---|---|---|---|---|
-| [#682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) | OPEN | YES | `feat/diamond-king-loop-mother-task-pool-20261224` | `cba87bdfb18a614ca0e6e9178765865d790a0726` | Permanent Mother |
-| [#761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761) | OPEN | YES | `feat/dklp-0126-owner-confirmed-436-baseline-20261227` | `d23fd51aa767dfcf28151281a6c720b000622db3` | DKLP-0126 · Generation 10 · direct Parent #698 (merged) · Mother #682 |
+| [#682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) | OPEN | YES | `feat/diamond-king-loop-mother-task-pool-20261224` | `55985504e62df4d31fa7dbfa531732e441956d6d` | Permanent Mother |
+| [#761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761) | OPEN | YES | `feat/dklp-0126-owner-confirmed-436-baseline-20261227` | `4e665ec5550ab967fab25991ed00b609b0fe8726` | DKLP-0126 · Generation 10 · direct Parent #698 (merged) · Mother #682 |
 
 This is a dated point-in-time snapshot, not an always-on monitor. Re-run the live search whenever the Owner wakes a new work cycle. Do not assume the count remains current between reads.
 
@@ -86,7 +86,7 @@ Pool labels are routing metadata, not proof of repository connection, onboarding
 
 ### Latest technical validation
 
-The task-pool validator now enforces the checked-in JSON Schema, reconciles snapshot counts against task/event/target/private-lane records, and supports append-only events after the historical overlay by using the effective hash head. Exact-head run on `b2a4e39b80749204d5a82773560992664ea061d2` passed the validator, JSON Schema, snapshot reconciliation, DRAFT-ONLY policy enforcement and all 19 regression tests. Eight check runs succeeded; two were skipped (not passes) under Draft-only workflow conditions. No production event was appended.
+The task-pool validator and all 19 regression tests passed on Mother PR head `55985504e62df4d31fa7dbfa531732e441956d6d` (pull_request workflow run 52096782706). The current-head run reports six SUCCESS workflow categories and two SKIPPED categories; the Draft-only verifier and Owner-gated merger scenario are skipped, not passes. The validator checks schema, task/dependency consistency, snapshot counts and the parsed/effective event hash chain. It does NOT validate raw-line SHA-256 anchors, current GitHub PR heads, branch protection, live 436-repository inventory or fork provenance/licence/privacy. No production event was appended.
 
 
 The current four-step LOOP and PR Staircase in the machine-readable contracts are authoritative. Older five-step cycle descriptions below are retained as historical context only; they do not override the current four-step LOOP.
@@ -135,17 +135,17 @@ Gate status is tracked separately: `NOT_RUN`, `PASS`, `FAIL`, `BLOCKED`, `NOT_VE
 
 ## Integrity and privacy remediation
 
-- `event-integrity-overlay.json` — explicit effective-hash overlay for records 97–101 plus a privacy-redaction tombstone for event 27. The tombstone retains the original event hash as a chain anchor and stores only the sanitized public payload.
+- `event-integrity-overlay.json` — explicit effective-hash overlay for records 97–103 plus a privacy-redaction tombstone for event 27. The tombstone retains the original event hash as a chain anchor and stores only the sanitized public payload.
 - `privacy-remediation.json` — sanitized exposure findings, current-branch containment evidence, and outstanding branch/ref/fork history scope. No force-push or history rewrite has been performed.
 
 ## Files
 
 - `task-pool.json` — current task-state projection and mission backlog.
 - `task-pool.schema.json` — machine-readable registry contract.
-- `events.jsonl` — append-only source task event history; records 97–101 are verified through the explicit integrity overlay.
+- `events.jsonl` — append-only source task event history; records 97–103 are verified through the explicit integrity overlay.
 - `validate_task_pool.py` — standard-library validator for task identity, dependencies, cycles and event integrity.
 - `test_validate_task_pool.py` — regression tests for duplicate IDs, missing dependencies, cycles, Mother never-merge policy and event tampering.
-- Current latest Child task: `DKLP-0126` — Owner-confirmed 436 public identity baseline; Draft PR [#761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761), generation 10, direct Parent PR #698, First-Step Gate `PASS`, exact head `d23fd51aa767dfcf28151281a6c720b000622db3`. Live read-back of its current-head workflow runs: **6 SUCCESS, 2 SKIPPED**; Golden Child Lineage Validation SUCCESS; skipped jobs are not passes. The PR remains OPEN / DRAFT / UNMERGED.
+- Current latest Child task: `DKLP-0126` — Owner-confirmed 436 public identity baseline; Draft PR [#761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761), generation 10, direct Parent PR #698, First-Step Gate `PASS`. Live PR head is `4e665ec5550ab967fab25991ed00b609b0fe8726`; the task-pool projection and PR body still contain the prior head `d23fd51aa767dfcf28151281a6c720b000622db3` and require reconciliation. Current-head workflow read-back: **4 SUCCESS, 2 SKIPPED**; skipped jobs are not passes. No independent review submission is recorded. The PR remains OPEN / DRAFT / UNMERGED.
 - `.github/workflows/mother-task-pool-validation.yml` — read-only CI validation on relevant pull requests and feature-branch pushes.
 
 ## Truth boundary
@@ -344,3 +344,15 @@ The current Mother #682 **four-step LOOP** and **PR Staircase** remain the activ
 ### Evidence status
 
 The architecture document is **APPROVED / MERGED** in TheRules PR #220. This does **not** mean the GUP runtime, 1M logical namespace execution, 200/500 controller capacity, shard integrity, load/recovery or production readiness are implemented or tested. Those remain separate evidence gates; report them as NOT TESTED / BLOCKED / NOT VERIFIED until reproducible proof exists.
+
+
+## Live audit correction — 2026-12-27
+
+- Mother #682 current live head at audit start: `55985504e62df4d31fa7dbfa531732e441956d6d`; OPEN / DRAFT / UNMERGED. Its six SUCCESS and two SKIPPED workflow categories are not eight passes.
+- Golden Child #761 live head: `4e665ec5550ab967fab25991ed00b609b0fe8726`; OPEN / DRAFT / UNMERGED. Its PR body and DKLP-0126 task projection still record the older head; do not treat old-head check evidence as current.
+- `DKLP-0006` remains BLOCKED, but its task projection incorrectly says `gate_status: PASS` and still describes TheRules PR #275 as OPEN. Live GitHub metadata shows #275 is MERGED; the shard index/materialization contract itself remains unresolved.
+- GitHub reports the core `main` branch as unprotected (`protected=false`, protection disabled) and no repository rulesets were returned. Required checks/reviews are therefore not proven to be enforced at branch level.
+- The current exact-head Independent Code Review workflow can succeed in SOLO OWNER MODE without an independent approval. PR #682 has only COMMENTED review submissions; #761 has none.
+- The public 436-record inventory is a 2026-12-24 snapshot. Its 332 fork-candidate rows contain no parent/source or licence fields. Current-state refresh and fork audit remain NOT VERIFIED.
+- The TheRules graph snapshot (2026-12-22) has 104 nodes and 771 edges, all classified as `portfolio_reference`; all 104 nodes are marked metadata-only/not code-audited. It is not proof of technical integration.
+- No task-pool event or event-history line was changed in this audit. Raw-line SHA-256 anchors and explicit Owner approval of the overlay method remain outstanding.
