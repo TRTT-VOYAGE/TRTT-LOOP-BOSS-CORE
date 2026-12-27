@@ -250,11 +250,7 @@
             "type": "object",
             "additionalProperties": false,
             "required": [
-              "collaboration_group",
-              "collaboration_mode",
-              "collaborates_with_repositories",
-              "collaboration_status",
-              "scope"
+              "collaboration_status"
             ],
             "properties": {
               "collaboration_group": {
@@ -278,6 +274,14 @@
                 "minLength": 1
               },
               "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "owner_idea": {
+                "type": "string",
+                "minLength": 1
+              },
+              "diamond_king_idea": {
                 "type": "string",
                 "minLength": 1
               }
