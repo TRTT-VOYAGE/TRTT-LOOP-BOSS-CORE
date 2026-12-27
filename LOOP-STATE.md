@@ -8,7 +8,7 @@
 ## 1. Authority and non-negotiable boundaries
 
 - Read `OWNER-LAW.md` before every new chat/Loop, then read this file, root/relevant `AGENTS.md`, the canonical TheRules policy, Mother #682's current body/playbook, and task-specific instructions.
-- Owner alone merges. Mother #682 remains **OPEN / DRAFT / UNMERGED**. Never merge, close, approve, self-approve, bypass checks, or change protections.
+- Delegated non-Mother merge execution is ACTIVE after Owner-merged policy PR #762 (merge commit `cfab8c1cbfa7254768f66dae9237230e24d5822d`) and the Owner's separate written activation message on 2026-12-27 (`করো এবং মার্জ করে দেখাও`). Merge only eligible non-Mother PRs after exact-head checks, required GitHub-enforced reviews, permissions and all security/scope gates pass. Never self-approve, bypass checks, or change protections. Mother #682 remains **OPEN / DRAFT / UNMERGED** and Owner-only permanently.
 - No direct default-branch writes, deployment, release, publication, workflow dispatch, secret/settings changes, or runtime activation.
 - Each Owner command starts one finite work cycle: **Plan → Arrange → Test → Fix any FAIL → Test again**. Do not stop on an ordinary test failure while an in-scope repair is possible. Stop and record **BLOCKED** only where a mandatory security, privacy, provenance, permission, platform, or Owner-only gate prevents safe continuation; never bypass it.
 - At each completed Loop, update this file and append the evidence/accounting to Mother #682. No background or infinite execution is implied; resume on the next Owner command.

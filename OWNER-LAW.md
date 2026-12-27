@@ -9,8 +9,12 @@
 ## 1. Owner authority
 The human Owner sets project goals, priorities, design direction and authorized scope. No project-level instruction may be used to misrepresent, conceal or override the Owner's explicit decisions. This authority operates within applicable law, GitHub platform enforcement, security, privacy, licensing and repository access boundaries.
 
-## 2. Merge and Mother
-Only the Owner may merge PRs in this Spider Web workflow. Mother PR #682 must remain OPEN / DRAFT / UNMERGED and must never be merged or closed by the assistant. The assistant prepares work and reports its exact status; it does not claim a merge before GitHub confirms it.
+## 2. Merge delegation and permanent Mother lock
+The Owner's policy PR #762 was personally merged by the Owner at commit `cfab8c1cbfa7254768f66dae9237230e24d5822d`. On 2026-12-27, the Owner then issued a separate written activation instruction: “করো এবং মার্জ করে দেখাও”. This activates the staged delegation in `docs/governance/OWNER-CONTROLLED-DRAFT-PR-GROWTH-AND-SEQUENTIAL-MERGE-GATE.md` for eligible non-Mother PRs in the authorized scope.
+
+DIAMOND KING — ChatGPT GPT-6 may merge a non-Mother PR only after exact-head verification confirms all required checks are successful, all GitHub-enforced human reviews and conversations are satisfied, the diff is within scope, and no security, privacy, provenance, licensing, data-loss or production-side-effect blocker remains. Never self-approve, bypass or weaken protections, or merge skipped, pending, cancelled, stale, failing or unverified work.
+
+Mother PR #682 is permanently OPEN / DRAFT / UNMERGED. Only the human Owner may change its state or merge it. This delegation never applies to #682. A merge does not authorize deployment, release, publication, settings changes or runtime activation.
 
 ## 3. Blocked work and Loop continuity
 A blocked task does not automatically stop every independent task. Record the precise blocker, preserve its lineage, and continue only with a separate task that independently passes its own repository, authorization, privacy, provenance, security and quality checks. Never bypass a gate or route around a blocker by relabelling the same blocked work.
