@@ -6,24 +6,26 @@
 
 ## Recorded control chain
 
-- **Mother control ledger:** [PR #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) — permanent operations ledger; OPEN / DRAFT / UNMERGED by contract. It is not a merge target.
-- **Golden Child reference:** [PR #761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761) — verified MERGED. Referenced here as the Golden Child control/architecture predecessor.
-- **This evidence package:** [DKLP-0004 scope, audit and lineage PR](../pull/NEW_PR_NUMBER) — this PR carries the bounded pilot definition and evidence ledger.
+- **Permanent Mother Task Pool / parent-task registry pointer:** [PR #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) — task DKLP-0001 is marked DONE and its registry record points to #682. #682 is OPEN / DRAFT / NEVER MERGE / NEVER CLOSE by contract; it is a registry/control ledger, not a mergeable Git parent.
+- **Related Golden Child reference:** [PR #761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761) — merged Golden Child for the Owner-confirmed 436-public-identity baseline. It is cross-referenced as related architecture/evidence, **not** asserted to be DKLP-0004's direct Parent PR.
+- **DKLP-0004 evidence package:** [PR #763](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/763) — this Draft PR contains the bounded pilot scope, inventory audit and this lineage record.
+- **Historical factory baseline:** [PR #622](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/622) — Golden Child factory contract, referenced by the historical task lineage.
 
 ## Parent relationship — explicit limitation
 
-PR #761 is linked as the Golden Child predecessor/reference, but this record does **not** assert that #761 directly parented DKLP-0004: the existing task record had `parent_pr_url: null`, and a direct task-to-PR parent assignment was not present in the Gate evidence. The Owner must confirm the intended direct Parent PR before the Discovery Child PR is opened. Do not silently convert a reference link into a proven parent-child edge.
+The task-pool record sets `parent_task_id: DKLP-0001` and `depends_on: [DKLP-0001, DKLP-0003]`; DKLP-0001's registry pointer is #682. That task relationship is recorded above. The available Gate record had `parent_pr_url: null`, so a distinct direct Git Parent PR for DKLP-0004 is **not yet verified**. Do not silently convert #761 (or the non-mergeable #682 ledger) into a proven direct Git parent.
 
-## Required bidirectional links
+## Cross-links
 
-1. This record links to #682 and #761.
-2. The #761 conversation receives a reciprocal reference to this evidence PR after it is created.
-3. The future Discovery Child PR must link back to this evidence PR and its confirmed direct Parent PR.
+1. PR #763 links to #682 and #761 in its body.
+2. PR #761 receives a reciprocal conversation comment linking to PR #763.
+3. The future Discovery Child PR must link back to PR #763 and its confirmed direct Parent PR.
 4. The future Child PR body and task record must carry matching task ID, repository identity, base/head SHAs, allowed paths, dependencies and evidence links.
 
 ## Current lineage state
 
-- Mother ledger #682: recorded.
-- Golden Child #761: merged and cross-referenced.
-- DKLP-0004 evidence PR: created from this branch; exact URL is recorded in its PR body and reciprocal comment on #761.
-- Discovery Child PR: **NOT OPENED** — Gate remains BLOCKED until all dimensions clear.
+- Mother task registry: #682 recorded; permanent Draft control ledger.
+- Golden Child reference: #761 merged; related reference only.
+- Evidence PR: #763 OPEN / DRAFT / UNMERGED.
+- Direct Parent PR for DKLP-0004: **NOT VERIFIED**; Owner/registry clarification required.
+- Discovery Child PR: **NOT OPENED** — Gate remains BLOCKED until every required dimension clears.
