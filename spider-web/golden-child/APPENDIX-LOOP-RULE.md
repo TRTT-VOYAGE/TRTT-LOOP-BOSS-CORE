@@ -163,3 +163,26 @@
 - **Screenshot evidence:** NONE.
 - **Owner decision:** PENDING. No new PR, merge, dispatch, promotion, deployment, settings/secret/branch-protection change or default-branch write.
 - **Evidence:** [Mother #682 remediation ledger](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) and the exact-head Actions run links above.
+
+
+### Appendix validation update — corrective test cycle and exact code-head results (2026-12-27)
+
+- **Loop:** continuation of the current Owner-started remediation; no new loop number.
+- **Code head tested:** `682beb4c2d3b58e4d7fa9b79ba5e07527de60bba`.
+- **Corrective commits:** receipt worker `e0c34e65c64bbaa6bc5b423aa783a5f4cf7f920f`; receipt test fixture `682beb4c2d3b58e4d7fa9b79ba5e07527de60bba`.
+- **First attempt failures preserved:** Godown Worker CI [52103336200](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103336200) FAILURE and Local Brain CI [52103336141](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103336141) FAILURE, caused by the missing-root exception contract and stale placeholder Git blob SHA in the receipt fixture.
+- **Corrected exact-code-head results:**
+  - Godown Worker CI [52103441548](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441548): **SUCCESS** — worker compile, promotion tests, receipt tests, canonical path tests, receipt compile and CLI.
+  - Local Brain Starter CI [52103441566](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441566): **SUCCESS** — 647 Python tests, C native sanitizer tests, Python compilation and browser-client syntax.
+  - Permanent Mother Task Pool Validation [52103441538](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441538): **SUCCESS**.
+  - Independent Code Review Gate [52103441559](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441559): **SUCCESS**.
+  - Structure Validation [52103441585](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441585): **SUCCESS**.
+  - Documentation Build [52103441621](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441621): **SUCCESS**.
+  - Loop Lineage [52103441528](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441528): **SUCCESS**.
+  - Mobile Triage Report [52103441541](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441541): **SUCCESS**.
+  - Owner-gated Green Merger Scenario [52103441734](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441734): **SKIPPED**.
+  - Draft-only verifier [52103441537](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103441537): **SKIPPED**.
+- **Summary:** 8 SUCCESS / 2 SKIPPED / 0 pending on the exact code head. SKIPPED is not PASS. The initial failed runs remain visible in history.
+- **Still NOT VERIFIED:** environment reviewer/bypass settings. No workflow dispatch, live promotion, new PR, merge, deployment, settings/secret change or default-branch write.
+- **Owner decision:** PENDING. Both PRs remain OPEN / DRAFT / UNMERGED; Master Promotion remains NOT CLEARED.
+- **Evidence:** [Mother remediation ledger](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
