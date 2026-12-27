@@ -1,387 +1,91 @@
-name: One-Shot Loop Auto Engine
+name: One-Shot Loop Auto Engine — Draft-only verifier
 
 on:
-  push:
-    branches: [main]
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, closed]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
   pull-requests: read
-  issues: write
   checks: read
-  actions: read
 
 concurrency:
-  group: loop-auto-engine-${{ github.event.pull_request.number || github.sha }}
+  group: loop-auto-engine-${{ github.event.pull_request.number }}
   cancel-in-progress: false
 
 jobs:
-  loop-engine:
-    if: github.event_name == 'push' || contains(github.event.pull_request.body, 'Claimed-Loop: 013')
-    name: L013 lifecycle and one-shot gate
+  verify-l013:
+    if: >-
+      github.event_name == 'pull_request' &&
+      startsWith(github.event.pull_request.body, 'Parent-Loop: #') &&
+      contains(github.event.pull_request.body, 'Claimed-Loop: 013') &&
+      contains(github.event.pull_request.body, 'Claimed-Files: 1') &&
+      startsWith(github.event.pull_request.title, 'docs(loop-013): record third leaf')
+    name: Verify L013 identity — Draft only
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 10
     steps:
-      - name: Run bounded engine
+      - name: Validate L013 lineage and exact one-file scope
         uses: actions/github-script@v7
-        env:
-          LOOP_ENGINE_TOKEN: ${{ secrets.LOOP_ENGINE_TOKEN }}
         with:
           script: |
             const { owner, repo } = context.repo;
-            const MOTHER = 744;
-            const CHILD = "013";
-            const MAX_CHILD_LOOPS = 1;
-            const REQUIRED = ["Truth, Rules & Syntax Verification", "Independent code review", "Build MkDocs handbook", "lineage", "check"];
-            const PRE_READY = ["Independent code review", "Build MkDocs handbook", "lineage", "check"];
-            const BAD = new Set(["failure", "cancelled", "timed_out", "action_required"]);
-            const token = process.env.LOOP_ENGINE_TOKEN || "";
-            const api = token ? require("@actions/github").getOctokit(token) : github;
+            const pr = context.payload.pull_request;
+            const body = pr.body || "";
+            const parentMatch = body.match(/^Parent-Loop:\s*#(\d+)\s*$/m);
 
-            async function comment(message) {
-              await github.rest.issues.createComment({ owner, repo, issue_number: MOTHER, body: message });
-            }
-            async function stop(message) {
-              await comment("## LOOP AUTO ENGINE — STOP\n\n" + message + "\n\nNo bypass, target-repository write, or further child loop was performed.");
-              core.setFailed(message);
-            }
-            async function mother() {
-              const r = await api.rest.issues.get({ owner, repo, issue_number: MOTHER });
-              if (r.data.state !== "open" || r.data.closed_at) throw new Error("Permanent Mother #744 is not OPEN.");
-              return r.data;
-            }
-            function replaceSection(body, heading, replacement) {
-              const start = body.indexOf(heading);
-              if (start < 0) return body.trimEnd() + "\n\n" + replacement + "\n";
-              const next = body.indexOf("\n## ", start + heading.length);
-              return body.slice(0, start) + replacement + "\n\n" + (next < 0 ? "" : body.slice(next + 1));
-            }
-            function engineStatus(body, lines) {
-              const a = "<!-- LOOP-AUTO-ENGINE:START -->";
-              const z = "<!-- LOOP-AUTO-ENGINE:END -->";
-              const block = a + "\n## L012 Auto Engine — one-shot status\n\n" + lines.join("\n") + "\n" + z;
-              const i = body.indexOf(a), j = body.indexOf(z);
-              return i >= 0 && j > i ? body.slice(0, i) + block + body.slice(j + z.length) : body.trimEnd() + "\n\n" + block + "\n";
-            }
-            function addLoopRow(body, loop, number, detail) {
-              const prefix = "| L" + loop + " | #" + number + " |";
-              if (body.split("\n").some(x => x.startsWith(prefix))) return body;
-              const predecessor = loop === "012" ? "| L011 |" : "| L012 |";
-              const old = body.split("\n").find(x => x.startsWith(predecessor));
-              if (!old) throw new Error("Mother ledger predecessor row missing: " + predecessor);
-              return body.replace(old, old + "\n| L" + loop + " | #" + number + " | MERGED | " + detail + " |");
-            }
-            async function writeMother(body) {
-              await api.rest.issues.update({ owner, repo, issue_number: MOTHER, body });
-              const check = await api.rest.issues.get({ owner, repo, issue_number: MOTHER });
-              if (check.data.state !== "open" || check.data.closed_at) throw new Error("Mother #744 read-back failed.");
-              return check.data.body;
-            }
-            async function readText(client, fullName, path, ref) {
-              const parts = fullName.split("/");
-              const r = await client.rest.repos.getContent({ owner: parts[0], repo: parts[1], path, ref });
-              if (Array.isArray(r.data) || !r.data.content) throw new Error("Expected text file: " + fullName + "/" + path);
-              return Buffer.from(r.data.content, "base64").toString("utf8");
-            }
-            async function checksFor(sha) {
-              const rows = await api.paginate(api.rest.checks.listForRef, { owner, repo, ref: sha, per_page: 100 });
-              const latest = new Map();
-              for (const c of rows) {
-                if (c.name === "L013 lifecycle and one-shot gate") continue;
-                const old = latest.get(c.name);
-                if (!old || c.id > old.id) latest.set(c.name, c);
-              }
-              return Array.from(latest.values());
-            }
-            function failedChecks(rows) {
-              return rows.filter(x => x.status === "completed" && BAD.has(x.conclusion));
-            }
-            async function waitDraft(sha) {
-              for (let i = 0; i < 40; i++) {
-                const rows = await checksFor(sha);
-                const bad = failedChecks(rows);
-                if (bad.length) throw new Error("0-FAIL gate failed: " + bad.map(x => x.name + "=" + x.conclusion).join(", "));
-                const expected = PRE_READY.every(n => rows.some(x => x.name === n && x.status === "completed"));
-                const settled = rows.every(x => x.status === "completed");
-                if (expected && settled) return;
-                await new Promise(r => setTimeout(r, 15000));
-              }
-              throw new Error("Draft pre-Ready gate timed out. STOP.");
-            }
-            async function waitFive(sha) {
-              for (let i = 0; i < 120; i++) {
-                const rows = await checksFor(sha);
-                const bad = failedChecks(rows);
-                if (bad.length) throw new Error("Required gate FAIL: " + bad.map(x => x.name + "=" + x.conclusion).join(", "));
-                const pass = REQUIRED.every(n => {
-                  const x = rows.find(c => c.name === n);
-                  return x && x.status === "completed" && x.conclusion === "success" && x.head_sha === sha;
-                });
-                if (pass) return;
-                await new Promise(r => setTimeout(r, 15000));
-              }
-              throw new Error("5/5 PASS timed out. SKIPPED, queued, in-progress, or missing checks are not PASS. STOP.");
-            }
-            async function ready(pr) {
-              const query = "mutation($id: ID!) { markPullRequestReadyForReview(input: {pullRequestId: $id}) { pullRequest { id isDraft } } }";
-              await api.request("POST /graphql", { query, variables: { id: pr.node_id } });
-              const r = await api.rest.pulls.get({ owner, repo, pull_number: pr.number });
-              if (r.data.draft) throw new Error("GitHub did not confirm Ready state.");
-              return r.data;
-            }
-            async function validateChild(pr) {
-              const body = pr.body || "";
-              const match = body.match(/Parent-Loop:\s*#(\d+)/i);
-              if (!match || pr.base.ref !== "main" || !pr.head.ref.startsWith("docs/loop-013-connect-") ||
-                  !body.includes("Claimed-Loop: 013") || !body.includes("Claimed-Files: 1") ||
-                  !pr.title.startsWith("docs(loop-013): record third leaf")) {
-                throw new Error("L013 PR identity/parent/body contract failed.");
-              }
-              const parentNumber = Number(match[1]);
-              const parent = await api.rest.pulls.get({ owner, repo, pull_number: parentNumber });
-              if (!parent.data.merged || !(parent.data.body || "").includes("LOOP-ENGINE-START: L012") ||
-                  !/Parent-Loop:\s*#748\b/i.test(parent.data.body || "")) {
-                throw new Error("L013 parent is not the merged L012 engine PR.");
-              }
-              await waitFive(parent.data.head.sha);
-              const files = await api.paginate(api.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
-              if (files.length !== 1 || !files[0].filename.startsWith("docs/spider-web/records/")) {
-                throw new Error("L013 must contain exactly one Spider Web evidence record file.");
-              }
-              const all = await api.paginate(api.rest.pulls.list, { owner, repo, state: "all", per_page: 100 });
-              const siblings = all.filter(x => (x.body || "").includes("Claimed-Loop: 013") &&
-                new RegExp("Parent-Loop:\\s*#" + parentNumber + "\\b", "i").test(x.body || ""));
-              if (siblings.length !== 1 || siblings[0].number !== pr.number) {
-                throw new Error("One-shot cap violation: expected exactly one L013 child PR for this parent.");
-              }
-              return parent.data;
-            }
-
-            async function finishChild(pr) {
-              const m = await mother();
-              if (!pr.merged || !pr.merge_commit_sha) throw new Error("L013 merge proof is incomplete.");
-              let gateState = "5/5 PASS";
-              try { await waitFive(pr.head.sha); } catch (e) { gateState = "NOT 5/5 PASS — GATE VIOLATION"; }
-              let body = addLoopRow(m.body || "", CHILD, pr.number,
-                "Parent: L012 engine; one evidence file; TRTT-VOYAGE/ABU-TAHER CONNECTED for GitHub management-plane/API only; required gates: " + gateState + "; Merge SHA: " + pr.merge_commit_sha + ".");
-              body = replaceSection(body, "## Next Loop pointer", "## Next Loop pointer — one-shot cap reached\n\n- **L014 parent:** #" + pr.number + " (merged L013).\n- **L014 PR:** NOT CREATED.\n- **Auto-engine child limit:** " + MAX_CHILD_LOOPS + "; L013 completed.\n- **Status:** STOP — no L014 branch, PR, or work is started.");
-              body = engineStatus(body, [
-                "- L012 engine: MERGED.",
-                "- L013 child: #" + pr.number + " MERGED; gate state: " + gateState + "; merge SHA: " + pr.merge_commit_sha + ".",
-                "- Hard cap: exactly one child loop; exhausted.",
-                "- #386, #738, and #739: untouched."
-              ]);
-              await writeMother(body);
-              await comment("## LOOP L013 — MERGED\n\nPR #" + pr.number + " merged. Exact head: " + pr.head.sha + ". Merge SHA: " + pr.merge_commit_sha + ". Gate state: " + gateState + ". Mother #744 updated. One-child cap reached. STOP — L014 was not started.");
-            }
-
-            try {
-            if (context.eventName === "push") {
-              const sha = context.sha;
-              const closed = await api.paginate(api.rest.pulls.list, { owner, repo, state: "closed", per_page: 100 });
-              const trigger = closed.find(p => p.merged && p.merge_commit_sha === sha &&
-                (p.body || "").includes("LOOP-ENGINE-START: L012") &&
-                /Parent-Loop:\s*#748\b/i.test(p.body || ""));
-              if (!trigger) {
-                core.info("Not the merged L012 engine PR; no child action.");
-                return;
-              }
-              let parentGate = "5/5 PASS";
-              try { await waitFive(trigger.head.sha); } catch (e) { parentGate = "NOT 5/5 PASS — STOP"; }
-              const m = await mother();
-              let body = addLoopRow(m.body || "", "012", trigger.number,
-                "Parent: #748; one-shot auto-engine workflow; required gates: " + parentGate + "; merge SHA: " + sha + "; child cap: 1 (L013).");
-              body = replaceSection(body, "## Next Loop pointer", "## Next Loop pointer — L013 one-shot engine\n\n- **L013 parent:** #" + trigger.number + " (merged L012 engine).\n- **L013 PR:** NOT CREATED yet.\n- **Child limit:** exactly one (L013).\n- **L014:** NOT STARTED.");
-              body = engineStatus(body, [
-                "- L012 engine: MERGED as #" + trigger.number + "; merge SHA: " + sha + ".",
-                "- L013 child cap: 1.",
-                "- L014: STOP after L013; no additional child loop.",
-                "- #386, #738, and #739: excluded and untouched."
-              ]);
-              await writeMother(body);
-              if (parentGate !== "5/5 PASS") {
-                await stop("L012 is merged, but its latest five required checks are not all PASS on the exact head. Mother #744 records the merge; L013 was not started.");
-                return;
-              }
-
-              const allPRs = await api.paginate(api.rest.pulls.list, { owner, repo, state: "all", per_page: 100 });
-              const prior = allPRs.find(p => (p.body || "").includes("Claimed-Loop: 013"));
-              if (prior) {
-                body = replaceSection(body, "## Next Loop pointer", "## Next Loop pointer — one-shot engine already claimed\n\n- **L013 parent:** #" + trigger.number + ".\n- **L013 PR:** #" + prior.number + " (" + (prior.merged_at ? "MERGED" : prior.state.toUpperCase()) + (prior.draft ? " / DRAFT" : "") + ").\n- **L014:** NOT STARTED; one-child cap remains enforced.");
-                await writeMother(body);
-                if (prior.merged) {
-                  const reread = await api.rest.pulls.get({ owner, repo, pull_number: prior.number });
-                  await finishChild(reread.data);
-                } else if (prior.state === "closed") {
-                  await stop("The one L013 PR already exists and is closed without merge. The one-child cap is consumed; STOP.");
-                } else {
-                  core.info("L013 already exists as #" + prior.number + "; duplicate refused.");
-                }
-                return;
-              }
-              if (!token) {
-                await comment("## LOOP L012 — ENGINE BLOCKED\n\nL012 is merged and Mother #744 records it. L013 was NOT created because secret LOOP_ENGINE_TOKEN is missing. Add a narrowly scoped GitHub App installation token/PAT as that secret, then rerun this workflow run. No leaf write or child PR was attempted.");
-                core.setFailed("Missing LOOP_ENGINE_TOKEN; L013 creation stopped safely.");
-                return;
-              }
-
-              const inventory = JSON.parse(await readText(api, "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE", "spider-web/inventory/public-owner-inventory-2026-12-24.json", "main"));
-              const dir = await api.rest.repos.getContent({ owner, repo, path: "docs/spider-web/records", ref: "main" });
-              const files = Array.isArray(dir.data) ? dir.data.filter(x => x.type === "file" && x.name.endsWith(".md")) : [];
-              const connected = new Set(), represented = new Set();
-              for (const file of files) {
-                const record = await readText(api, "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE", file.path, "main");
-                for (const item of inventory.repositories) {
-                  if (record.includes(item.full_name)) represented.add(item.full_name);
-                  if (record.includes(item.full_name) && /CONNECTED\s*[—-]\s*GITHUB MANAGEMENT-PLANE/i.test(record)) connected.add(item.full_name);
-                }
-              }
-              const candidate = inventory.repositories.find(x =>
-                x.classification === "PUBLIC_NON_FORK_TARGET" && x.visibility === "public" &&
-                !x.archived && !connected.has(x.full_name) && !represented.has(x.full_name));
-              if (!candidate) {
-                await stop("No unrepresented NOT CONNECTED public non-fork target was found in the dated 104-target inventory. No child PR was created.");
-                return;
-              }
-
-              const parts = candidate.full_name.split("/");
-              const [leafR, branchR, manifestR, readmeR, licenseR, prs] = await Promise.all([
-                api.rest.repos.get({ owner: parts[0], repo: parts[1] }),
-                api.rest.repos.getBranch({ owner: parts[0], repo: parts[1], branch: candidate.default_branch }),
-                api.rest.repos.getContent({ owner: parts[0], repo: parts[1], path: ".github/TRTT-SPIDER-WEB-NODE.yml", ref: candidate.default_branch }),
-                api.rest.repos.getContent({ owner: parts[0], repo: parts[1], path: "README.md", ref: candidate.default_branch }),
-                api.rest.repos.getContent({ owner: parts[0], repo: parts[1], path: "LICENSE", ref: candidate.default_branch }).catch(() => null),
-                api.paginate(api.rest.pulls.list, { owner: parts[0], repo: parts[1], state: "all", per_page: 100 })
-              ]);
-              const leaf = leafR.data, perms = leaf.permissions || {};
-              const missing = ["admin", "maintain", "push", "pull"].filter(k => perms[k] !== true);
-              if (leaf.full_name !== candidate.full_name || leaf.private || leaf.fork || leaf.archived || leaf.disabled ||
-                  leaf.default_branch !== candidate.default_branch || missing.length) {
-                await stop("Candidate " + candidate.full_name + " failed live identity/management-plane proof. Missing permissions: " + missing.join(", ") + ". No child PR created.");
-                return;
-              }
-              const manifest = Buffer.from(manifestR.data.content, "base64").toString("utf8");
-              const readme = Buffer.from(readmeR.data.content, "base64").toString("utf8");
-              const license = licenseR && licenseR.data && licenseR.data.content ? Buffer.from(licenseR.data.content, "base64").toString("utf8") : "";
-              if (!manifest.includes('node_id: "' + candidate.full_name + '"') ||
-                  !/no_credential_exchange:\s*true/.test(manifest) ||
-                  !/no_runtime_activation:\s*true/.test(manifest)) {
-                await stop("Candidate manifest identity or safety boundary did not match. No child PR created.");
-                return;
-              }
-
-              const openPRs = prs.filter(p => p.state === "open");
-              const latestPR = [...prs].sort((a, b) => b.number - a.number)[0] || null;
-              const stamp = new Date().toISOString();
-              const name = parts[1];
-              const recordPath = "docs/spider-web/records/" + candidate.full_name.replace("/", "-") + ".md";
-              const heading = readme.split("\n").find(x => x.trim().startsWith("#")) || "README present";
-              const purposeMatch = manifest.match(/repository_purpose:\s*"([^"]+)"/);
-              const purpose = purposeMatch ? purposeMatch[1] : "Not stated in node manifest";
-              const ownerReview = /owner_review_required:\s*true/.test(manifest);
-              const humanCron = /Human is the Cron/i.test(readme);
-              const ownerOnlyMerge = /Owner-only merge/i.test(readme);
-              const record = "# Loop013 — Third Leaf Selection & GitHub Connection Evidence\n\n" +
-                "> **Loop:** L013\n> **Parent PR:** #" + trigger.number + " (merged L012 engine)\n" +
-                "> **Selected third leaf:** " + candidate.full_name + "\n> **Repository ID:** " + leaf.id + "\n" +
-                "> **Selection status:** NEXT UNREPRESENTED NOT CONNECTED TARGET IN THE DATED CANONICAL 104 LANE\n" +
-                "> **Connection status:** **CONNECTED — GITHUB MANAGEMENT-PLANE/API ACCESS ONLY**\n> **Verification timestamp (UTC):** " + stamp + "\n\n" +
-                "## 1. Decision\n\nSelect " + candidate.full_name + " as the next unrepresented NOT CONNECTED leaf in inventory order. This is not an exhaustive qualitative ranking.\n\n" +
-                "## 2. Repository identity and inventory evidence\n\n" +
-                "| Evidence item | Verified finding | Direct evidence | Timestamp (UTC) | Status |\n|---|---|---|---|---|\n" +
-                "| Inventory | Repository ID " + candidate.repository_id + "; PUBLIC_NON_FORK_TARGET; public, non-fork, not archived; branch " + candidate.default_branch + ". | https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/inventory/public-owner-inventory-2026-12-24.json | " + stamp + " | PASS |\n" +
-                "| GitHub metadata | Exact full name and ID; public, non-fork, active; default branch " + leaf.default_branch + ". | https://api.github.com/repos/" + candidate.full_name + " | " + stamp + " | PASS |\n" +
-                "| Default branch head | " + branchR.data.commit.sha + ". | https://api.github.com/repos/" + candidate.full_name + "/branches/" + leaf.default_branch + " | " + stamp + " | PASS |\n" +
-                "| README purpose | " + purpose.slice(0, 180).replace(/\|/g, "/") + "; README heading: " + heading.slice(0, 100).replace(/\|/g, "/") + ". | https://github.com/" + candidate.full_name + "/blob/" + leaf.default_branch + "/README.md | " + stamp + " | PASS |\n" +
-                "| Licence | GitHub metadata: " + (leaf.license?.name || "NOASSERTION / not classified") + "; root LICENSE " + (license ? (license.includes("MIT License") ? "contains an MIT grant with stated scope" : "present; terms must be reviewed") : "not found") + ". No code reused. | https://github.com/" + candidate.full_name + "/blob/" + leaf.default_branch + "/LICENSE | " + stamp + " | " + (license ? "PASS" : "NOT VERIFIED") + " |\n\n" +
-                "## 3. Node declaration and repository policy\n\nThe existing .github/TRTT-SPIDER-WEB-NODE.yml matches this node and preserves no_credential_exchange: true and no_runtime_activation: true. owner_review_required: " + ownerReview + ". The README says Human is the Cron: " + humanCron + "; Owner-only merge: " + ownerOnlyMerge + ". This loop records metadata only and makes no write to the leaf.\n\n" +
-                "## 4. Existing pull-request history\n\n- Open PR count: " + openPRs.length + ".\n- Latest PR: " + (latestPR ? "#" + latestPR.number + " — " + latestPR.title + "; state " + latestPR.state + "; merged at " + (latestPR.merged_at || "not merged") : "none returned") + ".\n\n" +
-                "## 5. Bounded connection proof\n\nThe authenticated GitHub API returned: admin=" + (perms.admin === true) + ", maintain=" + (perms.maintain === true) + ", push=" + (perms.push === true) + ", pull=" + (perms.pull === true) + ", triage=" + (perms.triage === true) + ".\n\n" +
-                "Direct proof: https://api.github.com/repos/" + candidate.full_name + "\n\nCONNECTED means GitHub management-plane/API access to this repository only. It is not runtime integration, shared data flow, deployment coupling, webhook activation, or automated dispatch.\n\n" +
-                "## 6. Safety and scope boundary\n\n- No write was made to " + candidate.full_name + "; no target file, branch, workflow, secret, permission, collaborator, webhook, branch protection, deployment, or release was changed.\n" +
-                "- The preconfigured engine token was used only for GitHub API calls; it was not written to logs or files.\n- No source code was copied or reused.\n- Other inventory entries remain NOT CONNECTED unless their own evidence records prove otherwise. This is not a live fleet scan.\n\n" +
-                "## 7. L013 completion boundary\n\n- Exactly one new evidence file in the control-plane repository.\n- Parent PR #" + trigger.number + " is merged L012.\n- " + candidate.full_name + " is CONNECTED only for GitHub management-plane/API access.\n- Runtime edge, workflow, integration, and deployment remain NOT TESTED / NOT VERIFIED.\n- Draft first; Ready only after zero FAIL; merge only after all five required gates PASS.\n- Hard cap: one child loop only (L013); no L014 work is authorized.\n";
-
-              const main = await api.rest.repos.getBranch({ owner, repo, branch: "main" });
-              const date = stamp.slice(0, 10).replace(/-/g, "");
-              const childBranch = "docs/loop-013-connect-" + name.toLowerCase() + "-" + date;
-              await api.rest.git.createRef({ owner, repo, ref: "refs/heads/" + childBranch, sha: main.data.commit.sha });
-              await api.rest.repos.createOrUpdateFileContents({
-                owner, repo, path: recordPath, branch: childBranch,
-                message: "docs(loop-013): record third leaf connection evidence",
-                content: Buffer.from(record, "utf8").toString("base64")
-              });
-              const prBody = "Parent-Loop: #" + trigger.number + "\nClaimed-Loop: 013\nClaimed-Files: 1\n\n" +
-                "## L013 — third leaf: " + candidate.full_name + "\n\n" +
-                "Selection: first unrepresented NOT CONNECTED entry in the dated canonical 104 public non-fork inventory, selected in inventory order.\n\n" +
-                "Connection boundary: GitHub management-plane/API access only. No target-repository write, credential exchange, runtime activation, webhook, deployment, or release action.\n\n" +
-                "Exactly one file: " + recordPath + ".\n\n" +
-                "Gates: Draft first; 0 FAIL before Ready; merge only after the five latest unique required checks PASS on the exact head SHA. Any FAIL or timeout stops and reports to Mother #744.\n\n" +
-                "Hard cap: exactly one child loop (L013). No L014 work. #386, #738, and #739 are excluded.";
-              const created = await api.rest.pulls.create({
-                owner, repo, title: "docs(loop-013): record third leaf — " + name,
-                head: childBranch, base: "main", body: prBody, draft: true
-              });
-              const fresh = await mother();
-              let next = replaceSection(fresh.body || "", "## Next Loop pointer",
-                "## Next Loop pointer — L013 one-shot engine in progress\n\n- **L013 parent:** #" + trigger.number + " (merged L012).\n- **L013 PR:** #" + created.data.number + " — DRAFT.\n- **Child limit:** exactly one (L013).\n- **L014:** NOT STARTED.");
-              next = engineStatus(next, [
-                "- L012 engine: MERGED as #" + trigger.number + "; merge SHA: " + sha + ".",
-                "- L013 child: #" + created.data.number + " DRAFT; candidate: " + candidate.full_name + ".",
-                "- Hard cap: one child loop only; stop after L013.",
-                "- #386, #738, and #739: excluded and untouched."
-              ]);
-              await writeMother(next);
-              await comment("## LOOP L013 — DRAFT CREATED\n\nPR: #" + created.data.number + " (" + created.data.html_url + ")\nLeaf: " + candidate.full_name + "\nFile: " + recordPath + "\n\nThe child lifecycle requires zero FAIL before Ready and five latest unique required checks PASS on the exact head before merge.");
-              core.info("Created one Draft child PR #" + created.data.number + "; one-shot cap consumed.");
+            if (!pr.draft) {
+              core.setFailed("L013 verification is Draft-only; Ready or closed PR state is not accepted.");
               return;
             }
 
-            if (context.eventName === "pull_request") {
-              const pr = context.payload.pull_request;
-              if (!(pr.body || "").includes("Claimed-Loop: 013")) return;
-              await validateChild(pr);
-              if (context.payload.action === "closed") {
-                if (pr.merged) {
-                  const r = await api.rest.pulls.get({ owner, repo, pull_number: pr.number });
-                  await finishChild(r.data);
-                } else {
-                  await comment("## LOOP L013 — CLOSED WITHOUT MERGE\n\nPR #" + pr.number + " closed without merge. The one-child cap is consumed; no replacement child or L014 work will start.");
-                }
-                return;
-              }
-              if (!token) {
-                await stop("L013 PR #" + pr.number + " cannot be advanced because secret LOOP_ENGINE_TOKEN is missing. No Ready transition or merge was attempted.");
-                return;
-              }
-              const first = await api.rest.pulls.get({ owner, repo, pull_number: pr.number });
-              const headSha = first.data.head.sha;
-              if (first.data.state !== "open") return;
-              if (first.data.draft) {
-                await waitDraft(headSha);
-                const r = await ready(first.data);
-                if (r.head.sha !== headSha || r.draft) throw new Error("Ready transition did not preserve the exact head.");
-              }
-              await waitFive(headSha);
-              const preflight = await api.rest.pulls.get({ owner, repo, pull_number: pr.number });
-              if (preflight.data.state !== "open" || preflight.data.draft || preflight.data.head.sha !== headSha || preflight.data.mergeable === false) {
-                throw new Error("Exact-head merge preflight failed.");
-              }
-              const merge = await api.rest.pulls.merge({ owner, repo, pull_number: pr.number, sha: headSha, merge_method: "squash" });
-              if (!merge.data.merged) throw new Error("GitHub did not confirm merge.");
-              const after = await api.rest.pulls.get({ owner, repo, pull_number: pr.number });
-              if (!after.data.merged || after.data.merge_commit_sha !== merge.data.sha || after.data.head.sha !== headSha) {
-                throw new Error("Post-merge read-back failed; Mother ledger not advanced.");
-              }
-              await finishChild(after.data);
+            if (!parentMatch ||
+                pr.base.ref !== "main" ||
+                !pr.head.ref.startsWith("docs/loop-013-connect-") ||
+                !body.includes("Claimed-Loop: 013") ||
+                !body.includes("Claimed-Files: 1") ||
+                !pr.title.startsWith("docs(loop-013): record third leaf")) {
+              core.setFailed("L013 identity, parent, branch, title, or metadata contract failed.");
+              return;
             }
-            } catch (error) {
-              try {
-                await comment("## LOOP AUTO ENGINE — ERROR / STOP\\n\\n" + String(error.message || error) + "\\n\\nNo bypass or further child loop was performed.");
-              } catch (commentError) {
-                core.warning("Could not post Mother #744 error comment: " + String(commentError));
-              }
-              core.setFailed(String(error.message || error));
+
+            const parentNumber = Number(parentMatch[1]);
+            const parent = await github.rest.pulls.get({
+              owner, repo, pull_number: parentNumber
+            });
+            if (!parent.data.merged ||
+                !(parent.data.body || "").includes("LOOP-ENGINE-START: L012") ||
+                !/Parent-Loop:\s*#748\b/i.test(parent.data.body || "")) {
+              core.setFailed("L013 parent is not the verified merged L012 engine PR.");
+              return;
             }
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner, repo, pull_number: pr.number, per_page: 100
+            });
+            if (files.length !== 1 ||
+                !files[0].filename.startsWith("docs/spider-web/records/")) {
+              core.setFailed("L013 must contain exactly one Spider Web evidence record.");
+              return;
+            }
+
+            await core.summary
+              .addHeading("L013 identity verification — PASS")
+              .addTable([
+                [{data:"Evidence",header:true},{data:"Verified value",header:true}],
+                ["PR", "#" + pr.number],
+                ["Parent", "#" + parentNumber + " (merged L012)"],
+                ["Head SHA", pr.head.sha],
+                ["Changed file", files[0].filename],
+                ["PR state", pr.draft ? "DRAFT" : "NOT DRAFT"],
+                ["Lifecycle action", "NONE — human Owner retains control"]
+              ])
+              .addList([
+                "No Ready transition was performed.",
+                "No merge was performed.",
+                "No child PR or target-repository write was created.",
+                "No ledger comment or issue mutation was performed."
+              ])
+              .write();
+
+            core.notice("L013 lineage verified. Draft-only: no Ready transition or merge.");
