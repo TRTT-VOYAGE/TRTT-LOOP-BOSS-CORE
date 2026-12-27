@@ -77,12 +77,17 @@ def validate(
         dependencies = task.get("depends_on", [])
         if isinstance(dependencies, list):
             for dependency in dependencies:
+                if not isinstance(dependency, str):
+                    errors.append(f"{task_id}: dependency IDs must be strings")
+                    continue
                 if dependency not in by_id:
                     errors.append(f"{task_id}: missing dependency {dependency}")
                 if dependency == task_id:
                     errors.append(f"{task_id}: task cannot depend on itself")
         parent = task.get("parent_task_id")
-        if parent is not None and parent not in by_id:
+        if parent is not None and not isinstance(parent, str):
+            errors.append(f"{task_id}: parent_task_id must be a string or null")
+        elif parent is not None and parent not in by_id:
             errors.append(f"{task_id}: missing parent_task_id {parent}")
         if task.get("status") == "DONE":
             if not task.get("evidence_refs"):
@@ -100,8 +105,11 @@ def validate(
         if task_id in visited or task_id not in by_id:
             return
         visiting.add(task_id)
-        for dependency in by_id[task_id].get("depends_on", []):
-            visit(dependency)
+        dependencies = by_id[task_id].get("depends_on", [])
+        if isinstance(dependencies, list):
+            for dependency in dependencies:
+                if isinstance(dependency, str):
+                    visit(dependency)
         visiting.remove(task_id)
         visited.add(task_id)
 
