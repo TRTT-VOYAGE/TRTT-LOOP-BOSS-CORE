@@ -3,7 +3,9 @@
 **Owner:** ABU TAHER  
 **Control repository:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`  
 **Last updated:** 2026-12-27 — Bridge Staircase v1.0 Phase A–F checkpoint
-**Checkpoint status:** PARTIAL PASS — CORE, Discovery, CRM and Publishing staircase checks PASS; TheRules RECOVERY; Presentation BLOCKED by unresolved licence preflight
+**Checkpoint status:** PARTIAL PASS — CORE, Governance, Discovery, CRM and Publishing have evidence-backed current statuses; Presentation remains BLOCKED by unresolved licence preflight.
+
+**Architecture map:** [ARCHITECTURE.md](ARCHITECTURE.md) — six-Hub topology, Bridge Staircase A–F, evidence-backed Health State Gate and Spider Web return path; prepared in Child PR [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785), Parent Mother #682.
 
 ## 1. Authority and non-negotiable boundaries
 
@@ -243,3 +245,18 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 3. If the check fails, diagnose and repair only this audit code/report, then re-test.
 4. Post exact PR, SHA, workflow result, source evidence and final rank accounting to Mother #682.
 5. Read back Mother status and this checkpoint; stop without merging. Owner alone merges.
+
+
+## Current Loop — SIX-HUB ARCHITECTURE MAP (2026-12-28)
+
+- **Task:** Create the one-page system map in `ARCHITECTURE.md`.
+- **Child PR:** [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785) — OPEN / DRAFT / UNMERGED; direct Parent Mother #682.
+- **Branch:** `feat/six-hub-architecture-map-parent-682-20261228`.
+- **Architecture file commit:** `9b877235fd41ed8aaf15953f3b89cb7bf28b4373`.
+- **Required map sections:** Main Architecture diagram; six canonical Hub names and Bridge PR numbers; Phase A–F definitions; one evidence-backed Health State per Hub; Spider Web diagram; OWNER-LAW / LOOP-STATE / LOOP-BODY links; exact Owner closing principle.
+- **Hub Bridge PR lifecycle read-back:** CORE #773, Governance #281, Discovery #724, CRM #78, Publishing #266 and Presentation #27 are all CLOSED / MERGED. PR lifecycle does not replace Health State evidence.
+- **Health State snapshot:** CORE ACTIVE; Governance PASS; Discovery PASS; CRM PASS; Publishing PASS; Presentation BLOCKED pending licence/provenance clearance. Each state is tied to exact-head evidence in ARCHITECTURE.md. Presentation's successful package workflow does not clear the separate licence blocker.
+- **Phase F:** Owner Review only; not merge. Merge is Owner-only. Mother #682 remains OPEN / DRAFT / UNMERGED.
+- **Validation:** Exact-head content, six Hub/PR pairs, Phase A–F, links, diagrams, one-state-per-Hub rule and closing principle are being checked after final read-back. Do not claim workflow PASS before current-head workflow results complete.
+- **Files:** `ARCHITECTURE.md` (new), `LOOP-STATE.md` (updated), `spider-web/golden-child/APPENDIX-LOOP-RULE.md` (updated).
+- **Owner decision:** Requested architecture map authorized. No merge, default-branch write, deployment, release, publication, workflow dispatch or runtime activation.
