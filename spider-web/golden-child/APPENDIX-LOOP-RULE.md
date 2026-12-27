@@ -42,3 +42,17 @@
 - **Owner decision:** [PENDING / APPROVED / REJECTED, with GitHub evidence link where applicable]
 
 **Closure gate:** Appendix entry complete and updated = required. If the answer is NO, status cannot be DONE.
+
+
+## Continuation audit record — 2026-12-27
+
+- **Loop number:** No new loop number assigned; continuation of the current Owner-started audit, not a new PR/loop.
+- **Date:** 2026-12-27
+- **Title:** Automation Safety — scheduled actions, cross-repository dispatch and worker-path review
+- **PR:** [Golden Child #761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761) · [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682)
+- **Status:** ACTIVE / BLOCKED — review findings recorded; no workflow execution.
+- **Files changed:** `spider-web/golden-child/APPENDIX-LOOP-RULE.md` (this entry); Mother ledger `spider-web/MOTHER-682-BLOCKER-REMEDIATION-LEDGER.md`.
+- **Checks:** Before this documentation update, Golden Child head `4e665ec5550ab967fab25991ed00b609b0fe8726` had 4 SUCCESS and 2 SKIPPED; those results do not validate this new commit. New exact-head checks: PENDING / NOT YET VERIFIED. Workflow source review: 7 files read; no workflow dispatched.
+- **Screenshot evidence:** NONE.
+- **Owner decision:** PENDING. No merge, workflow activation, settings change, dispatch, or deployment authorized.
+- **Evidence:** [Mother automation audit record](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
