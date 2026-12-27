@@ -2,10 +2,10 @@
 
 **Owner:** ABU TAHER  
 **Control repository:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`  
-**Last updated:** 2026-12-28 — Six-Hub Architecture Map Child PR #785
-**Checkpoint status:** PARTIAL PASS — CORE, Governance, Discovery, CRM and Publishing have evidence-backed current statuses; Presentation remains BLOCKED by unresolved licence preflight.
+**Last updated:** 2026-12-28 — Independent Hub, Recovery Gate and Phase Reporting additions in Child PR #785
+**Checkpoint status:** PARTIAL PASS — CORE ACTIVE; Governance, Discovery, CRM and Publishing PASS on recorded exact-head evidence; Presentation BLOCKED by unresolved licence/provenance preflight. Current Phase for all six Hubs is UNKNOWN because no phase-transition evidence was found.
 
-**Architecture map:** [ARCHITECTURE.md](ARCHITECTURE.md) — six-Hub topology, Bridge Staircase A–F, evidence-backed Health State Gate and Spider Web return path; prepared in Child PR [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785), Parent Mother #682.
+**Architecture map:** [ARCHITECTURE.md](ARCHITECTURE.md) — six-Hub topology, Independent Hub Execution, Recovery Gate, per-Phase Reporting, six-Hub Phase/Health snapshot and Spider Web return path; prepared in Child PR [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785), Parent Mother #682.
 
 ## 1. Authority and non-negotiable boundaries
 
@@ -260,3 +260,22 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 - **Validation:** Structural read-back PASS: all 7 requested content groups present; six Hub/PR pairs 6/6; Phase A–F meanings 6/6; six unique Health State rows; required references resolve; both diagrams and exact closing principle present. Latest exact-head CI: 3 SUCCESS, 2 SKIPPED (not PASS), 2 IN_PROGRESS at first final-head read; no failure observed. CI completion remains pending.
 - **Files:** `ARCHITECTURE.md` (new), `LOOP-STATE.md` (updated), `spider-web/golden-child/APPENDIX-LOOP-RULE.md` (updated).
 - **Owner decision:** Requested architecture map authorized. No merge, default-branch write, deployment, release, publication, workflow dispatch or runtime activation.
+
+
+## Current Loop — INDEPENDENT HUB / RECOVERY / REPORTING CONTRACT (2026-12-28)
+
+- **Loop number:** 019.
+- **Task:** Extend CORE `ARCHITECTURE.md` with Independent Hub Execution, the Recovery Gate, and mandatory reporting after every Phase.
+- **Child PR:** [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785) — OPEN / DRAFT / UNMERGED; direct Parent Mother #682.
+- **Branch:** `feat/six-hub-architecture-map-parent-682-20261228`.
+- **Architecture commit:** `fe5eb132e51b5293384c4b20b7b54a3b5cee3d17`.
+- **Files updated in this loop:** `ARCHITECTURE.md`, `LOOP-STATE.md`, `spider-web/golden-child/APPENDIX-LOOP-RULE.md`.
+- **Independent Hub diagram checks:** six Hub lanes represented; JOIN GATE present; both outcomes present — all PASS after exact-file read-back.
+- **Recovery Gate checks:** VERIFIED / FAILED branches present; three-failure stop limit present; Mother #682 + LOOP-STATE update present — all PASS after exact-file read-back.
+- **Reporting checks:** Phase execution → Six Hub Health → Evidence Collection → dual ledger updates → Owner Report diagram present; 11 template fields preserved; both Owner-decision branches present — PASS after exact-file read-back.
+- **Current Hub Phase:** CORE UNKNOWN; Governance UNKNOWN; Discovery UNKNOWN; CRM UNKNOWN; Publishing UNKNOWN; Presentation UNKNOWN. No phase-transition evidence was found; no phase was inferred.
+- **Current Hub Health:** CORE ACTIVE; Governance PASS; Discovery PASS; CRM PASS; Publishing PASS; Presentation BLOCKED. Evidence is recorded in `ARCHITECTURE.md`; Presentation remains blocked by licence/provenance preflight despite a successful package-validation workflow.
+- **Recovery state:** No Hub is evidenced as currently in RECOVERY. Presentation is BLOCKED, not RECOVERY. No recovery attempt was started in this documentation task.
+- **Policy conflict:** This Owner-directed Architecture rule says one BLOCKED Hub pauses new work across the other Hubs. Existing `OWNER-LAW.md` §4 permits independent eligible work to continue. No Owner-Law edit was made; this stricter Architecture rule is recorded as this workflow's current instruction and the conflict is disclosed for governance reconciliation.
+- **Merge / activation:** No merge, default-branch write, deployment, release, publication, workflow dispatch or runtime activation. Mother #682 remains OPEN / DRAFT / UNMERGED.
+- **Next action:** Do not start new Hub work while Presentation is BLOCKED under the new Join Gate rule. Report the licence/provenance blocker and await Owner direction or approved Recovery scope.
