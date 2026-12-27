@@ -1,0 +1,114 @@
+# ARCHITECTURE — Six-Hub Loop Boss Map
+
+**Purpose:** One-page operating map for the CORE control path, six Hubs, Bridge Staircase, Health State Gate and return loop.  
+**Control Parent:** [Mother PR #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) — permanently **OPEN / DRAFT / UNMERGED**.  
+**Status date:** 2026-12-28. Repository links and PR states below were read back from GitHub for this map.
+
+## 1. Main Architecture
+
+```mermaid
+flowchart TD
+    OWNER["HUMAN OWNER"] --> CORE["LOOP BOSS CORE"]
+    CORE --> MOTHER["MOTHER PR #682\nOPEN / DRAFT / UNMERGED"]
+    CORE --> COREBRIDGE["CORE BRIDGE\nNew Child PR\nParent: Mother #682"]
+    CORE --> OTHER["OTHER 5 HUBS\nExisting Bridge Branches"]
+    COREBRIDGE --> STAIR["BRIDGE STAIRCASE\nPHASE A–F"]
+    OTHER --> STAIR
+    STAIR --> HUBS["6 HUBS\nCORE · Governance · Discovery\nCRM · Publishing · Presentation"]
+    HUBS --> GATE["HEALTH STATE GATE"]
+    GATE -->|PASS| RETURN["RETURN TO CORE"]
+    GATE -->|BLOCKED / RECOVERY| FIX["FIX → RE-TEST"]
+    FIX -->|Re-check| GATE
+    RETURN --> UPDATE["MOTHER #682 + LOOP-STATE UPDATE"]
+    UPDATE --> REPORT["REPORT TO OWNER"]
+    REPORT --> NEXT["NEXT LOOP"]
+    NEXT --> OWNER
+```
+
+- CORE bridge work uses a **new Child PR directly parented to Mother #682**. The five other Hubs continue from their existing Bridge Branch workspaces; do not create duplicate Bridge PRs.
+- Mother #682 is the permanent ledger/control point and must remain OPEN / DRAFT / UNMERGED.
+
+## 2. Six Hubs — canonical names and Bridge PRs
+
+| Hub | Repository | Bridge PR | Live PR state |
+|---|---|---:|---|
+| CORE | [TRTT-LOOP-BOSS-CORE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE) | [#773](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/773) | CLOSED / MERGED |
+| Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | [#281](https://github.com/TRTT-VOYAGE/TheRules/pull/281) | CLOSED / MERGED |
+| Discovery | [TRTT-LOOP-BOSS-DISCOVERY](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY) | [#724](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/pull/724) | CLOSED / MERGED |
+| CRM | [TRTT-LOOP-BOSS-CRM](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM) | [#78](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/78) | CLOSED / MERGED |
+| Publishing | [TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | [#266](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/266) | CLOSED / MERGED |
+| Presentation | [TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | [#27](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER/pull/27) | CLOSED / MERGED |
+
+These are the six canonical Hub names and their actual Bridge PR numbers. The PR state column is GitHub lifecycle evidence; it does not by itself prove runtime integration or deployment.
+
+## 3. Bridge Staircase — Phase A–F
+
+| Phase | Exact meaning | Operating rule |
+|---|---|---|
+| A | **Entry** | Enter through the authorized Hub and bounded task. |
+| B | **Lineage** | Verify Child → Parent → Mother links and branch provenance. |
+| C | **Work** | Perform only the bounded, authorized Hub work. |
+| D | **Validation** | Run applicable checks and inspect exact-head evidence. |
+| E | **Recovery** | Fix a failure/blocker and re-test; return to the Health State Gate. |
+| F | **Owner Review** | Present evidence and wait for the Owner's decision. Phase F is **NOT MERGE**. |
+
+**Merge authority:** Merge is Owner-only. Phase F does not grant an AI, workflow or Hub permission to merge. Mother #682 is never merged or closed by the assistant.
+
+## 4. Health State Gate — one state per Hub
+
+A Hub has **exactly one** Health State at a time: **READY, ACTIVE, BLOCKED, RECOVERY, or PASS**. A state change requires dated, inspectable evidence for the relevant Hub and exact work head. A merged Bridge PR is not, by itself, proof of PASS.
+
+| Hub | Current Health State | Evidence and qualification |
+|---|---|---|
+| CORE | **ACTIVE** | CORE Child PR [#784](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/784), exact head `8a92be1e32e65bf810096fbf8f44e2189afdc860`; the Bridge Staircase file is present at that head. Exact-head checks: [Golden Child Lineage #52186417834](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52186417834), [Independent Review Gate #52186417894](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52186417894), [PageRank #52186417838](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52186417838), [Loop Lineage #52186452736](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52186452736), [Mobile Triage #52186452691](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52186452691) SUCCESS; Draft-only verifier #52186417833 SKIPPED (not PASS). The active Child PR remains Draft/unmerged. |
+| Governance | **PASS** | Bridge file read back at exact head `139b844adfb3a61fa932bc52a856bacf9b8a1091`; [Repository Quality #52168057302](https://github.com/TRTT-VOYAGE/TheRules/actions/runs/52168057302) and [README Live PR and Merge Metrics #52182770266](https://github.com/TRTT-VOYAGE/TheRules/actions/runs/52182770266) SUCCESS. This supersedes the earlier Recovery checkpoint; the correction head now has successful validation evidence. |
+| Discovery | **PASS** | Bridge file read back at exact head `3f865c532ee757967de81b8ef96faf8953c8e3b0`; [Master Trigger Partitioner #52167885751](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/actions/runs/52167885751) SUCCESS. |
+| CRM | **PASS** | Bridge file read back at exact head `2c761c8a39c5596390bd354a4ebb1e9fe2de98a3`; [ClientFlow CRM Test Suite #52167887491](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/actions/runs/52167887491) SUCCESS. |
+| Publishing | **PASS** | Bridge file read back at exact head `5f38e1c97211d871fe45b47adc6536762711e261`; five exact-head workflows SUCCESS: [Repository CI #52167892881](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/actions/runs/52167892881), [Documentation Build #52167892914](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/actions/runs/52167892914), [Pages Safe Build #52167892863](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/actions/runs/52167892863), [Asset & Syntax #52167892997](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/actions/runs/52167892997), [Development Pipeline #52167892986](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/actions/runs/52167892986). Protected V106 check #52167892887 was SKIPPED and is not counted as PASS. |
+| Presentation | **BLOCKED** | Bridge file read back at exact head `43a754914088ad3e12cb8458986b3d6c4b0002ec`; [Blogger Package Validation #52155860816](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER/actions/runs/52155860816) SUCCESS. However, the last recorded licence preflight found no LICENSE / LICENSE.md / LICENSE.txt / COPYING on inspected main, and no evidence in this audit clears that licence/provenance gate. The successful package workflow does not prove licence clearance. |
+
+**Gate rules**
+- **PASS:** required checks for the exact relevant head succeed and no unresolved mandatory blocker remains.
+- **BLOCKED:** a mandatory permission, licence, provenance, privacy or security gate is unresolved.
+- **RECOVERY:** a failed check is being repaired; after FIX, re-test and re-enter this gate.
+- **ACTIVE:** authorized work is in progress; checks may still be running.
+- **READY:** scope and prerequisites are verified and the Hub is ready to start bounded work.
+- SKIPPED, CANCELLED, QUEUED, PENDING and NOT TESTED are never PASS.
+
+## 5. Spider Web — control and return path
+
+```mermaid
+flowchart TD
+    OWNER["OWNER"] --> CORE["LOOP BOSS CORE"]
+    CORE --> LAW["OWNER LAW"]
+    CORE --> STATE["LOOP STATE"]
+    CORE --> MOTHER["MOTHER #682\nOPEN / DRAFT / UNMERGED"]
+    LAW --> WEB["SPIDER WEB"]
+    STATE --> WEB
+    MOTHER --> WEB
+    WEB --> HUBS["6 HUBS"]
+    HUBS --> CHILD["CHILD PR"]
+    CHILD --> VALIDATE["VALIDATION GATE"]
+    VALIDATE -->|PASS| REVIEW["OWNER REVIEW"]
+    VALIDATE -->|BLOCKED| FIX["FIX & RECHECK"]
+    FIX -->|Return arrow| VALIDATE
+    REVIEW --> APPROVAL["APPROVAL"]
+    APPROVAL --> MERGE["MERGE — OWNER ONLY"]
+    MERGE --> RETURN["RETURN"]
+    RETURN --> NEXT["NEXT LOOP"]
+    NEXT --> OWNER
+```
+
+- Every Child PR records its direct Parent and permanent Mother #682 lineage.
+- PASS advances to Owner Review; BLOCKED returns through FIX & RECHECK to the Validation Gate.
+- Approval is not implied by a green check. Merge remains Owner-only. The return path and Mother/LOOP-STATE evidence update are preserved at every level.
+
+## 6. Operating references
+
+- [OWNER-LAW.md](OWNER-LAW.md) — authority, boundaries and evidence rules.
+- [LOOP-STATE.md](LOOP-STATE.md) — persistent current checkpoint.
+- [LOOP-BODY.md](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/8a92be1e32e65bf810096fbf8f44e2189afdc860/LOOP-BODY.md) — 14-step operating body and supplemental Health Gate.
+
+---
+
+**Build roots before branches. Build branches before growth. Preserve the return path at every level.**
