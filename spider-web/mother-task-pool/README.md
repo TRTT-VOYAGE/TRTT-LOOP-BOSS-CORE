@@ -98,7 +98,7 @@ Gate status is tracked separately: `NOT_RUN`, `PASS`, `FAIL`, `BLOCKED`, `NOT_VE
 - `events.jsonl` — append-only source task event history; records 97–101 are verified through the explicit integrity overlay.
 - `validate_task_pool.py` — standard-library validator for task identity, dependencies, cycles and event integrity.
 - `test_validate_task_pool.py` — regression tests for duplicate IDs, missing dependencies, cycles, Mother never-merge policy and event tampering.
-- Current latest Child task: `DKLP-0118` — manual recovery exercise evidence schema/validator; PR [#694](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694), status `WAITING_FOR_MERGE`, First-Step Gate `PASS`, exact-head checks `8/8 PASS` (PR #694).
+- Current latest Child task: `DKLP-0126` — Owner-confirmed 436 public identity baseline; Draft PR [#761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761), generation 10, direct Parent PR #698, First-Step Gate `PASS`, exact-head checks `QUEUED` at the recorded head. The PR remains Draft and unmerged.
 - `.github/workflows/mother-task-pool-validation.yml` — read-only CI validation on relevant pull requests and feature-branch pushes.
 
 ## Truth boundary
