@@ -311,8 +311,8 @@
       "title": "Verify CRM interaction backup download and restore round-trip",
       "mission_track": "LOOP_BOSS_STRUCTURE",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
-      "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "status": "DONE",
+      "gate_status": "PASS",
       "priority": "P2",
       "generation": 1,
       "depends_on": [
@@ -327,14 +327,19 @@
         "Untested browser or publication behavior remains explicitly NOT TESTED."
       ],
       "evidence_refs": [
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/69"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/69",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/74",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/actions/runs/52124398680",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/actions/runs/52124398705",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/actions/runs/52124586066",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/blob/main/tests/browser/crm-backup-roundtrip.browser.test.cjs"
       ],
-      "next_action": "Inspect CRM test tooling and current main implementation; do not trigger publication or deployment.",
-      "pr_url": null,
+      "next_action": "DONE: PR #74 merged. Exact-head CRM unit and Chromium browser backup/restore checks PASS; post-merge main unit check PASS. GitHub Pages publication status remains NOT VERIFIED; no deployment claim.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/74",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/69",
-      "head_sha": null,
+      "head_sha": "4ede4f2a12d0acd46bcff7799aed5690dd699731",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-27"
     },
     {
       "task_id": "DKLP-0006",
@@ -1083,7 +1088,7 @@
       "title": "Batch 3 — coordinate preflight for the remaining 83 public repositories",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
-      "status": "QUEUED",
+      "status": "ACTIVE",
       "gate_status": "NOT_RUN",
       "priority": "P1",
       "generation": 2,
@@ -1096,20 +1101,21 @@
         "Batch 3 contains exactly 83 unique repository-specific tasks after the five eligible nodes are reassigned to Batch 2.",
         "The recorded visibility/confidentiality conflict remains BLOCKED pending resolution.",
         "Each repository requires fresh identity, visibility, permission, instructions, licence, privacy and code preflight.",
-        "Cross-repository Child PRs remain blocked until the applicable governance policy explicitly changes.",
+        "Bounded cross-repository Child PRs are authorized by the explicit Owner directive dated 2026-12-27; the separate private-repository visibility/confidentiality block remains in force.",
         "No 104/104 technical integration claim is made without per-repository evidence."
       ],
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/spider-web/mother-task-pool/task-pool.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/spider-web/mother-task-pool/task-pool.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8122998145"
       ],
-      "next_action": "Continue per-repository preflight for the 83 Batch 3 tasks; the known visibility/confidentiality conflict remains BLOCKED.",
+      "next_action": "Verified 83 child task records map to 83 unique repositories (1 BLOCKED, 1 DONE, 81 QUEUED). Owner directive dated 2026-12-27 explicitly lifts the blanket cross-repository Child-PR hold for bounded PR-first work. Continue repository-specific First-Step Gates; preserve DKLP-0023 visibility/confidentiality conflict as BLOCKED. Batch-wide preflight is not complete.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-27"
     },
     {
       "task_id": "DKLP-0021",
@@ -1431,8 +1437,8 @@
       "title": "Batch 3 preflight — DR-DK-SAAS-NEW",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
-      "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "status": "ACTIVE",
+      "gate_status": "PASS",
       "priority": "P1",
       "generation": 3,
       "depends_on": [
@@ -1452,14 +1458,19 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
         "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW",
-        "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/blob/main/README.md"
+        "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/blob/main/README.md",
+        "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/44",
+        "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/blob/fix/agent-trace-lab-github-pat-redaction-20261227/docs/DKLP-0027-preflight-evidence-2026-12-27.md",
+        "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/actions/runs/52125046077",
+        "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/actions/runs/52125046069",
+        "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/actions/runs/52125046140"
       ],
-      "next_action": "Run a fresh read-only First-Step Gate for TRTT-VOYAGE/DR-DK-SAAS-NEW; verify current metadata, instructions, licence, existing PRs/issues and code; then select one real, bounded task and record its evidence. Keep queued until gate PASS and governance authorization.",
-      "pr_url": null,
+      "next_action": "PR #44 OPEN, non-Draft; exact-head Agent Trace Lab tests, repository docs/Python validation and MkDocs strict build all PASS. Branch protection remains NOT VERIFIED (403). Repository Pages is enabled; hold merge/publication pending separate Owner release authorization.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/44",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "head_sha": "e3cb66b7cd0a1daaf104d4b5aa8f6f021bcb3626",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-27"
     },
     {
       "task_id": "DKLP-0028",
