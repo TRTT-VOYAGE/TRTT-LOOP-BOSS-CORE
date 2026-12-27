@@ -244,10 +244,10 @@
 - **Date:** 2026-12-28
 - **Title:** Create CORE `ARCHITECTURE.md` — six-Hub system map, Bridge Staircase A–F, Health State Gate and Spider Web return path.
 - **PR:** [CORE Child #785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785) · direct Parent [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
-- **Status:** IMPLEMENTED; exact-head content validation pending final read-back.
+- **Status:** STRUCTURAL VALIDATION PASS; exact-head workflow validation pending completion.
 - **Files changed:** `ARCHITECTURE.md` (new), `LOOP-STATE.md` (updated), `spider-web/golden-child/APPENDIX-LOOP-RULE.md` (updated).
 - **Architecture file commit:** `9b877235fd41ed8aaf15953f3b89cb7bf28b4373`.
-- **Checks:** Six Hub names/PR numbers, Phase A–F meanings, both diagrams, health-state evidence, required links and closing principle are included for exact-head assertion. Workflow results are pending and will not be assumed PASS.
+- **Checks:** Structural read-back PASS — 7/7 requested content groups; 6/6 Hub/PR pairs; 6/6 Phase A–F meanings; six Health State rows; OWNER-LAW / LOOP-STATE / LOOP-BODY links resolve; both diagrams and exact closing principle verified. Initial exact-head workflow snapshot: 3 SUCCESS, 2 SKIPPED (not PASS), 2 IN_PROGRESS; no failure observed. Final CI completion pending.
 - **Hub state evidence:** CORE ACTIVE; Governance PASS; Discovery PASS; CRM PASS; Publishing PASS; Presentation BLOCKED pending licence/provenance clearance. All six historical Bridge PRs were live-read as CLOSED / MERGED. Current health states are distinct from PR lifecycle state.
 - **Owner decision:** Architecture map requested. Phase F means Owner Review, not merge. Merge remains Owner-only. Mother #682 stays OPEN / DRAFT / UNMERGED.
 - **Screenshot evidence:** NONE.
