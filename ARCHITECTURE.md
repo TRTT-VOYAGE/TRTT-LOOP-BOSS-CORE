@@ -112,3 +112,159 @@ flowchart TD
 ---
 
 **Build roots before branches. Build branches before growth. Preserve the return path at every level.**
+
+## 7. Independent Hub Execution
+
+Each Hub has its own execution lane. The Hub completes its own staircase and reports its own Health and Result. The six results are reconciled only at the Join Gate.
+
+```text
+MOTHER #682
+      │
+ ┌────┼────┬────┬────┬────┐
+ ▼    ▼    ▼    ▼    ▼    ▼
+CORE HUB02 HUB03 HUB04 HUB05 HUB06
+New   Old   Old   Old   Old   Old
+Child Branch Branch Branch Branch Branch
+ PR
+ │    │    │    │    │    │
+ A→B→C প্রতিটা Hub নিজের সিঁড়ি নিজে ওঠে
+ D→E→F
+ │    │    │    │    │    │
+HEALTH HEALTH HEALTH HEALTH HEALTH HEALTH
+ │    │    │    │    │    │
+RESULT RESULT RESULT RESULT RESULT RESULT
+ └────┼────┴────┴────┴────┘
+      ▼
+JOIN GATE: ৬টা RESULT একসাথে মিলাও
+      │
+ ┌────┴────┐
+ ▼         ▼
+সব PASS    কেউ BLOCKED
+ │         │
+ ▼         ▼
+MOTHER #682 +   ঐ Hub-টাই আবার সিঁড়িতে,
+LOOP-STATE      বাকিরা থামা, নতুন কাম না
+UPDATE
+ │
+ ▼
+REPORT TO OWNER
+```
+
+**Independent Hub rules**
+1. প্রতিটা Hub স্বাধীনভাবে সিঁড়ি ওঠে; কোনো Hub অন্য Hub-এর কাজে হাত দেয় না।
+2. CORE আগে, কারণ CORE আটকে গেলে খবর ফেরার রাস্তা আটকে যায়। CORE-এর HEALTH জানা না পর্যন্ত অন্য Hub নতুন বড় কাজ শুরু করবে না।
+3. JOIN GATE ছাড়া কোনো RESULT চূড়ান্ত নয়। ছয়টি RESULT Mother-এ ফিরে মিললেই Loop শেষ।
+4. একজন Hub BLOCKED হলে অন্য Hub নতুন কাজ শুরু করবে না; আগে ওই Hub-এর Recovery সম্পন্ন করতে হবে।
+5. প্রতিটি Hub-এর বর্তমান Phase ও HEALTH প্রমাণসহ লিখতে হবে। প্রমাণ না থাকলে UNKNOWN; অনুমান করা নিষেধ।
+
+### Current six-Hub Phase and Health snapshot
+
+The Phase is UNKNOWN for every Hub because no current phase-transition evidence was found in the inspected records. Health uses the latest exact-head evidence available for each Hub; it is not inferred from PR lifecycle alone.
+
+| Hub | Current Phase | Health | Evidence |
+|---|---|---|---|
+| CORE | UNKNOWN | ACTIVE | Child PR [#784](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/784) remains OPEN / DRAFT / UNMERGED at `8a92be1e32e65bf810096fbf8f44e2189afdc860`; exact-head workflows: 7 SUCCESS, 1 SKIPPED. SKIPPED is not PASS. |
+| Governance | UNKNOWN | PASS | Bridge PR [#281](https://github.com/TRTT-VOYAGE/TheRules/pull/281) CLOSED / MERGED; exact-head runs [#52168057302](https://github.com/TRTT-VOYAGE/TheRules/actions/runs/52168057302) and [#52182770266](https://github.com/TRTT-VOYAGE/TheRules/actions/runs/52182770266) SUCCESS. |
+| Discovery | UNKNOWN | PASS | Bridge PR [#724](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/pull/724) CLOSED / MERGED; exact-head run [#52167885751](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/actions/runs/52167885751) SUCCESS. |
+| CRM | UNKNOWN | PASS | Bridge PR [#78](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/78) CLOSED / MERGED; exact-head run [#52167887491](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/actions/runs/52167887491) SUCCESS. |
+| Publishing | UNKNOWN | PASS | Bridge PR [#266](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/266) CLOSED / MERGED; five exact-head workflows SUCCESS; protected V106 run [#52167892887](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/actions/runs/52167892887) SKIPPED, not PASS. |
+| Presentation | UNKNOWN | BLOCKED | Bridge PR [#27](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER/pull/27) CLOSED / MERGED; package validation [#52155860816](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER/actions/runs/52155860816) SUCCESS, but licence/provenance preflight remains unresolved. |
+
+**CORE-first gate:** Do not start new large Hub work until CORE Health is known from current evidence. This snapshot records CORE as ACTIVE; the current Phase remains UNKNOWN.
+
+## 8. Failure — Recovery Gate
+
+A failed phase does not create a new task or PR. The same Hub and same Phase enter the Recovery Loop until it passes or reaches the three-failure stop limit.
+
+```text
+PHASE CHECK
+  ┌─────┴─────┐
+  ▼           ▼
+VERIFIED    FAILED
+  │           │
+  ▼           ▼
+NEXT PHASE  BLOCKED
+              │
+              ▼
+         RECOVERY GATE
+              │
+         FIND ROOT CAUSE (প্রমাণসহ)
+              │
+         APPLY FIX (খালি মেরামত, নতুন কাম না)
+              │
+         RE-RUN TEST
+           ┌──┴──┐
+           ▼     ▼
+          PASS  FAIL
+           │     │
+           │     ├─ ৩ বারের কম ──► RECOVERY LOOP আবার
+           │     └─ ৩ বার হইছে ──► থামো, OWNER-রে জানাও
+           ▼
+      NEXT PHASE
+           │
+           ▼
+MOTHER #682 + LOOP-STATE-এ কারণ, মেরামত, প্রমাণ তোলো
+```
+
+**Recovery rules**
+1. FAILED হলে নতুন PR খোলা যাবে না; একই জায়গায় Recovery Loop চলবে।
+2. ROOT CAUSE অনুমান নয়; প্রমাণসহ লিখতে হবে—কোন file, কোন line, কোন check-এ আটকালো।
+3. APPLY FIX মানে শুধু মেরামত। ওই সময় নতুন feature, নতুন file বা scope বৃদ্ধি নিষিদ্ধ।
+4. একই Phase-এ পরপর ৩ বার FAIL হলে থামতে হবে, BLOCKED লিখে Owner-কে জানাতে হবে; চতুর্থবার নিজে থেকে চেষ্টা করা যাবে না।
+5. প্রতিটি Recovery-র কারণ, মেরামত এবং RE-RUN TEST-এর ফল Mother #682 ও LOOP-STATE.md-এ তুলতে হবে, যাতে একই ভুল আবার না হয়।
+6. ভুয়া PASS নিষিদ্ধ; RE-RUN TEST-এর আসল ফলই প্রমাণ।
+
+## 9. Reporting after every Phase
+
+প্রতিটি Phase শেষ হলে evidence সংগ্রহ, দুই খাতা update, তারপর Owner Report। এই ক্রম বদলানো যাবে না।
+
+```text
+PHASE A–F EXECUTION
+        │
+        ▼
+SIX HUB HEALTH
+        │
+        ▼
+EVIDENCE COLLECTION
+        │
+   ┌────┴────┐
+   ▼         ▼
+MOTHER #682  LOOP-STATE.md
+UPDATE       UPDATE
+   └────┬────┘
+        ▼
+OWNER REPORT
+        │
+   ┌────┴────┐
+   ▼         ▼
+সিদ্ধান্ত লাগবো  সিদ্ধান্ত লাগবো না
+থামো, Owner    NEXT LOOP ♾️
+এর অপেক্ষা
+```
+
+### Mandatory OWNER REPORT template
+
+Every report must use all 11 fields below, in this order. Do not remove or combine fields. If evidence is unavailable, write UNKNOWN.
+
+```text
+OWNER REPORT
+Loop নম্বর:
+তারিখ:
+কোন Hub, কোন Phase:
+কি কাম হইলো:
+প্রমাণ: PR নম্বর, commit SHA, check-এর ফল
+SIX HUB HEALTH: CORE / Governance / Discovery / CRM / Publishing / Presentation, প্রতিটার READY / ACTIVE / BLOCKED / RECOVERY / PASS / UNKNOWN
+BLOCKER আছে কিনা, থাকলে কারণ:
+Mother #682 update হইলো কিনা, link:
+LOOP-STATE update হইলো কিনা, link:
+পরের Loop-এ কি হইবো:
+Owner-এর সিদ্ধান্ত লাগবো কিনা: হ / না
+```
+
+**Reporting rules**
+1. আগে EVIDENCE, তারপর খাতা update, তারপর report। প্রমাণ ছাড়া report নিষিদ্ধ।
+2. Mother #682 এবং LOOP-STATE.md—দুই খাতাতেই তুলতে হবে। একটি বাদ গেলে report অসম্পূর্ণ এবং FAIL।
+3. HEALTH অনুমান করে লেখা যাবে না; প্রমাণ না থাকলে UNKNOWN।
+4. Owner-এর সিদ্ধান্ত লাগলে NEXT LOOP শুরু করা যাবে না; থেমে অপেক্ষা করতে হবে।
+
+---
