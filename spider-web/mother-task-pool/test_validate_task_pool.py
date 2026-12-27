@@ -120,7 +120,9 @@ class MotherTaskPoolValidatorTests(unittest.TestCase):
         }
         event["event_hash"] = canonical_hash(event)
         events = self.events + json.dumps(event, separators=(",", ":"), ensure_ascii=False) + "\n"
-        self.assertEqual(self.run_with(self.pool, events), [])
+        pool = json.loads(json.dumps(self.pool))
+        pool["execution_control"]["current_snapshot"]["event_records"] += 1
+        self.assertEqual(self.run_with(pool, events), [])
 
     def test_overlay_manifest_tampering_is_rejected(self):
         overlay = json.loads(OVERLAY_PATH.read_text(encoding="utf-8"))
