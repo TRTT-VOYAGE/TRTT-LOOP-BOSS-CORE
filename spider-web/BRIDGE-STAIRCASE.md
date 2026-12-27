@@ -14,7 +14,7 @@ This file is the CORE control specification for the six Hub Bridge Staircases. I
 
 | Hub | Historical Bridge | Current work | Health State | Evidence / next action |
 |---|---|---|---|---|
-| CORE | #773 CLOSED / MERGED by Owner | [New Child PR #783](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/783); direct Parent #682 | ACTIVE | New exact-head checks pending; do not use merged #780 as current work. |
+| CORE | #773 CLOSED / MERGED by Owner | [New Child PR #783](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/783); direct Parent #682 | ACTIVE | Head `7a9c5b3a05e9bdb6b81da826b724c7a96db42674`; push-event runs #52185174160 and #52185174172 SUCCESS on this exact SHA. No pull_request-event run surfaced for this final head, so CORE is not marked PASS. |
 | Governance / TheRules | #281 CLOSED / MERGED | New Child PR #282 | PASS | Exact head `4f52cb50b6a6fa209a80ef610de5d8332d343bea`; Repository Quality run #52184839966 SUCCESS; one-file diff and read-back. |
 | Discovery | #724 CLOSED / MERGED | No new Child PR | BLOCKED | TheRules #239 explicitly prohibits tests; Discovery PR-open workflows automatically run tests. No task-specific exception is evidenced. |
 | CRM | #78 CLOSED / MERGED | Clean Child PR #80 | PASS | Exact head `60c3adca29bc244a42c74a9eb6a20c0edd55df79`; ClientFlow CRM Test Suite run #52184977020 SUCCESS; one-file diff and read-back. |
