@@ -20,10 +20,10 @@ This is an operating plan, not an always-on worker. No background execution, aut
 |---|---|
 | `MASTER PROMOTE` (also `মাস্টার প্রমোট`) | Authorizes one master promotion attempt. First re-read Mother #682 and re-run all preflight gates. Start repository work only if every hard blocker is cleared and exact-head validation passes. |
 | `CONTINUE` | Starts the next finite LOOP cycle from Step 1, after the previous cycle's complete ledger update and combined report. |
-| `OWNER-APPROVED SIX-HUB CHILD BATCH` (this recorded order, 2026-12-27) | Authorizes exactly one focused Draft Child PR in each of the six canonical Operating Hub repositories listed in Section 15, each on its own feature branch. This is a one-time, scope-limited authorization; it does not authorize any additional repository, merge, publication, deployment, history rewrite, private-data disclosure, or bypass of GitHub protections. |
+| `OWNER-APPROVED COMPOUND CHILD LOOP` (2026-12-27) | Authorizes meaningful, bounded Child PR growth across the six canonical Operating Hubs, using separate feature branches, explicit parent-child lineage, tests and evidence. Child PRs must be OPEN and READY FOR REVIEW (not Draft); only Mother #682 stays Draft. No PR may be merged by the assistant under any circumstance. Owner alone decides and performs every merge. No filler/count-only PRs or hidden background execution. |
 | No command | Do not start a new promotion or cycle. Preparation, review and reporting already authorized in the current request may continue; no new cross-repository PR work starts. |
 
-A master promotion is not permission to bypass a blocker. The Owner's recorded SIX-HUB CHILD BATCH order is a separate, one-time authorization for the six named hub PRs only. It approves the integrity-overlay method for this batch and resolves the previously recorded repository visibility/scope authorization conflict for these six explicitly named public hub repositories. It does not clear the historical public-ledger privacy/provenance audit or authorize edits to redacted historical records; it does not clear or permit fabrication of the TheRules shard registry. Each child must avoid those restricted surfaces and must still pass repository identity, branch, permissions, local instructions, scoped-diff, and exact-head checks. Any child that cannot do so remains unopened.
+A master promotion is not permission to bypass a blocker. The Owner's 2026-12-27 direct orders approve the integrity-overlay method and authorize meaningful, bounded Child PR work across the six named public Operating Hubs, with each Child OPEN and READY FOR REVIEW. This resolves the recorded repository visibility/scope authorization conflict for these named public hubs. It does not clear the historical public-ledger privacy/provenance audit or authorize edits to redacted historical records; it does not clear or permit fabrication of the TheRules shard registry. Each child must avoid those restricted surfaces and must still pass repository identity, branch, permissions, local instructions, scoped-diff, and exact-head checks. Any child that cannot do so remains unopened.
 
 ## 3. Authority and precedence
 
@@ -31,18 +31,18 @@ A master promotion is not permission to bypass a blocker. The Owner's recorded S
 2. The current Mother #682 integrated Spider Web LOOP and PR Staircase are the active execution contract for this program.
 3. The approved TheRules Master Blueprint is the architecture source; Mother #682 carries its reference snapshot.
 4. Repository-local `AGENTS.md`, contribution rules, branch protections, required reviews/checks, security and licence rules apply to every target repository.
-5. Where a general portfolio delegation or historical document conflicts with the current Mother #682 Staircase, follow the stricter Mother-specific rule for this workflow: **assistant-created PRs remain Draft-only, the assistant stops at Stage 4, and Stage 5 merge is Owner-only. Never convert a Draft PR to Ready.** Never weaken GitHub platform controls.
+5. Where a general portfolio delegation or historical document conflicts with the current Mother #682 Staircase, follow the stricter Mother-specific rule for this workflow: **Child PRs must be OPEN and READY FOR REVIEW; only Mother #682 remains Draft. The assistant must NEVER merge any PR. All merges are exclusively Owner-controlled.** Never weaken GitHub platform controls.
 
 Mother #682 itself is permanent: **OPEN / NEVER MERGE / NEVER CLOSE**.
 
-### Current Spider Web execution mode — DRAFT-ONLY
+### Current Spider Web execution mode — OPEN CHILD PRs / DRAFT MOTHER
 
-The active mode for this preparation and subsequent Spider Web work is **DRAFT-ONLY**. The assistant may open a focused Draft PR only after the First-Step Gate and task authorization pass. The assistant must not convert it to Ready, merge it, publish, release, deploy, write to a default branch, or activate runtime. The broader TheRules PR #271 portfolio delegation does not override this stricter local workflow rule. ABU TAHER may explicitly change this local mode. For the one-time six-hub batch ordered on 2026-12-27, the Owner expressly confirms DRAFT-ONLY child PR creation; Mother #682 remains OPEN, DRAFT, NEVER MERGED and NEVER CLOSED.
+The active mode is **OPEN CHILD PRs / DRAFT MOTHER**. After repository identity, local instructions, scoped task, permissions and required checks are reviewed, open meaningful Child PRs as OPEN and READY FOR REVIEW, not Draft. Mother #682 alone remains OPEN / DRAFT / NEVER MERGED / NEVER CLOSED. The assistant may create, update, test and document Child PRs but must never merge, close, publish, release, deploy, write to a default branch or activate runtime. Every merge is reserved to the Owner and requires the Owner's explicit instruction. The Loop is user-initiated; no hidden or autonomous background execution is implied.
 
 ## 4. One LOOP — the Owner's four steps
 
 1. **🕸️ INSPECT THE WEB.** Read Mother #682, task-pool, current event-log tail, this playbook, relevant repository instructions and the latest workflow results. Identify remaining eligible, unonboarded repositories from a freshly reconciled inventory.
-2. **🌉 BUILD THE BRIDGE.** Select an eligible repository, pass its First-Step Gate, implement one bounded real task and open a **Draft PR** from that repository's permitted base branch. Keep it Draft-only. The repository PR must link to Mother #682; Child/later generations must also link to their exact direct Parent PR.
+2. **🌉 BUILD THE BRIDGE.** Select an eligible repository, pass its First-Step Gate, implement one bounded real task and open an **OPEN, READY-FOR-REVIEW Child PR** from that repository's permitted base branch. The repository PR must link to Mother #682; Child/later generations must also link to their exact direct Parent PR.
 3. **🕸️ BIND THE WEB.** Read back the PR and verify both directions: repository PR → Mother #682, and Mother #682 → that exact PR. Record task, repository, PR number/URL, head SHA, generation, direct Parent, current Staircase stage, review/test evidence, blocker and next action in Mother #682. Reconcile the remaining count using the agreed inventory denominator.
 4. **🔁 STOP FOR THE NEXT COMMAND.** Complete one finite cycle, publish one combined report and stop. Only Owner `CONTINUE` starts the next cycle at Step 1. If no eligible repositories remain, report LOOP COMPLETE and stop.
 
@@ -146,7 +146,7 @@ The remaining count is calculated only from a freshly verified denominator and O
 - **QUEUED:** retained for future First-Step Gate.
 - **ACTIVE:** bounded work currently underway.
 - **WAITING_FOR_OWNER:** explicit Owner decision required.
-- **ELIGIBLE FOR OWNER APPROVAL:** Stage 4 only; stop for Owner.
+- **OPEN FOR OWNER REVIEW:** Child PR is OPEN / READY FOR REVIEW; assistant never merges. Owner alone decides and performs merge.
 
 ## 12. Current pre-promotion blockers — 2026-12-27
 
@@ -196,6 +196,6 @@ The Owner expressly approves the integrity-governance overlay method recorded in
 5. `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website`
 6. `TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER`
 
-Each Child must use its own repository-local feature branch, link to Mother #682, state its precise scope and acceptance criteria, and remain Draft. Record exact PR URL, branch, head SHA, and evidence in Mother #682 after read-back. Do not invent a shard/materialization path in TheRules, modify the redacted historical ledger or its hash chain, inspect or disclose private material, or claim a child is ONBOARDED before review, tests, and bidirectional lineage evidence pass.
+Each Child must use its own repository-local feature branch, link to Mother #682, state its precise scope and acceptance criteria, and be OPEN / READY FOR REVIEW (not Draft). Record exact PR URL, branch, head SHA, and evidence in Mother #682 after read-back. Do not invent a shard/materialization path in TheRules, modify the redacted historical ledger or its hash chain, inspect or disclose private material, or claim a child is ONBOARDED before review, tests, and bidirectional lineage evidence pass.
 
-This authorization changes the execution contract only for this exact six-repository batch. It does not authorize merge, Ready conversion, deployment, publishing, runtime activation, history rewriting, or further fan-out. Mother #682 remains **OPEN / DRAFT / NEVER MERGED / NEVER CLOSED**.
+The Owner's 2026-12-27 standing instruction supersedes the earlier one-time six-hub Draft-only restriction: meaningful, bounded Child PRs may compound across the six canonical hubs and must remain OPEN / READY FOR REVIEW. The assistant is prohibited from merging any PR; only the Owner may merge after explicit instruction. No artificial PRs, background automation claims, deployment, publication, runtime activation, or history rewriting. Mother #682 remains **OPEN / DRAFT / NEVER MERGED / NEVER CLOSED**. Every cycle must append exact new PR links, branches, head SHAs, check evidence, number opened in that cycle, and cumulative Child PR count to this Mother ledger.
