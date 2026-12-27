@@ -98,3 +98,18 @@ The Owner withdrew the internal per-PR Owner review requirement and authorized r
 - Do not publish private repository names, URLs, source, contents or metadata.
 
 Canonical policy: [TheRules — Owner Portfolio Delegation](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/governance/OWNER-PORTFOLIO-DELEGATION-2026-12-23.md).
+
+
+## 12. New Owner directive — Mother lock and staged AI merge delegation (2026-12-27)
+
+The Owner issued a newer written direction for the Spider Web PR lifecycle:
+
+- Permanent Mother PR #682 remains OPEN / DRAFT / UNMERGED. Only the human Owner may change its state or merge it; DIAMOND KING, other agents, bots and workflows must not.
+- New non-Mother work PRs should be active/Ready for Review when their scope, diff and required evidence are complete. “Live PR” means reviewable on GitHub, not deployed or live in production.
+- The Owner designates DIAMOND KING — ChatGPT GPT-6 as the delegated agent for routine eligible non-Mother PR merges.
+- **Staged activation:** the Owner will personally merge the policy PR that records this directive, then send a separate explicit written activation message. Until both the Owner merge and the subsequent activation message are verified, AI merge execution remains disabled.
+- After activation, eligible merges remain conditional on exact-head checks, required GitHub-enforced human reviews, permissions, security and scope gates. No self-approval, bypass, force-push, branch deletion, ruleset weakening or unapproved production/release action.
+- The Owner's project policy supersedes conflicting older project instructions after activation, but cannot bypass GitHub platform enforcement, applicable law or security controls.
+- Every real problem/solution should be traceable in a useful PR; no empty or artificial PRs. Every loop still requires its Appendix entry and link to Mother #682.
+
+Canonical implementation record: `docs/governance/OWNER-CONTROLLED-DRAFT-PR-GROWTH-AND-SEQUENTIAL-MERGE-GATE.md`.
