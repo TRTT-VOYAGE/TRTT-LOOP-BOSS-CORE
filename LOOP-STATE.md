@@ -2,7 +2,7 @@
 
 **Owner:** ABU TAHER  
 **Control repository:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`  
-**Last updated:** 2026-12-27 — Bridge Staircase v1.0 Phase A–E checkpoint
+**Last updated:** 2026-12-27 — Bridge Staircase v1.0 Phase A–F checkpoint
 **Checkpoint status:** PARTIAL PASS — CORE, Discovery, CRM and Publishing staircase checks PASS; TheRules RECOVERY; Presentation BLOCKED by unresolved licence preflight
 
 ## 1. Authority and non-negotiable boundaries
