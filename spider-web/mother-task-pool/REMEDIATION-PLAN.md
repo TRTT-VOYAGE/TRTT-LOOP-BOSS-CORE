@@ -8,7 +8,7 @@
 
 - The original failure snapshot concerned event-hash mismatches on records 97–101. That is historical context, not the current validator result.
 - The checked-in overlay now covers historical records 97–103; the event log contains 103 records. The validator and regression suite passed on prior code head `66451eb3fa873cd2be4e08d8b568891c3afaa6a6` (2026-12-27 02:58 UTC).
-- The later documentation/validator repair head `6ea32a73ac98f15c40ab0fb47a7e11876c9caa7a` has fresh workflows queued or skipped at the time of this update; its exact-head validation is not yet PASS.
+- On intermediate head `6ea32a73ac98f15c40ab0fb47a7e11876c9caa7a`, the appendability test passed, but the malformed-dependency regression test exposed a second unsafe traversal in the dependency-cycle walk. The failure was reproduced from the workflow log and corrected in commit `a03933bf15b3506bfd3b80e20ae9d77412b77983`. Current-head workflow evidence is still required.
 - The overlay compares parsed JSON source payloads and preserves original event hashes as anchors. It does not currently store raw-line SHA-256 digests, so byte-for-byte source-line immutability is not independently proven.
 - No explicit Owner approval for the overlay-based repair method was found in the reviewed decision record. Technical validator success does not imply governance approval; this decision remains WAITING_FOR_OWNER.
 - Current public projection redactions and Owner-merged containment PR #701 are recorded, but historical commit/tree/blob contents across 573 enumerated refs and fork history/provenance/licence remain unaudited.
