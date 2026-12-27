@@ -67,7 +67,7 @@ A state label without evidence is not a valid health result. NOT TESTED, SKIPPED
 
 ## Evidence snapshot — 2026-12-27
 
-- CORE Child PR #780: OPEN / READY FOR REVIEW / UNMERGED; exact head `e7340f7f580282ce3ae50b5e63b106257e002351`; Parent Mother #682.
+- CORE Child PR #780: OPEN / READY FOR REVIEW / UNMERGED; direct Parent Mother #682. Live exact head is read from GitHub PR metadata and reconciled in Mother #682; do not treat earlier checkpoint SHAs as current.
 - TheRules #281: current head `e299a9dad7c7269a03e58d981f7db5354d58c0ed`; Repository Quality recovery run `52167881270` is in progress. Previous failure `52167655144` was the missing SVG preview and has been corrected using the existing SVG asset.
 - Discovery #724: current head `3f865c532ee757967de81b8ef96faf8953c8e3b0`; workflow run `52167657129` SUCCESS.
 - CRM #78: current head `2c761c8a39c5596390bd354a4ebb1e9fe2de98a3`; workflow run `52167661325` SUCCESS.
