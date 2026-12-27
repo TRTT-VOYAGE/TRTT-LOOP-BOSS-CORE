@@ -219,3 +219,20 @@
 - **Safety and scope:** No private repository identity, email, personal link or screenshot is included. No workflow was manually dispatched; no settings, secrets, branch protection, default branch, deployment, release or runtime were changed. No PR was merged or closed in this audit.
 - **New Appendix commit:** This record is a new documentation commit on the existing Golden Child #761 branch. Its own exact-head workflow evidence is pending until GitHub Actions completes; the pre-update results above do not validate this new commit.
 - **Owner decision:** PENDING for the named hard blockers and policy/projection reconciliation. Both #682 and #761 remain OPEN / DRAFT / UNMERGED.
+
+
+## Discovery admission audit — read-only workflow and scope evidence (2026-12-27)
+
+- **Loop:** continuation of the current Owner-authorized audit; no new loop number assigned.
+- **Title:** Discovery Child admission — current public scope manifest and PR-event workflow effects.
+- **Repository inspected:** [TRTT-LOOP-BOSS-DISCOVERY](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY).
+- **Status:** READ-ONLY AUDIT RECORDED / NEW DISCOVERY CHILD PR NOT ADMITTED.
+- **Evidence reviewed:** current README; `SPIDER-WEB/pilot-manifest.json`; `.github/workflows/gup-spider-web-quality-gates.yml`; `.github/workflows/child-pr-sha-integrity.yml`.
+- **Scope finding:** the manifest is dated 2026-12-21 and defines an Owner-approved 15-repository public scope. It explicitly records tests NOT_RUN, workflow_dispatch NOT_AUTHORIZED, runtime/deployment NOT_TESTED, and technical dependencies NOT_VERIFIED. It is not evidence that the broader 104/436 identity inventory is currently connected or audited.
+- **Workflow finding — quality gates:** `gup-spider-web-quality-gates.yml` runs on `pull_request` and also exposes `workflow_dispatch`. Its PR path installs pinned Python packages, compiles code, runs Python unit tests, Node tests, schema/quality checks and Bandit, then writes a success status to the exact PR head. File-level permissions are `contents: read` and `statuses: write`.
+- **Workflow finding — SHA integrity:** `child-pr-sha-integrity.yml` runs on `pull_request` and `merge_group`, and exposes `workflow_dispatch`. Its PR path installs a pinned dependency, compiles Python, runs Python and Node tests, and includes a merge-candidate job that can publish a status. File-level permissions include `contents: read`, `pull-requests: read`, and `statuses: write`.
+- **Admission decision:** do not open a new Discovery Child PR until the exact task-specific exception required by TheRules #239 is evidenced for the automatic PR-event test activity, and the First-Step Gate is independently demonstrated PASS. No manual dispatch is authorized. This audit does not infer a PASS from the README or dated manifest.
+- **Files changed:** this Appendix only, on existing Golden Child #761 branch.
+- **Checks:** this documentation commit requires fresh exact-head checks. No result is claimed until GitHub reports it.
+- **Screenshot evidence:** NONE.
+- **Owner decision:** PENDING for any exception that would permit Discovery PR-event tests. No Discovery branch/PR, test dispatch, crawler/network run, cross-repository write, merge, deployment, settings change or default-branch write was performed.
