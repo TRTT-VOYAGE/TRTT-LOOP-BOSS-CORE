@@ -20,7 +20,12 @@ concurrency:
 jobs:
   loop-engine:
     if: >-
-      github.event_name == 'push' || contains(github.event.pull_request.body, 'Claimed-Loop: 013')
+      github.event_name == 'push' ||
+      (github.event_name == 'pull_request' &&
+       startsWith(github.event.pull_request.body, 'Parent-Loop: #') &&
+       contains(github.event.pull_request.body, 'Claimed-Loop: 013') &&
+       contains(github.event.pull_request.body, 'Claimed-Files: 1') &&
+       startsWith(github.event.pull_request.title, 'docs(loop-013): record third leaf'))
     name: L013 lifecycle and one-shot gate
     runs-on: ubuntu-latest
     timeout-minutes: 45
