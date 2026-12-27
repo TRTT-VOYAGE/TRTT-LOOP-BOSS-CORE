@@ -252,3 +252,21 @@
 - **Owner decision:** Architecture map requested. Phase F means Owner Review, not merge. Merge remains Owner-only. Mother #682 stays OPEN / DRAFT / UNMERGED.
 - **Screenshot evidence:** NONE.
 - **Safety:** No merge, default-branch write, deployment, release, publication, workflow dispatch or runtime activation.
+
+
+## LOOP 019 — Independent Hub Execution, Recovery Gate and Phase Reporting (2026-12-28)
+
+- **Loop number:** 019
+- **Date:** 2026-12-28
+- **Title:** Add Independent Hub Execution, Failure Recovery Gate and mandatory Phase Reporting to CORE `ARCHITECTURE.md`.
+- **PR:** [CORE Child #785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785) · direct Parent [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+- **Status:** Documentation structure committed; exact-head validation pending.
+- **Files changed:** `ARCHITECTURE.md`, `LOOP-STATE.md`, `spider-web/golden-child/APPENDIX-LOOP-RULE.md`.
+- **Architecture commit:** `fe5eb132e51b5293384c4b20b7b54a3b5cee3d17`.
+- **Checks:** Independent Hub lanes 6/6; JOIN GATE 1/1; both result branches 2/2; Recovery VERIFIED/FAILED branches 2/2; three-failure stop rule 1/1; Mother + LOOP-STATE recovery evidence requirement 1/1; Reporting diagram 1/1; report template fields 11/11; Owner decision branches 2/2. These are structural checks only; exact-head GitHub Actions results are pending.
+- **Six-Hub Phase:** all six UNKNOWN; no current phase-transition evidence found.
+- **Six-Hub Health:** CORE ACTIVE; Governance PASS; Discovery PASS; CRM PASS; Publishing PASS; Presentation BLOCKED pending licence/provenance clearance. Exact-head evidence references are in ARCHITECTURE.md.
+- **Recovery:** no Hub evidenced as currently RECOVERY. Presentation is BLOCKED, not RECOVERY; no recovery attempt started.
+- **Owner decision:** Current instruction requires all new Hub work to pause if any Hub is BLOCKED. Existing OWNER-LAW.md §4 describes independent eligible work continuing; this conflict is disclosed, and OWNER-LAW.md was not edited. No merge or activation.
+- **Screenshot evidence:** NONE.
+- **Safety:** No merge, default-branch write, deployment, release, publication, workflow dispatch or runtime activation.
