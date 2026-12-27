@@ -145,14 +145,14 @@ Gate status is tracked separately: `NOT_RUN`, `PASS`, `FAIL`, `BLOCKED`, `NOT_VE
 - `events.jsonl` — append-only source task event history; records 97–101 are verified through the explicit integrity overlay.
 - `validate_task_pool.py` — standard-library validator for task identity, dependencies, cycles and event integrity.
 - `test_validate_task_pool.py` — regression tests for duplicate IDs, missing dependencies, cycles, Mother never-merge policy and event tampering.
-- Current latest Child task: `DKLP-0126` — Owner-confirmed 436 public identity baseline; Draft PR [#761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761), generation 10, direct Parent PR #698, First-Step Gate `PASS`, exact-head checks `QUEUED` at the recorded head. The PR remains Draft and unmerged.
+- Current latest Child task: `DKLP-0126` — Owner-confirmed 436 public identity baseline; Draft PR [#761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761), generation 10, direct Parent PR #698, First-Step Gate `PASS`, exact head `d23fd51aa767dfcf28151281a6c720b000622db3`. Live read-back of its current-head workflow runs: **6 SUCCESS, 2 SKIPPED**; Golden Child Lineage Validation SUCCESS; skipped jobs are not passes. The PR remains OPEN / DRAFT / UNMERGED.
 - `.github/workflows/mother-task-pool-validation.yml` — read-only CI validation on relevant pull requests and feature-branch pushes.
 
 ## Truth boundary
 
 This registry is durable in the Mother PR branch and is updated through commits to that branch. It does not create an always-on worker, scheduler, automatic PR generator, automatic merge, hosted database or live 104-repository integration.
 
-Latest registry read-back: 118 task records, 104 unique public target repositories, 53 events; latest event hash `1d2cbf138ae3613e0a437e55c80eed69b66530896952794f59e7e6554e034e92`. PR #694 remains OPEN because the Four-Pillar contract records `assistant_may_merge=false`; its 13 regression tests and 8/8 exact-head checks passed. Mother PR #682 remains OPEN / NEVER MERGE / NEVER CLOSE. The 104-repository target remains a declared scope until every technical connection is individually evidenced.
+Historical registry snapshot (superseded): the earlier 118-task / 53-event count and the then-open PR #694 status belong to a prior registry revision; they are not current state. **Current 2026-12-27 read-back:** 126 task records (37 DONE, 1 ACTIVE, 86 QUEUED, 2 BLOCKED, 0 WAITING_FOR_OWNER), 103 event records, and 104 canonical public target repositories. PR #694 is CLOSED / MERGED at `17955667bacbc600aea7d845e0f379251de96e53` (2026-12-24T20:47:14Z). Owner-confirmed public identity inventory is 436 (104 non-forks + 332 fork candidates); that inventory is not proof of technical connection. Mother PR #682 remains OPEN / DRAFT / NEVER MERGE / NEVER CLOSE.
 
 ## Owner Spider Web linking contract — 2026-12-25
 
