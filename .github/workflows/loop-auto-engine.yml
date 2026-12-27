@@ -2,7 +2,7 @@ name: One-Shot Loop Auto Engine — Draft-only verifier
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, closed]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -33,6 +33,11 @@ jobs:
             const pr = context.payload.pull_request;
             const body = pr.body || "";
             const parentMatch = body.match(/^Parent-Loop:\s*#(\d+)\s*$/m);
+
+            if (!pr.draft) {
+              core.setFailed("L013 verification is Draft-only; Ready or closed PR state is not accepted.");
+              return;
+            }
 
             if (!parentMatch ||
                 pr.base.ref !== "main" ||
