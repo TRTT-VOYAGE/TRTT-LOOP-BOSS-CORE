@@ -31,7 +31,7 @@
 
 **Control point:** [Mother PR #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) is the single central PR ledger. It remains **OPEN / DRAFT / NEVER MERGE / NEVER CLOSE**. Do not create a second Mother PR or a competing PR ledger.
 
-**Latest account-scoped live snapshot — 2026-12-27:** GitHub search for open PRs in the `TRTT-VOYAGE` account scope and the core repository's live open-PR list both returned the same two open PRs:
+**Dated audit snapshot — 2026-12-27 (Mother head shown is the pre-reconciliation audit head; use the live PR link / latest Mother comment for the current head):** GitHub search for open PRs in the `TRTT-VOYAGE` account scope and the core repository's live open-PR list both returned the same two open PRs:
 
 | PR | State | Draft | Branch | Exact head | Task / lineage |
 |---|---|---|---|---|---|
