@@ -265,3 +265,41 @@ New security blockers found in `.github/workflows/godown-approved-resource-promo
 8. Path checks reject traversal strings but do not explicitly prove resolved destination paths remain beneath the repository root in the presence of pre-existing symlinked directories.
 
 Disposition: remediation plan prepared; no settings, secrets, environments, branch protections, workflow dispatch, live promotion or default-branch changes made. Keep Godown Promotion dormant until the Owner gate, environment protection, least-privilege token design, immutable action pins, exact staging, receipt digest and path containment tests are verified. Master Promotion remains NOT CLEARED.
+
+
+### Godown promotion security remediation — Draft-only code update (2026-12-27)
+
+Scope: remediate the eight security findings from the preceding security preflight. Changes are confined to the existing Mother #682 branch; no workflow dispatch or live promotion was performed.
+
+#### Implemented controls
+
+1. **Owner actor gate:** both promotion and PR-opening jobs now require `github.actor == 'TRTT-VOYAGE'`. The existing `godown-promotion-approval` environment remains in place. Its reviewer, administrator-bypass and protection settings are still **NOT VERIFIED**; the actor condition does not replace environment approval.
+2. **Permission separation:** workflow default is `contents: none`; the promotion job receives only `contents: write`; the separate PR job receives `contents: read` and `pull-requests: write`.
+3. **Credential persistence:** checkout now uses `persist-credentials: false`. The write token is injected only into the explicit push step and supplied to that single Git command. No token is stored by checkout.
+4. **Immutable action references:** checkout is pinned to `11bd71901bbe5b1630ceea73d27597364c9af683` (v4.2.2); setup-python is pinned to `a26af69be951a213d495a4c3e4e4022e16d87065` (v5.6.0). Release references: [actions/checkout v4.2.2](https://github.com/actions/checkout/releases/tag/v4.2.2) and [actions/setup-python v5.6.0](https://github.com/actions/setup-python/releases/tag/v5.6.0).
+5. **Exact staging:** the promotion job derives the expected destination list from the selected manifest candidate, stages only those paths, and compares the complete staged-path list with the expected list before committing. The receipt commit is separately constrained to the canonical approvals manifest.
+6. **Receipt integrity:** the receipt worker rereads every destination, recalculates its Git blob SHA-1 (including the Git blob header) and compares it to the approved source blob pin. It also records a raw-content SHA-256 digest per transferred path. Git blob SHA-1 and raw-content SHA-256 are distinct values and are not conflated.
+7. **Strict base64:** source content is whitespace-normalized, decoded with strict validation, and independently checked against the approved Git blob SHA.
+8. **Path containment:** transfer paths reject control characters, traversal and blocked names; every destination component is checked for symlinks and resolved beneath the repository root; new files are created exclusively without overwrite.
+
+#### Regression coverage added
+
+`operations/tests/test_worker_path_contracts.py` now includes tests for wrapped valid base64, malformed base64, decoded-content/blob mismatch, symlinked destination parents, receipt digest verification, and tampered destination rejection, in addition to the existing worker path and resource-ID tests.
+
+#### Exact files changed in this remediation
+
+- `.github/workflows/godown-approved-resource-promotion.yml`
+- `operations/scripts/promote_godown_resource.py`
+- `operations/scripts/record_godown_transfer.py`
+- `operations/tests/test_worker_path_contracts.py`
+
+#### Verification and execution boundary
+
+- Code update commit containing the workflow, worker, receipt and regression-test changes: `684c9832ecbec7e2ca6733b0b84eb7049026261c`.
+- At the time this entry was written, exact-head Godown Resource Transfer Worker CI run [52103336200](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52103336200) was **QUEUED**; the remaining exact-head workflow runs were queued/in progress or skipped. No test result is claimed until the run completes.
+- The previous exact-head statuses are not evidence for this new code head. **SKIPPED is not PASS.**
+- No workflow was dispatched; no candidate was promoted; no new PR was opened; no default-branch write, merge, deployment, environment/secret change, branch-protection change or ruleset change occurred.
+- Godown Promotion remains **DORMANT / NOT AUTHORIZED FOR LIVE EXECUTION** pending exact-head CI success and independent verification of environment protection/reviewer/bypass settings.
+- Mother #682 and Golden Child #761 remain OPEN / DRAFT / UNMERGED. Master Promotion remains NOT CLEARED.
+
+**Owner decision:** PENDING review. No merge or live action is authorized by this remediation record.
