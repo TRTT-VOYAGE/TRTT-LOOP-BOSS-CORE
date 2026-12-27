@@ -74,7 +74,7 @@ def _validate_request(request: Any) -> dict[str, Any]:
         raise PlanRequestError("scope_shape_invalid")
     allowed_paths = _string_list(scope["allowed_paths"], "allowed_paths", 100, allow_empty=True)
     for path in allowed_paths:
-        if path.startswith("/") or "\\" in path or any(part in _PATH_FORBIDDEN for part in path.split("/")):
+        if path.startswith("/") or "\\" in path or re.match(r"^[A-Za-z]:", path) or any(part in _PATH_FORBIDDEN for part in path.split("/")):
             raise PlanRequestError("allowed_path_invalid")
     excluded_actions = _string_list(scope["excluded_actions"], "excluded_actions", 100, allow_empty=False)
     constraints = _string_list(scope["constraints"], "constraints", 100, allow_empty=True)

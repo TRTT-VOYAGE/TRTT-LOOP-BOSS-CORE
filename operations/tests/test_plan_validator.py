@@ -99,6 +99,13 @@ class PlanValidatorTests(unittest.TestCase):
         bad["steps"][0]["expected_evidence"] = []
         self.assertIn("expected_evidence_invalid", validate_plan(bad)["errors"])
 
+    def test_rejects_windows_drive_qualified_paths(self):
+        for path in ("C:/private/data.txt", "D:relative.txt"):
+            with self.subTest(path=path):
+                bad = copy.deepcopy(self.plan)
+                bad["scope"]["allowed_paths"] = [path]
+                self.assertIn("allowed_path_unsafe", validate_plan(bad)["errors"])
+
     def test_report_never_grants_execution_and_uses_reason_codes(self):
         bad = copy.deepcopy(self.plan)
         bad["objective"] = "secret-value"

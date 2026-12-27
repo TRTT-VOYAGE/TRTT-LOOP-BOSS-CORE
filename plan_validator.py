@@ -92,7 +92,7 @@ def validate_plan(plan: Any, expected_request: dict[str, Any] | None = None) -> 
             _add(errors, "allowed_paths_invalid")
         else:
             for path in paths:
-                if path.startswith("/") or "\\" in path or any(part in {"", ".", ".."} for part in path.split("/")):
+                if path.startswith("/") or "\\" in path or re.match(r"^[A-Za-z]:", path) or any(part in {"", ".", ".."} for part in path.split("/")):
                     _add(errors, "allowed_path_unsafe")
                     break
         if not _string_list(exclusions, minimum=1):
