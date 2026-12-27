@@ -12,6 +12,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent
 POOL_PATH = ROOT / "task-pool.json"
 EVENTS_PATH = ROOT / "events.jsonl"
+OVERLAY_PATH = ROOT / "event-integrity-overlay.json"
 TASK_STATUSES = {
     "QUEUED", "ACTIVE", "BLOCKED", "WAITING_FOR_OWNER",
     "WAITING_FOR_MERGE", "DONE", "CANCELLED",
@@ -25,7 +26,11 @@ def canonical_hash(event: dict[str, Any]) -> str:
     return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
-def validate(pool_path: Path = POOL_PATH, events_path: Path = EVENTS_PATH) -> list[str]:
+def validate(
+    pool_path: Path = POOL_PATH,
+    events_path: Path = EVENTS_PATH,
+    overlay_path: Path | None = None,
+) -> list[str]:
     errors: list[str] = []
     try:
         pool = json.loads(pool_path.read_text(encoding="utf-8"))
@@ -69,11 +74,13 @@ def validate(pool_path: Path = POOL_PATH, events_path: Path = EVENTS_PATH) -> li
             errors.append(f"{task_id}: depends_on must be an array")
 
     for task_id, task in by_id.items():
-        for dependency in task.get("depends_on", []):
-            if dependency not in by_id:
-                errors.append(f"{task_id}: missing dependency {dependency}")
-            if dependency == task_id:
-                errors.append(f"{task_id}: task cannot depend on itself")
+        dependencies = task.get("depends_on", [])
+        if isinstance(dependencies, list):
+            for dependency in dependencies:
+                if dependency not in by_id:
+                    errors.append(f"{task_id}: missing dependency {dependency}")
+                if dependency == task_id:
+                    errors.append(f"{task_id}: task cannot depend on itself")
         parent = task.get("parent_task_id")
         if parent is not None and parent not in by_id:
             errors.append(f"{task_id}: missing parent_task_id {parent}")
@@ -106,7 +113,7 @@ def validate(pool_path: Path = POOL_PATH, events_path: Path = EVENTS_PATH) -> li
     except OSError as exc:
         return errors + [f"cannot read event log: {exc}"]
 
-    overlay_path = ROOT / "event-integrity-overlay.json"
+    overlay_path = overlay_path or OVERLAY_PATH
     try:
         overlay = json.loads(overlay_path.read_text(encoding="utf-8"))
         overlay_records = overlay.get("records", {})
@@ -116,6 +123,8 @@ def validate(pool_path: Path = POOL_PATH, events_path: Path = EVENTS_PATH) -> li
 
     previous_source_hash = None
     previous_effective_hash = None
+    overlay_sequences = set(overlay_records) | set(privacy_redactions)
+    overlay_boundary = max((int(sequence) for sequence in overlay_sequences), default=0)
     for expected_sequence, line in enumerate(lines, start=1):
         try:
             event = json.loads(line)
@@ -124,8 +133,11 @@ def validate(pool_path: Path = POOL_PATH, events_path: Path = EVENTS_PATH) -> li
             continue
         if event.get("sequence") != expected_sequence:
             errors.append(f"event line {expected_sequence}: non-contiguous sequence")
-        if event.get("previous_event_hash") != previous_source_hash:
-            errors.append(f"event line {expected_sequence}: source previous hash mismatch")
+        if expected_sequence <= overlay_boundary:
+            if event.get("previous_event_hash") != previous_source_hash:
+                errors.append(f"event line {expected_sequence}: source previous hash mismatch")
+        elif event.get("previous_event_hash") != previous_effective_hash:
+            errors.append(f"event line {expected_sequence}: effective previous hash mismatch")
 
         privacy_redaction = privacy_redactions.get(str(expected_sequence))
         overlay_record = overlay_records.get(str(expected_sequence))
@@ -161,10 +173,10 @@ def validate(pool_path: Path = POOL_PATH, events_path: Path = EVENTS_PATH) -> li
             effective_hash = canonical_hash(event)
             if event.get("event_hash") != effective_hash:
                 errors.append(f"event line {expected_sequence}: event hash mismatch")
-            if event.get("previous_event_hash") != previous_effective_hash:
-                errors.append(f"event line {expected_sequence}: effective previous hash mismatch")
 
-        previous_source_hash = event.get("event_hash")
+        # Historical source records retain their original source-chain links through
+        # the overlay boundary. New append-only records chain from the effective head.
+        previous_source_hash = event.get("event_hash") if expected_sequence <= overlay_boundary else effective_hash
         previous_effective_hash = effective_hash
 
     unknown_overlay_sequences = (set(overlay_records) | set(privacy_redactions)) - {str(i) for i in range(1, len(lines) + 1)}

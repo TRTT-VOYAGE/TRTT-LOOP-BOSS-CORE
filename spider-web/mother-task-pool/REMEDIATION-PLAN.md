@@ -1,21 +1,22 @@
 # Mother #682 — Pre-Promotion Remediation Plan
 
-**Status:** PROPOSAL ONLY — awaiting Owner decision  
+**Status:** PARTIALLY IMPLEMENTED IN THE MOTHER BRANCH — TECHNICAL VALIDATION EXISTS ON PRIOR HEAD; FORMAL OWNER APPROVAL NOT RECORDED  
 **Scope:** Resolve the event-integrity validation failure and public/private repository-identity exposure before any Master Promote execution.  
 **Safety boundary:** This document does not modify the event log, task records, repository history, access controls, or any other repository. It does not authorize a promotion, child PR creation, merge, force-push, or history rewrite.
 
 ## 1. Current evidence
 
-- The latest validation run reports event-hash mismatches on JSONL records 97–101.
-- The validator's canonical event hash is SHA-256 over UTF-8 JSON serialized with sorted keys, compact separators, and non-ASCII characters preserved, excluding only the `event_hash` property.
-- The same run reports no sequence-gap or previous-hash mismatch; the observed failure is specifically the five event-hash comparisons.
-- Three other latest-head workflows completed successfully: independent code review, owner-gated green-merger scenario, and LOOP BOSS structure validation.
-- The Permanent Mother Task Pool Validation workflow failed. Therefore the exact-head validation gate is not PASS.
-- A separate audit found private repository identifiers in public task-pool/event data. This plan intentionally does not repeat those identifiers.
+- The original failure snapshot concerned event-hash mismatches on records 97–101. That is historical context, not the current validator result.
+- The checked-in overlay now covers historical records 97–103; the event log contains 103 records. The validator and regression suite passed on prior code head `66451eb3fa873cd2be4e08d8b568891c3afaa6a6` (2026-12-27 02:58 UTC).
+- The later documentation/validator repair head `7e3363ba0ad1e6a0b3676f980fb3f031e3ef1eab` has fresh workflows queued or skipped at the time of this update; its exact-head validation is not yet PASS.
+- The overlay compares parsed JSON source payloads and preserves original event hashes as anchors. It does not currently store raw-line SHA-256 digests, so byte-for-byte source-line immutability is not independently proven.
+- No explicit Owner approval for the overlay-based repair method was found in the reviewed decision record. Technical validator success does not imply governance approval; this decision remains WAITING_FOR_OWNER.
+- Current public projection redactions and Owner-merged containment PR #701 are recorded, but historical commit/tree/blob contents across 573 enumerated refs and fork history/provenance/licence remain unaudited.
+- This plan intentionally does not repeat any private identifiers.
 
-## 2. Event integrity — proposed append-only repair
+## 2. Event integrity — implemented overlay and remaining limits
 
-**Do not edit or delete existing `events.jsonl` records in this phase.**
+**Do not edit or delete existing `events.jsonl` records in this phase.** The overlay-based method is already present in this branch, but its explicit Owner approval is not recorded. Preserve that distinction.
 
 1. Preserve the current `events.jsonl` byte-for-byte as the immutable source record.
 2. Independently recompute the canonical payload hash for records 97–101 using the checked-in validator algorithm.
@@ -30,9 +31,9 @@
 5. Add regression tests for an untouched valid history, the five repaired records, a modified source line, a missing/altered manifest entry, a broken effective previous-hash link, and an appended valid event.
 6. Keep the original `event_hash` values visible in the source log; never silently replace them. The validator must clearly report that records are verified through an explicit repair overlay, not pretend the original embedded hashes were valid.
 
-**Owner decision required:** approve or reject this overlay-based repair design before implementation. If the Owner instead requires the embedded hashes themselves to be rewritten, that is a separate, explicit history-repair decision and must include a preservation copy and documented authorization.
+**Owner decision still required:** approve or reject the already-implemented overlay-based repair method. No embedded event hashes have been rewritten as part of this update. Any future event-log rewrite, raw-history rewrite or force-push is a separate decision requiring explicit Owner authorization and a preservation plan.
 
-## 3. Public/private identity exposure — containment and remediation
+## 3. Public/private identity exposure — current containment and remaining audit
 
 1. Keep Master Promote and all new cross-repository PR work paused.
 2. Do not copy, quote, or repeat the exposed private identifiers in new public files, PR descriptions, comments, logs, or reports.
@@ -42,7 +43,7 @@
    - PR descriptions, issue/comment/review content;
    - workflow logs and artifacts, release assets, and other published references where accessible.
 4. Report findings with opaque finding IDs, file paths, line numbers, and counts only; do not reproduce the private values.
-5. Determine whether the exposure is limited to repository names/identifiers or includes credentials, tokens, private URLs, or other secrets. If credentials are found, notify the Owner and rotate/revoke them immediately using the relevant provider controls.
+5. Determine whether the exposure is limited to repository names/identifiers or includes credentials, tokens, private URLs, or other secrets. If credentials are found, notify the Owner and rotate/revoke them immediately using the relevant provider controls. The current branch redaction and merged PR #701 are containment evidence only, not proof that historical copies are clean.
 6. Prepare a redaction proposal for Owner approval. The proposal must preserve a restricted, access-controlled original evidence copy and publish only a sanitized projection. Do not assume a normal follow-up commit removes content from public Git history.
 7. If public Git history contains the exposed values, the Owner must explicitly approve the full history-remediation plan before any history rewrite or force-push. That plan must cover affected refs, open PRs, forks, clones, cached views, and GitHub Support escalation where needed.
 8. After approval, validate the sanitized public view and rescan all accessible public surfaces. Keep the remediation record free of the values being removed.
@@ -51,8 +52,8 @@
 
 All of the following must be true:
 
-- [ ] Owner has approved the event-integrity repair method.
-- [ ] Integrity manifest and validator changes are implemented and regression-tested.
+- [ ] Owner has explicitly approved the overlay-based event-integrity repair method (approval not found in the reviewed record).
+- [x] Integrity overlay and validator changes are present; regression tests passed on prior head `66451eb3fa873cd2be4e08d8b568891c3afaa6a6`. Current-head revalidation of the append-after-overlay repair remains pending.
 - [ ] Owner has approved the privacy-remediation scope and any required history operation.
 - [ ] Public surfaces have been sanitized and independently rescanned; no private identifiers remain in the approved public scope.
 - [ ] All required workflows on the exact current PR head have completed successfully.

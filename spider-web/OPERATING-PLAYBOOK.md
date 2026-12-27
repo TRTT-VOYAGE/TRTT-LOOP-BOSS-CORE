@@ -145,7 +145,7 @@ The remaining count is calculated only from a freshly verified denominator and O
 
 ## 12. Current pre-promotion blockers — 2026-12-25
 
-1. **Mother event-chain validation — RESOLVED THROUGH EXPLICIT OVERLAY.** Records 97–101 are verified through `event-integrity-overlay.json`; the source event log and embedded hashes remain unchanged. Exact-head validator and regression tests passed on head `f95c8cf9f6a3a0cef58b3f8f9eb6961e7f75f67b`.
+1. **Mother event-chain technical validation — OVERLAY IMPLEMENTED; GOVERNANCE APPROVAL NOT RECORDED.** Records 97–103 are checked through `event-integrity-overlay.json`; the original event hashes remain as source anchors. The validator and regression tests passed on prior code head `66451eb3fa873cd2be4e08d8b568891c3afaa6a6` (2026-12-27 02:58 UTC). The overlay method's explicit Owner approval is not present in the reviewed record; technical PASS is not approval. The append-after-overlay regression fix is on the newer head and must pass its current-head workflow before readiness can advance.
 2. **Public-ledger privacy review — BLOCKED.** The current task-pool projection, event 27, and nine identified contract/architecture files on this branch have been redacted. Event 27 uses a documented privacy-redaction tombstone preserving its original hash as the chain anchor. The repository has 573 enumerated current head refs; historical commits/tree/blob contents and forks are not yet exhaustively audited. Current-head containment PR #701 was merged by Owner on 2026-12-25T17:50:54Z; this does not clear the historical audit blocker. No history rewrite or force-push has been performed. Keep Master Promote blocked.
 
 These blockers do not erase the useful architecture or task records; they mean the master promotion is **PREPARED BUT NOT CLEARED TO EXECUTE**.
@@ -172,6 +172,6 @@ The Repository Spider Web, Trigger Spider Web/GUP namespace and 15-repository te
 
 ## Remediation update — 2026-12-25
 
-- Event records 97–101 are now verified through `spider-web/mother-task-pool/event-integrity-overlay.json`. The source `events.jsonl` and its embedded hashes were not edited. Exact-head validator and regression tests pass.
+- Event records 97–103 are checked through `spider-web/mother-task-pool/event-integrity-overlay.json`. The overlay preserves original event-hash anchors; parsed source payloads are compared with the overlay, but raw-line SHA-256 digests are not recorded, so byte-for-byte source-line immutability is not independently proven. The overlay method's explicit Owner approval is not recorded. The append-after-overlay regression fix requires current-head CI evidence.
 - Private identifiers were removed from the current `task-pool.json` projection, event 27, and nine public contract/architecture files on the Mother branch. Event 27 is protected by a redaction tombstone with the original hash retained as a chain anchor. Prior public Git history and historical commit/tree/blob contents across 573 enumerated current head refs, plus forks, require further audit. Current-head containment PR #701 was merged by Owner on 2026-12-25T17:50:54Z. No history rewrite or force-push has been performed.
 - Master Promote remains BLOCKED until all historical refs and forks are audited and any required history remediation has an approved, safe disposition.

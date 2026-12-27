@@ -24,15 +24,16 @@
 | Canonical public target set | 104 unique repositories |
 | Last recorded public inventory | 436 = 104 non-forks + 332 fork candidates (2026-12-24 snapshot) |
 | Owner-stated 386 target | NOT_RECONCILED; DKLP-0122 WAITING_FOR_OWNER |
-| Event log | 102 records; event 27 is privacy-redacted with its original hash preserved as a chain anchor; records 97–101 use the integrity overlay |
+| Event log | 103 records; event 27 is privacy-redacted with its original hash preserved as a chain anchor; records 97–101 use the integrity overlay |
 | Private lane | Separate; never publish private identities or contents |
 
 **Start here:** [Operating Playbook](../OPERATING-PLAYBOOK.md) · [Master Architecture Blueprint](../../loop-boss/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md) · [Architecture diagram](../../loop-boss/architecture/assets/master-spider-web-gup-blueprint.svg) · [Machine-readable task pool](task-pool.json) · [Schema](task-pool.schema.json) · [Append-only events](events.jsonl)
 
 ### Current hard blockers
 
-1. Event records 97–101 are verified through the explicit integrity overlay. Event 27 is a documented privacy-redaction exception: its sensitive payload fields are replaced in the current public projection, its original event hash remains the chain anchor, and the redacted payload is pinned in the overlay.
+1. Event records 97–103 are verified through the explicit integrity overlay. Event 27 is a documented privacy-redaction exception: its sensitive payload fields are replaced in the current public projection, its original event hash remains the chain anchor, and the redacted payload is pinned in the overlay. Technical validation does not establish Owner approval of the overlay method; no explicit approval record has been located, so that governance decision remains WAITING_FOR_OWNER.
 2. The current task-pool projection, event 27, and nine public contract/architecture files on this branch are redacted. Historical commits and tree/blob contents across 573 enumerated head refs, plus repository fork inventory/content, have not been exhaustively audited; full history remediation remains blocked. Current-head containment PR #701 was merged by Owner on 2026-12-25T17:50:54Z.
+3. The append-only validator must support new records after the historical integrity overlay by chaining from the effective hash head. This behavior is covered by a regression test; the latest exact-head workflow result is still required before it can be called PASS.
 
 The current four-step LOOP and PR Staircase in the machine-readable contracts are authoritative. Older five-step cycle descriptions below are retained as historical context only; they do not override the current four-step LOOP.
 

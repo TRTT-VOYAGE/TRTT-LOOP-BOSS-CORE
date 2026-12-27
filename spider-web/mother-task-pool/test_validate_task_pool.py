@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from validate_task_pool import EVENTS_PATH, POOL_PATH, validate
+from validate_task_pool import EVENTS_PATH, OVERLAY_PATH, POOL_PATH, canonical_hash, validate
 
 
 class MotherTaskPoolValidatorTests(unittest.TestCase):
@@ -13,14 +13,34 @@ class MotherTaskPoolValidatorTests(unittest.TestCase):
         self.pool = json.loads(POOL_PATH.read_text(encoding="utf-8"))
         self.events = EVENTS_PATH.read_text(encoding="utf-8")
 
-    def run_with(self, pool, events=None):
+    def run_with(self, pool, events=None, overlay=None):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             pool_path = root / "task-pool.json"
             events_path = root / "events.jsonl"
+            overlay_path = root / "event-integrity-overlay.json"
             pool_path.write_text(json.dumps(pool), encoding="utf-8")
             events_path.write_text(self.events if events is None else events, encoding="utf-8")
-            return validate(pool_path, events_path)
+            overlay_value = json.loads(OVERLAY_PATH.read_text(encoding="utf-8")) if overlay is None else overlay
+            overlay_path.write_text(json.dumps(overlay_value), encoding="utf-8")
+            return validate(pool_path, events_path, overlay_path)
+
+    def effective_head(self):
+        overlay = json.loads(OVERLAY_PATH.read_text(encoding="utf-8"))
+        previous_effective = None
+        for line in self.events.splitlines():
+            event = json.loads(line)
+            sequence = str(event["sequence"])
+            if sequence in overlay.get("privacy_redactions", {}):
+                effective = event["event_hash"]
+            elif sequence in overlay.get("records", {}):
+                effective_event = dict(event)
+                effective_event["previous_event_hash"] = previous_effective
+                effective = canonical_hash(effective_event)
+            else:
+                effective = canonical_hash(event)
+            previous_effective = effective
+        return previous_effective
 
     def test_current_registry_and_event_chain_pass(self):
         self.assertEqual(validate(), [])
@@ -57,6 +77,40 @@ class MotherTaskPoolValidatorTests(unittest.TestCase):
             pool_path.write_text(json.dumps(self.pool), encoding="utf-8")
             events_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
             self.assertTrue(any("immutable source payload differs" in item for item in validate(pool_path, events_path)))
+
+
+    def test_append_only_event_uses_effective_chain_head(self):
+        event = {
+            "sequence": 104,
+            "event_id": "DKLP-EVT-000104",
+            "chain_id": "DKLP-20261224-001",
+            "task_id": None,
+            "event_type": "TEST_APPENDABILITY",
+            "status": "RECORDED",
+            "recorded_at": "2026-12-27",
+            "previous_event_hash": self.effective_head(),
+            "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+            "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+            "truth_boundary": "Regression test only; no production event is appended."
+        }
+        event["event_hash"] = canonical_hash(event)
+        events = self.events + json.dumps(event, separators=(",", ":"), ensure_ascii=False) + "\n"
+        self.assertEqual(self.run_with(self.pool, events), [])
+
+    def test_overlay_manifest_tampering_is_rejected(self):
+        overlay = json.loads(OVERLAY_PATH.read_text(encoding="utf-8"))
+        overlay["records"]["97"]["source_payload"]["status"] = "ALTERED"
+        self.assertTrue(any("immutable source payload differs" in item for item in self.run_with(self.pool, overlay=overlay)))
+
+    def test_missing_overlay_record_is_rejected(self):
+        overlay = json.loads(OVERLAY_PATH.read_text(encoding="utf-8"))
+        del overlay["records"]["97"]
+        self.assertTrue(any("event hash mismatch" in item for item in self.run_with(self.pool, overlay=overlay)))
+
+    def test_malformed_dependency_does_not_crash_validator(self):
+        pool = json.loads(json.dumps(self.pool))
+        pool["tasks"][1]["depends_on"] = None
+        self.assertTrue(any("depends_on must be an array" in item for item in self.run_with(pool)))
 
     def test_tampered_event_is_rejected(self):
         event = json.loads(self.events.splitlines()[0])
