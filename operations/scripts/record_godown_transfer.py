@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, json, re
 from pathlib import Path
 from typing import Any
-from scripts.promote_godown_resource import validate_candidate
+from scripts.promote_godown_resource import DEFAULT_MANIFEST, validate_candidate
 
 SHA_RE=re.compile(r"^[0-9a-f]{40}$")
 
