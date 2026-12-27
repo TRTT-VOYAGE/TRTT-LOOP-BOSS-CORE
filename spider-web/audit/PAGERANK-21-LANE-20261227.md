@@ -163,6 +163,6 @@ Run from the repository root:
 python3 spider-web/audit/pagerank_21_lane.py
 ```
 
-The script includes the full node roster, source blob manifest, reciprocal comment IDs, evidence map, deduplication, PageRank iteration, edge list and integrity assertions. It asserts 21 nodes, 73 unique edges, 68 duplicated source-target evidence pairs, 105 repeated references, 50 iterations at the recorded tolerance, and a normalized PageRank sum.
+The script includes the full node roster, source blob manifest, reciprocal comment IDs, evidence map, deduplication, PageRank iteration, edge list and integrity assertions. It asserts 21 nodes, 73 unique edges, 68 duplicated source-target evidence pairs, 105 repeated references, 50 iterations at the recorded tolerance, and a normalized PageRank sum. The new [pagerank-audit.yml](../../.github/workflows/pagerank-audit.yml) runs the script automatically on this PR when audit artifacts change.
 
 **Result:** H-CORE / Loop Boss is rank 1 with PageRank **0.27303457**.
