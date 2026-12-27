@@ -59,6 +59,32 @@ jobs:
               print("job_title=" + row["title"].replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D"))
           PY
 
+      - name: Block an already-open PR for this queue item
+        if: steps.queue.outputs.no_work != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          JOB_ID: ${{ steps.queue.outputs.job_id }}
+        run: |
+          set -euo pipefail
+          [[ "$JOB_ID" =~ ^[0-9]{3}$ ]]
+          matches="$(gh pr list --repo "$GH_REPO" --state open --limit 1000 --json number,url,title,body |
+            jq --arg id "$JOB_ID" '[.[] | select(
+              ((.title // "") | startswith("[LOOP BOSS] " + $id + " —")) or
+              ((.body // "") | contains("Queue item: " + $id + " —"))
+            )]')"
+          count="$(jq 'length' <<< "$matches")"
+          if (( count > 0 )); then
+            {
+              echo "## DUPLICATE BLOCKED"
+              echo "Queue item $JOB_ID already has an open LOOP BOSS PR. No new branch, commit or PR was created."
+              jq -r '.[] | "- Existing PR #\(.number): \(.url)"' <<< "$matches"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "BLOCKED: open PR already exists for queue item $JOB_ID."
+            exit 1
+          fi
+          echo "No open PR found for queue item $JOB_ID."
+
       - name: Report NO WORK and exit
         if: steps.queue.outputs.no_work == 'true'
         run: |
