@@ -186,3 +186,16 @@
 - **Still NOT VERIFIED:** environment reviewer/bypass settings. No workflow dispatch, live promotion, new PR, merge, deployment, settings/secret change or default-branch write.
 - **Owner decision:** PENDING. Both PRs remain OPEN / DRAFT / UNMERGED; Master Promotion remains NOT CLEARED.
 - **Evidence:** [Mother remediation ledger](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+
+
+## LOOP 015 — Owner PR authority and staged merge delegation (2026-12-27)
+
+- **Date:** 2026-12-27
+- **Title:** Owner directive — permanent Mother #682 lock and staged Diamond King merge delegation
+- **PR:** [Policy PR #762](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/762) · [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) · [Golden Child #761](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/761)
+- **Status:** OPEN / READY FOR REVIEW / NOT MERGED. Owner must personally merge #762, then provide a separate explicit written activation message before DIAMOND KING may merge eligible non-Mother PRs.
+- **Files changed in #762:** `docs/governance/OWNER-CONTROLLED-DRAFT-PR-GROWTH-AND-SEQUENTIAL-MERGE-GATE.md`; `governance/docs/OWNER-MEMORY-AND-GITHUB-RULES.md`.
+- **Checks:** Exact-head checks for #762 are NOT YET VERIFIED at Appendix update time. No check is claimed PASS.
+- **Owner decision:** PENDING — human Owner review and personal merge of #762 required. AI merge authority is NOT ACTIVE until the separate post-merge written activation message is received and verified.
+- **Screenshot evidence:** NONE.
+- **Safety:** Mother #682 remains OPEN / DRAFT / UNMERGED. This policy does not bypass GitHub platform gates and authorizes no deployment, release, production activation, settings change, or secrets change.
