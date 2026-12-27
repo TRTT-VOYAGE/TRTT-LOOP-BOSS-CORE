@@ -2,8 +2,8 @@
 
 **Owner:** ABU TAHER  
 **Control repository:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`  
-**Last updated:** 2026-12-27 — Bridge Staircase v1.0 Phase A–F checkpoint
-**Checkpoint status:** PARTIAL PASS — CORE, Discovery, CRM and Publishing staircase checks PASS; TheRules RECOVERY; Presentation BLOCKED by unresolved licence preflight
+**Last updated:** 2026-12-27 — Loop 016 Bridge Staircase Control & Return checkpoint
+**Checkpoint status:** PARTIAL PASS — Governance, CRM and Publishing documentation checks PASS; CORE ACTIVE pending exact-head checks; Discovery and Presentation BLOCKED by explicit policy/licence gates.
 
 ## 1. Authority and non-negotiable boundaries
 
@@ -243,3 +243,45 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 3. If the check fails, diagnose and repair only this audit code/report, then re-test.
 4. Post exact PR, SHA, workflow result, source evidence and final rank accounting to Mother #682.
 5. Read back Mother status and this checkpoint; stop without merging. Owner alone merges.
+
+
+## 10. Current Loop — BRIDGE STAIRCASE Control & Return Update (LOOP 016)
+
+**Date:** 2026-12-27  
+**Owner authorization:** Phase A through Phase F and the Owner-supplied Control & Return Loop.  
+**Permanent Mother:** [#682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) — OPEN / DRAFT / UNMERGED.  
+**CORE Child:** new Draft Child PR from `feat/bridge-staircase-return-loop-core-20261227`, direct Parent #682; exact PR number/head recorded in the PR and Mother accounting after creation.  
+**Previous CORE Child:** #780 CLOSED / MERGED by Owner at `3480e73c02bbc0df913417f6ae2a396e4c7f0ecf`; historical only.  
+**Golden Child Appendix:** `spider-web/golden-child/APPENDIX-LOOP-RULE.md` is now on main after Owner-merged #761; this loop appends its new record in the CORE Child branch.
+
+### Six-Hub Health Monitor — live read-back
+
+| Hub | Historical Bridge | Current Child PR | Health State | Evidence / next action |
+|---|---|---|---|---|
+| CORE | #773 MERGED | New Child, Parent #682 | ACTIVE | New exact-head validation pending; current branch `feat/bridge-staircase-return-loop-core-20261227`. |
+| Governance / TheRules | #281 MERGED | [#282](https://github.com/TRTT-VOYAGE/TheRules/pull/282) | PASS | Head `4f52cb50b6a6fa209a80ef610de5d8332d343bea`; Repository Quality run [#52184839966](https://github.com/TRTT-VOYAGE/TheRules/actions/runs/52184839966) SUCCESS; exact branch file read-back completed. |
+| Discovery | #724 MERGED | None — not opened | BLOCKED | TheRules #239 [authorization](https://github.com/TRTT-VOYAGE/TheRules/pull/239) says no tests are authorized. Discovery workflows run tests automatically on PR opened. No task-specific exception found; no PR, branch write or workflow dispatch. |
+| CRM | #78 MERGED | [#80](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/80) | PASS | Head `60c3adca29bc244a42c74a9eb6a20c0edd55df79`; ClientFlow CRM Test Suite run [#52184977020](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/actions/runs/52184977020) SUCCESS; one-file diff and exact read-back. No customer data accessed. |
+| Publishing | #266 MERGED | [#267](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/267) | PASS | Head `7bca8236bf65e1c40ad3a6aecba3e3f6054ba586`; runs [#52184846892](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/actions/runs/52184846892), [#52184846897](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/actions/runs/52184846897), [#52184846927](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/actions/runs/52184846927), [#52184846935](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/actions/runs/52184847013) and [#52184847013](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/actions/runs/52184847013) SUCCESS. V106 Owner-only check [#52184846971](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/actions/runs/52184846971) SKIPPED, not PASS. PR build only; deployment job is excluded on pull_request. |
+| Presentation | #27 MERGED | None — not opened | BLOCKED | LICENSE, LICENSE.md, LICENSE.txt and COPYING absent on inspected main; local AGENTS.md says missing/unclear licence means BLOCKED and no changes. |
+
+### Branch and PR reconciliation
+
+- All six historical Bridge PRs are CLOSED / MERGED by Owner: CORE #773, TheRules #281, Discovery #724, CRM #78, Publishing #266 and Presentation #27.
+- CORE #780 is also CLOSED / MERGED by Owner. The new CORE Child is directly parented to Mother #682.
+- TheRules #282 and Publishing #267 use the historical branch name recreated from current main because the old refs no longer existed.
+- CRM's preserved historical branch was stale/diverged and would include four already-merged documentation files in its PR diff. No merge was attempted. Noisy PR #79 was closed with a supersession comment; clean one-file replacement PR #80 was opened from current main.
+- Discovery's old branch and Presentation's old branch were left untouched due their independent hard blockers.
+
+### Phase and validation record
+
+- **Phase A — Audit:** PASS for repository/PR status, branch refs, local instructions and licence preflight.
+- **Phase B — Design:** PASS; Owner diagram and Phase A–F mapping added to the Hub staircase docs.
+- **Phase C — Implementation:** PARTIAL; four Child PRs opened (CORE pending creation, TheRules #282, CRM #80, Publishing #267); Discovery and Presentation not modified due blockers.
+- **Phase D — Validation:** TheRules #282: 1 exact-head workflow SUCCESS; CRM #80: 1 exact-head workflow SUCCESS; Publishing #267: 5 SUCCESS and 1 SKIPPED; CORE pending. No SKIPPED result is counted as PASS.
+- **Phase E — Recovery:** CRM stale-branch diff corrected by using a clean branch; old PR #79 closed as superseded. No failed test was relabelled PASS.
+- **Phase F — Return:** this checkpoint and Appendix are included in the CORE Child PR; Mother #682 comment is posted after final exact-head validation.
+
+### Safety boundary
+
+All new Child PRs remain DRAFT / OPEN / UNMERGED. Mother #682 remains OPEN / DRAFT / UNMERGED. No PR was merged by the assistant; no deployment, publication, workflow dispatch, secret/settings change, branch-protection change or runtime activation occurred. Navigation references do not prove technical integration or ONBOARDED status.
