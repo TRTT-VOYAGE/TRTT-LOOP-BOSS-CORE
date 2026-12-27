@@ -242,9 +242,9 @@
 
 - **Date:** 2026-12-28
 - **Title:** Add Owner-supplied LOOP-BODY.md with exact 14-step diagram and one-line explanations.
-- **PR:** Pending creation; Parent Mother #682.
-- **Status:** ACTIVE — exact diagram/file/link/count verification pending.
+- **PR:** [CORE Child #784](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/784) — OPEN / READY FOR REVIEW / UNMERGED; direct Parent Mother #682.
+- **Status:** ACTIVE — file existence, exact diagram, 14-step count and reciprocal file links verified; exact-head workflow checks pending.
 - **Files changed:** `LOOP-BODY.md` (new); `LOOP-STATE.md`; this Appendix.
-- **Checks and actual outcomes:** File creation API returned commit `6a2429e36e914daabc964c4b4efb7419b98ddb71`; read-back, bidirectional links, exact diagram comparison and 14-step count not yet run at this checkpoint.
+- **Checks and actual outcomes:** File creation commit `6a2429e36e914daabc964c4b4efb7419b98ddb71`; exact diagram comparison = MATCH; sequential step labels = 14/14; LOOP-BODY.md → LOOP-STATE.md and LOOP-STATE.md → LOOP-BODY.md = both present. Final exact-head workflow results pending.
 - **Owner decision:** No merge. Mother #682 remains OPEN / DRAFT / UNMERGED.
 - **Screenshot evidence:** NONE.
