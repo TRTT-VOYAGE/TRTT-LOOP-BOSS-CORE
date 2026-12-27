@@ -104,7 +104,7 @@ The operating design contains **21 role lanes = 6 Hubs + 15 Teams**. Five Team l
 
 The organization-wide 21-OPEN-PR snapshot is a separate count: it includes the 16 Bridge PRs plus five additional CORE PRs (#682, #772, #774, #775, #777).
 
-**Map validation:** the first field-check attempt had one assertion mismatch because the checker expected different wording for the NOT VERIFIED sentence; this was a checker expectation issue, not a file-content defect. The corrected exact-branch read-back check passed **8/8** required map assertions. No source correction was needed.
+**Map validation:** the first field-check attempt had an assertion wording mismatch. A subsequent read-back also exposed a literal escaped-newline formatting defect in this section. Both issues were corrected; the final exact-branch read-back passed all **10/10** required assertions, including the Markdown line-break check.
 
 ## 5. Known task-pool and promotion discrepancies / blockers
 
@@ -126,6 +126,6 @@ The organization-wide 21-OPEN-PR snapshot is a separate count: it includes the 1
 
 | Loop | Task | Stage | PASS | FAIL | Last work | Next |
 |---|---|---|---|---|---|---|
-| First / bootstrap | LOOP-STATE-BOOTSTRAP + 21-lane map reconciliation | PASS | Plan, Arrange, Implement, exact-branch read-back, 14/14 required fields, 21/21 lane-to-PR mappings, corrected 8/8 map assertions | One checker wording mismatch and one escaped-newline formatting defect; both corrected and re-tested PASS | 2026-12-27 20:50 CET — created checkpoint and reconciled 6 Hubs + 15 Teams to 16 unique repositories/Bridge PRs | Record final lane-map evidence in Mother #682; then select next eligible lane and run its First-Step Gate |
+| First / bootstrap | LOOP-STATE-BOOTSTRAP + 21-lane map reconciliation | PASS | Plan, Arrange, Implement, exact-branch read-back, 14/14 required fields, 21/21 lane-to-PR mappings, corrected 10/10 map assertions | One checker wording mismatch and one escaped-newline formatting defect; both corrected and re-tested PASS | 2026-12-27 20:50 CET — created checkpoint and reconciled 6 Hubs + 15 Teams to 16 unique repositories/Bridge PRs | Record final lane-map evidence in Mother #682; then select next eligible lane and run its First-Step Gate |
 
 **Update rule:** replace the current-state sections only with freshly verified evidence; preserve prior Loop rows as history. Never convert NOT TESTED / NOT VERIFIED / BLOCKED into PASS without a named check and read-back proof.
