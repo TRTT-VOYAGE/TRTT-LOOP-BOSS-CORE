@@ -393,3 +393,18 @@
 - [TRTT-LOOP-BOSS-CORE#708](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/708) is the PR that carries this inventory and is not one of its 345 source entries.
 
 HUMAN LEADS. AI ASSISTS. GITHUB PROVES. NO CHEATING.
+
+
+---
+
+## Consolidated Spider Web Loop operating rulebook
+
+The four related Draft PRs are consolidated into one navigable operating contract in this PR:
+
+- [Spider Web Loop — Consolidated Operating Rulebook](SPIDER-WEB-LOOP-OPERATING-RULEBOOK.md)
+- [JAL-Bridge architecture source — PR #713](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/713)
+- [JAL-Bridge governance and recovery source — PR #712](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/712)
+- [Factory Supply Lane source — PR #711](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/711)
+- [Persistent Loop Checkpoint source — PR #710](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/710)
+
+**Important:** this is a Draft consolidation in #708. It does not merge or close #710–#713, does not make their content permanent on `main`, and does not prove live cross-repository automation. #713 is the canonical CORE architecture location; #712 remains its governance/recovery provenance source. Every source PR remains independently reviewable until the Owner decides otherwise.
