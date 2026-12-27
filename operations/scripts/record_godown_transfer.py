@@ -29,7 +29,10 @@ def record_transfer(manifest:dict[str,Any],resource_id:str,transfer_commit:str,r
     files=candidate.get("files",[])
     if not files:
         raise ReceiptError("transfer receipt requires the approved file allowlist")
-    root=root.resolve(strict=True)
+    try:
+        root=root.resolve(strict=True)
+    except OSError as exc:
+        raise ReceiptError(f"transfer root does not exist or is inaccessible: {root}") from exc
     paths=[]
     sha256_by_path={}
     for item in files:
