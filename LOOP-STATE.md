@@ -2,6 +2,10 @@
 
 **Owner:** ABU TAHER  
 **Control repository:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`  
+**Last updated:** 2026-12-28 — Independent Hub, Recovery Gate and Phase Reporting additions in Child PR #785
+**Checkpoint status:** PARTIAL PASS — CORE ACTIVE; Governance, Discovery, CRM and Publishing PASS on recorded exact-head evidence; Presentation BLOCKED by unresolved licence/provenance preflight. Current Phase for all six Hubs is UNKNOWN because no phase-transition evidence was found.
+
+**Architecture map:** [ARCHITECTURE.md](ARCHITECTURE.md) — six-Hub topology, Independent Hub Execution, Recovery Gate, per-Phase Reporting, six-Hub Phase/Health snapshot and Spider Web return path; prepared in Child PR [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785), Parent Mother #682.
 **Last updated:** 2026-12-27 — after DKLP-0030 exact-head test read-back  
 **Checkpoint status:** PASS — Loop 3 blocker and Loop 4 DKLP-0030 results reconciled; Mother accounting pending
 **Last updated:** 2026-12-27 — Bridge Staircase v1.0 Phase A–F checkpoint
@@ -289,6 +293,59 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 - **Files in this update:** `LOOP-BODY.md`, `LOOP-STATE.md`, `spider-web/golden-child/APPENDIX-LOOP-RULE.md`.
 - **Validation:** New exact-head checks and final read-back are pending until the commits below are complete. Prior head results do not validate this update.
 - **Owner decision:** Requested placement authorized. No merge, Mother state change, deployment, release, publication, workflow dispatch or runtime activation.
+## Current Loop — SIX-HUB ARCHITECTURE MAP (2026-12-28)
+
+- **Task:** Create the one-page system map in `ARCHITECTURE.md`.
+- **Child PR:** [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785) — OPEN / DRAFT / UNMERGED; direct Parent Mother #682.
+- **Branch:** `feat/six-hub-architecture-map-parent-682-20261228`.
+- **Architecture file commit:** `9b877235fd41ed8aaf15953f3b89cb7bf28b4373`.
+- **Required map sections:** Main Architecture diagram; six canonical Hub names and Bridge PR numbers; Phase A–F definitions; one evidence-backed Health State per Hub; Spider Web diagram; OWNER-LAW / LOOP-STATE / LOOP-BODY links; exact Owner closing principle.
+- **Hub Bridge PR lifecycle read-back:** CORE #773, Governance #281, Discovery #724, CRM #78, Publishing #266 and Presentation #27 are all CLOSED / MERGED. PR lifecycle does not replace Health State evidence.
+- **Health State snapshot:** CORE ACTIVE; Governance PASS; Discovery PASS; CRM PASS; Publishing PASS; Presentation BLOCKED pending licence/provenance clearance. Each state is tied to exact-head evidence in ARCHITECTURE.md. Presentation's successful package workflow does not clear the separate licence blocker.
+- **Phase F:** Owner Review only; not merge. Merge is Owner-only. Mother #682 remains OPEN / DRAFT / UNMERGED.
+- **Validation:** Structural read-back PASS: all 7 requested content groups present; six Hub/PR pairs 6/6; Phase A–F meanings 6/6; six unique Health State rows; required references resolve; both diagrams and exact closing principle present. Latest exact-head CI: 3 SUCCESS, 2 SKIPPED (not PASS), 2 IN_PROGRESS at first final-head read; no failure observed. CI completion remains pending.
+- **Files:** `ARCHITECTURE.md` (new), `LOOP-STATE.md` (updated), `spider-web/golden-child/APPENDIX-LOOP-RULE.md` (updated).
+- **Owner decision:** Requested architecture map authorized. No merge, default-branch write, deployment, release, publication, workflow dispatch or runtime activation.
+
+
+## Current Loop — INDEPENDENT HUB / RECOVERY / REPORTING CONTRACT (2026-12-28)
+
+- **Loop number:** 019.
+- **Task:** Extend CORE `ARCHITECTURE.md` with Independent Hub Execution, the Recovery Gate, and mandatory reporting after every Phase.
+- **Child PR:** [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785) — OPEN / DRAFT / UNMERGED; direct Parent Mother #682.
+- **Branch:** `feat/six-hub-architecture-map-parent-682-20261228`.
+- **Architecture commit:** `fe5eb132e51b5293384c4b20b7b54a3b5cee3d17`.
+- **Mother evidence:** [LOOP 019 structural record #8133116737](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8133116737); [corrected exact-head workflow tally #8133118227](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8133118227).
+- **Initial exact-head workflow snapshot:** 4 IN_PROGRESS, 1 PENDING, 1 QUEUED, 1 SKIPPED, 0 SUCCESS, 0 FAILURE. Pending/in-progress/queued/skipped are not PASS. A later exact-head run is required after final ledger updates.
+- **Completed exact-head workflow result on `e1a053ad51a9eb19a6f6f8a41222f643d30c7a1e`:** 5 SUCCESS, 2 SKIPPED, 0 FAILURE, 0 pending. SKIPPED checks are not PASS. This result is tied to that exact head; later ledger-only commits require their own exact-head read-back.
+- **Files updated in this loop:** `ARCHITECTURE.md`, `LOOP-STATE.md`, `spider-web/golden-child/APPENDIX-LOOP-RULE.md`.
+- **Independent Hub diagram checks:** six Hub lanes represented; JOIN GATE present; both outcomes present — all PASS after exact-file read-back.
+- **Recovery Gate checks:** VERIFIED / FAILED branches present; three-failure stop limit present; Mother #682 + LOOP-STATE update present — all PASS after exact-file read-back.
+- **Reporting checks:** Phase execution → Six Hub Health → Evidence Collection → dual ledger updates → Owner Report diagram present; 11 template fields preserved; both Owner-decision branches present — PASS after exact-file read-back.
+- **Current Hub Phase:** CORE UNKNOWN; Governance UNKNOWN; Discovery UNKNOWN; CRM UNKNOWN; Publishing UNKNOWN; Presentation UNKNOWN. No phase-transition evidence was found; no phase was inferred.
+- **Current Hub Health:** CORE ACTIVE; Governance PASS; Discovery PASS; CRM PASS; Publishing PASS; Presentation BLOCKED. Evidence is recorded in `ARCHITECTURE.md`; Presentation remains blocked by licence/provenance preflight despite a successful package-validation workflow.
+- **Recovery state:** No Hub is evidenced as currently in RECOVERY. Presentation is BLOCKED, not RECOVERY. No recovery attempt was started in this documentation task.
+- **Policy conflict:** This Owner-directed Architecture rule says one BLOCKED Hub pauses new work across the other Hubs. Existing `OWNER-LAW.md` §4 permits independent eligible work to continue. No Owner-Law edit was made; this stricter Architecture rule is recorded as this workflow's current instruction and the conflict is disclosed for governance reconciliation.
+- **Merge / activation:** No merge, default-branch write, deployment, release, publication, workflow dispatch or runtime activation. Mother #682 remains OPEN / DRAFT / UNMERGED.
+- **Next action:** Do not start new Hub work while Presentation is BLOCKED under the new Join Gate rule. Report the licence/provenance blocker and await Owner direction or approved Recovery scope.
+
+
+## Current Loop — 21-LANE / SIX-HUB / FIFTEEN-TEAM READINESS AUDIT (2026-12-28)
+
+- **Loop:** 020.
+- **Scope:** 21 role lanes = 6 Hubs + 15 Teams; 16 unique repositories / Bridge PRs.
+- **Source:** [21-Lane PageRank Audit](spider-web/audit/PAGERANK-21-LANE-20261227.md); latest exact-head audit workflow on Child #785: [run #52187851998](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52187851998) SUCCESS.
+- **Reconciliation:** 21/21 role lanes mapped; five Hub/Team pairs co-located; 16/16 unique Bridge PRs CLOSED / MERGED.
+- **Exact Bridge-head workflows:** 27 total — 25 SUCCESS, 2 SKIPPED, 0 FAILURE, 0 pending. SKIPPED is not PASS.
+- **Six-Hub Health:** CORE ACTIVE; Governance PASS; Discovery PASS; CRM PASS; Publishing PASS; Presentation BLOCKED by unresolved licence/provenance preflight.
+- **Six-Hub Phase:** all six UNKNOWN; no current phase-transition evidence.
+- **15 Team operational Health:** T01–T15 UNKNOWN / NOT VERIFIED. Their merged Bridge records and smoke/validation workflows prove documentation/registration only, not live service, agent, API, shared data, event or end-to-end operation.
+- **Join Gate:** BLOCKED / NOT CLEARED. Whole 21-Lane system is NOT READY.
+- **Presentation evidence:** root LICENSE, LICENSE.md, LICENSE.txt and COPYING each returned 404; README labels the Spider Web relationship public navigation/discovery and technical dependency=false. Package validation success does not clear rights/provenance.
+- **Governance conflict:** OWNER-LAW.md §4 allows independent eligible work to continue; Architecture §7 pauses new Hub work when one Hub is BLOCKED. Conflict remains recorded and unresolved; no Owner Law edit.
+- **Child PR:** [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785), Parent Mother #682, OPEN / DRAFT / UNMERGED. [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) remains OPEN / DRAFT / UNMERGED.
+- **Safety:** No new PR, merge, default-branch write, workflow dispatch, deployment, release, publication, settings change or runtime activation.
+- **Next:** Keep new Hub work paused under the current Architecture Join Gate rule; resolve Presentation licence/provenance and governance conflict, then gather real Team operational evidence before READY can be considered.
 ## ঢেউ ১.৫ — Rating Gate / Recovery Stop (2026-12-28)
 
 **Owner request:** Rate the 106 non-fork repositories across the specified 100-point rubric; record category totals and Top 10 only after the Wave 1 source evidence is reconciled. This checkpoint records a stop, not a rating result.
