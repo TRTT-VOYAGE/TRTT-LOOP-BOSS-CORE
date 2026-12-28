@@ -228,6 +228,8 @@ A PR opening is not onboarding. A merge is not deployment. A graph edge is not r
 
 ## 12. Canonical navigation
 
+- [Compound Bridge, Road, Staircase, Spider Web & LOOP](COMPOUND-BRIDGE-ROAD-STAIR-SPIDER-LOOP.md) — integrated six-layer operating flow.
+
 - [Mother PR #682 — permanent control ledger](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682)
 - [Mother operating playbook](../spider-web/OPERATING-PLAYBOOK.md)
 - [Master Spider Web + GUP blueprint](../loop-boss/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md)
