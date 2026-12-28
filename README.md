@@ -27,6 +27,22 @@
 </div>
 
 
+## The Heart Behind TRTT Voyage
+
+<div align="center">
+
+![The heart of Abu Taher belongs to his family](assets/brand/owner-story/the-heart-of-abu-taher-belongs-to-his-family-trttvoyage.jpeg)
+
+**THE HEART OF ABU TAHER ❤️🔥🦅👑💎🤖🦅🔥**  
+438 repositories. 6 Hubs. 15 Teams. One Mother #682.  
+But this is why.  
+This heart belongs to Abu Taher.  
+And Abu Taher belongs to them.
+
+<sub>Portfolio figures are the Owner's stated framing, not a live-verified repository count. The image is shared with the Owner's authorization.</sub>
+
+</div>
+
 ## 🕸️ TRTT-VOYAGE — Spider Web Loop Master Map
 
 <div align="center">
@@ -42,6 +58,55 @@
 [Open the full-size Spider Web Loop SVG](docs/spider-web-loop.svg) · [Read the design and governance notes](docs/spider-web-loop.md)
 
 </div>
+
+## 🧭 Master Compound Spider-Web Blueprint — Three Views
+
+The visual architecture is maintained in one reviewable blueprint with three independently readable views:
+
+1. **BLUEPRINT — Native TRTT network:** the 104-repository target pool, six Native Hubs, fifteen Team lanes, and meaningful Parent → Child → Grandchild PR routing.
+2. **BRIDGE — separate Fork Registry network:** the 332-candidate Fork camp, provenance and licence gates, and batches of no more than 20 distinct fork records per Child PR.
+3. **COMBINED — Native + Fork Spider Web:** both networks return evidence to the one permanent Mother **#682**, while their repository identities, membership and merge authority remain separate.
+
+### Native PR routing — PNG-ready panels
+
+The expanded Native routing map is split into three large panels for legible PNG export:
+
+- **Panel A — Six-Hub overview:** Mother #682 → Native target pool → six Hubs → Team-lane groups → evidence return.
+- **Panel B — Team-lane directory:** T01–T15 grouped under their recorded Hub lanes. The Presentation Hub is reserved in the portfolio map but has no Team lane assigned in the recorded roster.
+- **Panel C — Native PR lifecycle:** bounded task → Parent/Child PR → exact-head checks → security and rights gates → **Owner-only Native/CRM merge** → merge read-back → Mother #682.
+
+**Open the complete [Master Compounding Spider-Web Structure](docs/MASTER-COMPOUNDING-SPIDER-WEB-STRUCTURE.md)** for all three Mermaid views, the expanded Native routing panels, the Fork Bridge map, PR staircase, evidence-return rules and PNG export guidance.
+
+### PNG drop locations — owner artwork pending
+
+No image URL or missing-image embed is fabricated. After you upload each PNG to the exact path below, I will replace the corresponding text slot with a verified relative image embed and alt text.
+
+| Visual | Exact PNG path | Intended placement |
+|---|---|---|
+| Master BLUEPRINT overview | `docs/visuals/master-blueprint.png` | CORE README — above the Native routing panel |
+| Native PR routing (Panels A–C combined) | `docs/visuals/native-pr-routing.png` | CORE README — beside the routing explanation |
+| Fork BRIDGE overview | `docs/visuals/fork-bridge.png` | CORE README — beside the Bridge view |
+| COMBINED Native + Fork map | `docs/visuals/combined-spider-web.png` | CORE README — after the three-view overview |
+
+### Six-Hub README artwork register
+
+Each Hub gets one dedicated visual slot in its own README. Use the same filename in each repository so placement stays predictable.
+
+| Hub | Repository | PNG path in that repository | Recorded Team lanes |
+|---|---|---|---|
+| CORE | [TRTT-LOOP-BOSS-CORE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE) | `assets/brand/spider-web-hub-map.png` | T13 Agent Engine · T14 Central Scheduler / CORE · T15 GitHub Insights |
+| Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | `assets/brand/spider-web-hub-map.png` | T05 TheRules · T06 Framework · T09 Governance Memory Vault · T10 Zero Trust |
+| Discovery | [TRTT-LOOP-BOSS-DISCOVERY](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY) | `assets/brand/spider-web-hub-map.png` | T01 Discovery · T02 Graph Engine · T03 Project Directory · T04 AI Team Platform |
+| CRM | [TRTT-LOOP-BOSS-CRM](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM) | `assets/brand/spider-web-hub-map.png` | T11 CRM · T12 Utility Hub |
+| Publishing | [TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | `assets/brand/spider-web-hub-map.png` | T07 Publishing · T08 Workflow Engine |
+| Presentation | [TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | `assets/brand/spider-web-hub-map.png` | No Team lane assigned in the recorded 15-lane roster; placement is reserved, not an assignment |
+
+**Presentation Hub status:** README change is reserved but not opened because the current LOOP-STATE checkpoint records its licence/provenance preflight as BLOCKED, and the repository's root instructions are inconsistent with its repository identity. Resolve that preflight before writing there.
+
+> **Truth boundary:** this is a PNG placement plan and navigation map, not proof that all repositories are currently verified, assigned, integrated or live. The 104 and 332 counts are dated target/candidate baselines. Mother #682 remains OPEN / DRAFT / UNMERGED. Native Hub and CRM merges are Owner-only; Fork Bridge delegation is governed separately by its law.
+
+
+---
 
 # A LESSON FOR EVERYONE WHO TREATS AI LIKE AN EMPLOYEE
 

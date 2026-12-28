@@ -974,3 +974,56 @@ This Child PR changes **only LOOP-STATE.md**. Direct Parent: Mother PR #682. Mot
 - **Owner-এর সিদ্ধান্ত লাগবো কিনা:** হ্যাঁ — review Child PR #787 and decide whether to authorize Wave 2.
 
 **Safety:** No repository was deleted, archived, renamed or edited. No other CORE file changed. No merge, workflow dispatch, deployment, release, publication, settings change or runtime activation. Wave 2 NOT STARTED.
+
+## Three-view Master Blueprint checkpoint — 2026-12-28
+
+- **Owner request:** present the Native Blueprint, Fork Bridge, and combined Spider Web as three separate views in one Master Blueprint.
+- **Artifact:** [Master Compounding Spider-Web Structure](docs/MASTER-COMPOUNDING-SPIDER-WEB-STRUCTURE.md), prepared in [Child PR #793](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/793), Parent Mother #682.
+- **Three views added:** (1) BLUEPRINT — 104 Native repository target pool, six Hubs, fifteen Team lanes; (2) BRIDGE — separate 332 Fork-candidate camp, maximum 20 distinct forks per Child PR, provenance/licence gate; (3) COMBINED — both paths return evidence to the one permanent Mother #682 while Native and Fork identities remain separate.
+- **Read-back:** three named views present; nine Mermaid blocks total; no Mother v3 #703 references; Native Hubs and CRM merge authority remains Owner-only; delegated merge authority is limited to eligible non-Mother Child PRs inside the Fork Bridge.
+- **Exact-head commit at this checkpoint:** `8e44a20bf1056b312f67cefd5d525779e91e6d49` (blueprint file). The subsequent LOOP-STATE checkpoint edit will advance the PR head and requires fresh exact-head checks.
+- **Validation at blueprint head:** Documentation Build SUCCESS; Loop Lineage SUCCESS; Independent Code Review Gate SUCCESS; Mobile Triage Report SUCCESS; Draft-only verifier SKIPPED; Owner-gated merger scenario SKIPPED. Skipped workflows are not counted as PASS.
+- **PR status:** #793 OPEN / DRAFT / UNMERGED; exact-head checks for any later head must be re-read. Native CORE is Owner-only for merge.
+- **Mother:** #682 remains OPEN / DRAFT / UNMERGED. No merge, close, deployment, release, or runtime activation occurred.
+
+
+## 2026-12-28 — Master Blueprint and Six-Hub PNG Placement Preparation
+
+**Task:** Prepare stable README locations for Owner-created PNG artwork covering the Master BLUEPRINT / BRIDGE / COMBINED views and each of the six Hubs. This is documentation/placement work only; no image files have been supplied or embedded yet.
+
+### CORE control record
+- Repository: `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`
+- Parent / visual blueprint PR: [#793](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/793) — OPEN / DRAFT / UNMERGED.
+- Current README and LOOP-STATE changes are on branch `docs/master-compounding-spider-web-blueprint-20261228`; exact head will be re-read after this checkpoint commit.
+- Four future master PNG paths are reserved in README: `docs/visuals/master-blueprint.png`, `docs/visuals/native-pr-routing.png`, `docs/visuals/fork-bridge.png`, `docs/visuals/combined-spider-web.png`.
+- CORE README also records the six Hub repositories, their recorded Team lanes and each Hub's future `assets/brand/spider-web-hub-map.png` path.
+
+### Hub README Child PRs
+| Hub | Repository / PR | Head SHA | Exact-head evidence at checkpoint |
+|---|---|---|---|
+| Governance | [TheRules #287](https://github.com/TRTT-VOYAGE/TheRules/pull/287) | `98e14380ed7a6ddbc265ebb32e00eabbad3b3d26` | Repository Quality PENDING; Next.js Hero QA IN_PROGRESS. Earlier head had trailing-whitespace failure; corrected on current head. |
+| Discovery | [Discovery #725](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/pull/725) | `5fdcf6b80f3f4ba5d5ecc740b41ffebee2192721` | Master Trigger Partitioner SUCCESS. Earlier head failed the Promotion PR body contract; required sections added. Other exact-head quality checks NOT VERIFIED. |
+| CRM | [CRM #81](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/81) | `1b777c826fb67e4fa3efd6325c48d62a8258185a` | ClientFlow CRM Test Suite SUCCESS. |
+| Publishing | [Publishing #269](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/269) | `43bbb07facacac4634ea7c780d79cd7f9f311160` | T4 Blog Wiki Validation, PR Asset & Syntax Validation, Repository CI, 24/7 Development Pipeline and Pages build/artifact workflow SUCCESS; Owner-only safe validation SKIPPED. Job read-back showed build/test and artifact upload only; no deployment step executed. |
+
+### Presentation Hub — BLOCKED / no write
+- Repository: `TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER`.
+- No README PR was opened. The prior checkpoint marks licence/provenance preflight BLOCKED; the current root `AGENTS.md` identifies a different repository, so repository instructions are inconsistent. Resolve both before writing.
+- CORE README reserves the expected future PNG path for visibility only; this does not assign a Team lane or clear the blocker.
+
+### Safety and next action
+- All PRs above remain OPEN / DRAFT / UNMERGED. Native Hub and CRM merge authority remains Owner-only. Mother #682 remains OPEN / DRAFT / UNMERGED.
+- No Blogger publication, Telegram delivery, deployment, release, branch-protection change or runtime activation was performed.
+- PNG files are NOT YET PROVIDED. When the Owner uploads each PNG to its reserved path, embed only the exact verified file and read back the rendered Markdown path.
+- Evidence/accounting comment appended to Mother #682: [comment #8156333683](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8156333683).
+
+
+## 2026-12-28 — Owner-story artwork and Founder-profile placement
+
+- Artwork inbox review: 40 JPEG/JPG assets inspected; 12 CORE candidates, 6 separate Fork Bridge candidates, and 22 held for correction/evidence. The inbox remains staging-only; held assets were not promoted.
+- Owner-authorized family-heart image is present at `assets/brand/owner-story/the-heart-of-abu-taher-belongs-to-his-family-trttvoyage.jpeg` (blob SHA `693e3290e66b129240bccf13036f307f85176ad2`). CORE root README now embeds it with the Owner-supplied caption. Owner-story destination README was corrected to reflect the actual file and embed.
+- CORE Child PR #793 remains OPEN / DRAFT / UNMERGED; this is a Native CORE repository and the Mother #682 contract keeps assistant-created Spider Web PRs Draft for Owner review.
+- The same image was copied byte-for-byte into `TRTT-VOYAGE/ABU-TAHER/assets/brand/owner-story/` (same blob SHA) and embedded in the public Founder-profile README through Child PR #63. PR #63 remains OPEN / DRAFT / UNMERGED. Its exact-head `📱 Mobile Founder Command Trigger` workflow completed SUCCESS. No review submissions or inline review threads were present at read-back.
+- The supplied count phrase “438 repositories. 6 Hubs. 15 Teams.” is retained as Owner framing, explicitly not represented as a live-verified count.
+- No family-member identities or additional private details were added. No default branch was written directly; no merge, release, deployment or external publication action occurred.
+- The inbox review's 22 held images remain held; no unsupported 1-trillion, integration, status, performance or security claims were promoted.
