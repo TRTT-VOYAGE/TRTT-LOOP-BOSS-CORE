@@ -243,3 +243,28 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 3. If the check fails, diagnose and repair only this audit code/report, then re-test.
 4. Post exact PR, SHA, workflow result, source evidence and final rank accounting to Mother #682.
 5. Read back Mother status and this checkpoint; stop without merging. Owner alone merges.
+
+
+## ঢেউ ১.৫ — Rating Gate / Recovery Stop (2026-12-28)
+
+**Owner request:** Rate the 106 non-fork repositories across the specified 100-point rubric; record category totals and Top 10 only after the Wave 1 source evidence is reconciled. This checkpoint records a stop, not a rating result.
+
+### Evidence gate
+- Mother #682 comment [#8133558473](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8133558473) was re-read before work. It explicitly records Wave 1 as **FAIL / NOT YET RECONCILED**: 438 unique search identities, but per-repository metadata incomplete and the four category counts UNKNOWN.
+- The comment states that the tested list operation returned 100 records at offset 0 and 0 at offset 100; the search index did not supply all required metadata.
+- The preceding assistant statement that 438/438 metadata records were fetched and that 106/332 category totals were confirmed is not supported by that Mother comment. Treat those claimed figures as **UNVERIFIED / UNKNOWN** until an evidence-backed Recovery update is posted to Mother.
+- No newer Wave 1 Recovery PASS evidence was located in the Mother #682 comment history during this check.
+
+### Rating result
+- Non-fork denominator 106: **UNKNOWN / NOT VERIFIED** against the cited Mother evidence.
+- Per-repository rubric scores: **NOT STARTED**.
+- Best (80–100): **UNKNOWN**; Good (50–79): **UNKNOWN**; Weak (<50): **UNKNOWN**.
+- Top 10 repository names and scores: **NOT GENERATED**.
+- Wave 1.5 verdict: **BLOCKED — Recovery Gate**. No score, zero, category or ranking is inferred from missing evidence.
+
+### Scope and safety
+- This update changes only `LOOP-STATE.md` on this Child PR branch.
+- No repository metadata/content was edited; no repository was deleted, archived or renamed; no workflow was dispatched; no merge, deployment, release or publication occurred.
+- Wave 2 remains **NOT AUTHORIZED / NOT STARTED**.
+- Next action: Owner-authorized Wave 1 Recovery must provide complete per-repository metadata evidence and reconcile the four Wave 1 categories to 438 before Wave 1.5 scoring can begin.
+- Mother #682 remains the permanent ledger and must remain OPEN / DRAFT / UNMERGED; merge is Owner-only.
