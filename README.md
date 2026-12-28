@@ -27,6 +27,22 @@
 </div>
 
 
+## The Heart Behind TRTT Voyage
+
+<div align="center">
+
+![The heart of Abu Taher belongs to his family](assets/brand/owner-story/the-heart-of-abu-taher-belongs-to-his-family-trttvoyage.jpeg)
+
+**THE HEART OF ABU TAHER ❤️🔥🦅👑💎🤖🦅🔥**  
+438 repositories. 6 Hubs. 15 Teams. One Mother #682.  
+But this is why.  
+This heart belongs to Abu Taher.  
+And Abu Taher belongs to them.
+
+<sub>Portfolio figures are the Owner's stated framing, not a live-verified repository count. The image is shared with the Owner's authorization.</sub>
+
+</div>
+
 ## 🕸️ TRTT-VOYAGE — Spider Web Loop Master Map
 
 <div align="center">
