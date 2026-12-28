@@ -43,6 +43,28 @@
 
 </div>
 
+## 🧭 Master Compound Spider-Web Blueprint — Three Views
+
+The visual architecture is maintained in one reviewable blueprint with three independently readable views:
+
+1. **BLUEPRINT — Native TRTT network:** the 104-repository target pool, six Native Hubs, fifteen Team lanes, and meaningful Parent → Child → Grandchild PR routing.
+2. **BRIDGE — separate Fork Registry network:** the 332-candidate Fork camp, provenance and licence gates, and batches of no more than 20 distinct fork records per Child PR.
+3. **COMBINED — Native + Fork Spider Web:** both networks return evidence to the one permanent Mother **#682**, while their repository identities, membership and merge authority remain separate.
+
+### Native PR routing — PNG-ready panels
+
+The expanded Native routing map is split into three large panels for legible PNG export:
+
+- **Panel A — Six-Hub overview:** Mother #682 → Native target pool → six Hubs → Team-lane groups → evidence return.
+- **Panel B — Team-lane directory:** T01–T15 grouped under their recorded Hub lanes. The Presentation Hub is shown without an assigned Team lane because none is present in the recorded roster.
+- **Panel C — Native PR lifecycle:** bounded task → Parent/Child PR → exact-head checks → security and rights gates → **Owner-only Native/CRM merge** → merge read-back → Mother #682.
+
+**Open the complete [Master Compounding Spider-Web Structure](docs/MASTER-COMPOUNDING-SPIDER-WEB-STRUCTURE.md)** for all three Mermaid views, the expanded Native routing panels, the Fork Bridge map, PR staircase, evidence-return rules and PNG export guidance.
+
+> **Truth boundary:** this is an architecture and routing blueprint. The 104 and 332 counts are dated target/candidate baselines, not proof that every repository is currently verified, assigned, integrated or live. Mother #682 remains OPEN / DRAFT / UNMERGED. Native Hub and CRM merges are Owner-only; Fork Bridge delegation is governed separately by its law.
+
+---
+
 # A LESSON FOR EVERYONE WHO TREATS AI LIKE AN EMPLOYEE
 
 ## AI is capable. Human responsibility is non-transferable.
