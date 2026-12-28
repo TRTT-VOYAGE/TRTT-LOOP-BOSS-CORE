@@ -268,3 +268,31 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 - Wave 2 remains **NOT AUTHORIZED / NOT STARTED**.
 - Next action: Owner-authorized Wave 1 Recovery must provide complete per-repository metadata evidence and reconcile the four Wave 1 categories to 438 before Wave 1.5 scoring can begin.
 - Mother #682 remains the permanent ledger and must remain OPEN / DRAFT / UNMERGED; merge is Owner-only.
+
+
+## Owner Decision — Wave 1.5 Final Saffron Selection (2026-12-28)
+
+**Owner decision:** The six highest-rated candidates are accepted as the final Saffron six. This selection records their scoring status only; it does not assign a Hub role. **Hub: NOT DECIDED — awaiting a separate Owner decision.** Do not label any of these repositories as a Hub.
+
+**Wave 1.5 scoring outcome**
+- Living non-fork repositories scored: 106/106.
+- Kismis: 28 repositories (score strictly greater than 60).
+- Final Saffron six: Owner accepted the six top-rated candidates from the recorded scoring ledger.
+- Missing scoring fields: 0.
+- Full score ledger and rubric: Mother #682 comment [#8144590573](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8144590573).
+
+| Final Saffron repository | Score |
+|---|---:|
+| `TRTT-LOOP-BOSS-DISCOVERY` | 86/100 |
+| `TRTT-LOOP-BOSS-CORE` | 85/100 |
+| `TRTT-Voyage-Publishing-Website` | 84/100 |
+| `TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-` | 83/100 |
+| `TRTT-LOOP-BOSS-CRM` | 83/100 |
+| `TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER` | 81/100 |
+
+**Scope boundary**
+- This is the final Owner-approved Saffron selection; no Hub designation is made here.
+- Wave 2 remains **NOT STARTED** and requires a later explicit Owner command.
+- This update is delivered in a new Child PR; prior Child PR #788 is not modified.
+- Parent / Mother: [TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+- Merge status is recorded separately from content/read-back status. No merge is claimed unless GitHub confirms it.
