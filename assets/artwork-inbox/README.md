@@ -25,4 +25,4 @@ For additional images, keep the same pattern: `DESTINATION__descriptive-name.png
 4. Uploading here does not itself publish, deploy, merge, or move an image to another repository.
 5. Native Hub and CRM README changes remain Owner-merge only. Mother PR #682 remains OPEN / DRAFT / UNMERGED.
 
-**Status:** This folder is ready for Owner artwork uploads. No PNG files have been supplied yet.
+**Status (2026-12-28):** 40 Owner-supplied JPEG/JPG images are now present in this branch. All 40 were visually inspected: 12 CORE candidates, 6 Fork Bridge candidates, and 22 held for correction or evidence. No image has been copied to another repository or published in a Hub README. See [ARTWORK-REVIEW.md](ARTWORK-REVIEW.md) for the file-by-file review and routing decision. This batch contains no PNG files.
