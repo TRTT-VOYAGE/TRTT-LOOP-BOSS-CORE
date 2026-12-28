@@ -7,9 +7,89 @@
 >
 > **Review status:** OWNER APPROVED WITH TWO AMENDMENTS (2026-12-28). This remains an architecture blueprint, not proof that all links are automated, all repositories are integrated, or all work is live.
 
+## THE THREE VIEWS — one architecture, three ways to inspect it
+
+Use these views in this exact order. Each is independently readable; View 3 joins the first two without merging their identities or permissions.
+
+### VIEW 1 — BLUEPRINT: Native TRTT network
+
+~~~mermaid
+flowchart TB
+    M["Permanent Mother #682<br/>OPEN · DRAFT · UNMERGED"]
+    M --> N["104 Native repository pool<br/>dated inventory baseline"]
+    N --> H["6 Native Hubs"]
+    H --> T["15 Team role lanes"]
+    T --> TASK["Distinct bounded tasks<br/>one coherent task per PR"]
+    TASK --> P["Parent PR"]
+    P --> C["Child PR"]
+    C --> G["Grandchild PR"]
+    G --> CHECK["Exact-head checks · review · security"]
+    CHECK -->|Evidence| M
+~~~
+
+**Boundary:** this is the Native network only. The 104 is a dated target-pool baseline; this diagram does not claim that every repository has a verified one-to-one Hub/Team assignment or that every lane is live.
+
+### VIEW 2 — BRIDGE: Separate Fork Registry network
+
+~~~mermaid
+flowchart TB
+    M["Permanent Mother #682<br/>execution ledger"]
+    M --> B["TRTT-OPEN-SOURCE-CONTINUATION<br/>Fork Registry Bridge"]
+    B --> CAMP["Separate Fork camp<br/>332 candidates baseline"]
+    CAMP --> RECORD["Evidence-backed fork records"]
+    RECORD --> BATCH["Batch cap<br/>maximum 20 distinct forks / Child PR"]
+    BATCH --> LICENSE{"Owner · upstream · exact licence<br/>and provenance verified?"}
+    LICENSE -->|PASS| LOCAL["TRTT-owned fork only<br/>additive care / customization"]
+    LICENSE -->|Unknown / incompatible| HOLD["NOT VERIFIED / BLOCKED<br/>no source reuse or modification"]
+    LOCAL --> CHILD["Scoped Bridge Child PR<br/>Parent: Mother #682"]
+    CHILD --> GATE["Required checks · review · scope gate"]
+    GATE -->|Eligible| MERGE["Delegated Fork Bridge merge gate"]
+    GATE -->|Not eligible| HOLD
+    MERGE --> READBACK["Merge commit + stamp read-back"]
+    READBACK --> M
+~~~
+
+**Boundary:** the 332 are Fork candidates, not 332 licence-cleared projects. Forks do not become Native repositories, Hub members, or Team members. Support-lane labels are references only.
+
+### VIEW 3 — COMBINED: Native + Fork Spider Web
+
+~~~mermaid
+flowchart TB
+    OWNER["HUMAN OWNER"]
+    M["ONE PERMANENT MOTHER #682<br/>OPEN · DRAFT · UNMERGED<br/>shared execution ledger"]
+    OWNER --> M
+
+    M --> NATIVE["NATIVE NETWORK<br/>104-repository target pool"]
+    NATIVE --> HUBS["6 Hubs"]
+    HUBS --> TEAMS["15 Team lanes"]
+    TEAMS --> NPR["Native bounded tasks<br/>Parent → Child → Grandchild PRs"]
+    NPR --> NGATE["Native exact-head checks<br/>Owner-only merge authority"]
+
+    M --> BRIDGE["FORK REGISTRY BRIDGE<br/>TRTT-OPEN-SOURCE-CONTINUATION"]
+    BRIDGE --> FORKS["SEPARATE FORK CAMP<br/>332 candidates baseline"]
+    FORKS --> FGATE["20-record batch cap<br/>provenance + licence gate"]
+    FGATE --> FPR["Fork-local Child PRs<br/>TRTT-owned fork only"]
+    FPR --> FVALID["Fork exact-head checks<br/>DIAMOND KING merge only when eligible"]
+
+    NGATE --> NEVID["Native evidence / status"]
+    FVALID --> FEVID["Bridge evidence / status"]
+    NEVID --> M
+    FEVID --> M
+
+    NATIVE -. "separate identity; no automatic membership" .- BRIDGE
+~~~
+
+**Combined-view rules**
+
+1. Mother #682 is the single permanent execution ledger for both paths; it remains OPEN / DRAFT / UNMERGED.
+2. Native and Fork remain separate camps. A line to the same ledger is governance/evidence lineage—not shared membership, code ancestry, runtime dependency, or automatic integration.
+3. Native Hubs and CRM merges are **Owner-only**. DIAMOND KING may merge eligible non-Mother Child PRs only inside the Fork Bridge, after every required platform, review, licence, privacy, security, and scope gate passes.
+4. Evidence from each path returns to Mother #682 independently. A green check or merged documentation PR does not prove deployment, release, or runtime activation.
+5. The 104 and 332 figures are dated inventory baselines, not a live claim that every repository is currently verified or eligible.
+
 ---
 
-## 1. The whole system at a glance
+## 1. Control-plane overview (supporting detail)
 
 ~~~mermaid
 flowchart TB
