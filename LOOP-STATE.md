@@ -974,3 +974,14 @@ This Child PR changes **only LOOP-STATE.md**. Direct Parent: Mother PR #682. Mot
 - **Owner-এর সিদ্ধান্ত লাগবো কিনা:** হ্যাঁ — review Child PR #787 and decide whether to authorize Wave 2.
 
 **Safety:** No repository was deleted, archived, renamed or edited. No other CORE file changed. No merge, workflow dispatch, deployment, release, publication, settings change or runtime activation. Wave 2 NOT STARTED.
+
+## Three-view Master Blueprint checkpoint — 2026-12-28
+
+- **Owner request:** present the Native Blueprint, Fork Bridge, and combined Spider Web as three separate views in one Master Blueprint.
+- **Artifact:** [Master Compounding Spider-Web Structure](docs/MASTER-COMPOUNDING-SPIDER-WEB-STRUCTURE.md), prepared in [Child PR #793](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/793), Parent Mother #682.
+- **Three views added:** (1) BLUEPRINT — 104 Native repository target pool, six Hubs, fifteen Team lanes; (2) BRIDGE — separate 332 Fork-candidate camp, maximum 20 distinct forks per Child PR, provenance/licence gate; (3) COMBINED — both paths return evidence to the one permanent Mother #682 while Native and Fork identities remain separate.
+- **Read-back:** three named views present; nine Mermaid blocks total; no Mother v3 #703 references; Native Hubs and CRM merge authority remains Owner-only; delegated merge authority is limited to eligible non-Mother Child PRs inside the Fork Bridge.
+- **Exact-head commit at this checkpoint:** `8e44a20bf1056b312f67cefd5d525779e91e6d49` (blueprint file). The subsequent LOOP-STATE checkpoint edit will advance the PR head and requires fresh exact-head checks.
+- **Validation at blueprint head:** Documentation Build SUCCESS; Loop Lineage SUCCESS; Independent Code Review Gate SUCCESS; Mobile Triage Report SUCCESS; Draft-only verifier SKIPPED; Owner-gated merger scenario SKIPPED. Skipped workflows are not counted as PASS.
+- **PR status:** #793 OPEN / DRAFT / UNMERGED; exact-head checks for any later head must be re-read. Native CORE is Owner-only for merge.
+- **Mother:** #682 remains OPEN / DRAFT / UNMERGED. No merge, close, deployment, release, or runtime activation occurred.
