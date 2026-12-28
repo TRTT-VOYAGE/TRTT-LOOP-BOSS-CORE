@@ -2,6 +2,7 @@
 
 **Owner:** ABU TAHER  
 **Control repository:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`  
+**Last updated:** 2026-12-28 — Wave 1 final 438-repository reconciliation; Bridge Staircase v1.0 Phase A–F checkpoint retained
 **Last updated:** 2026-12-27 — Loop 016 Bridge Staircase Control & Return checkpoint
 **Checkpoint status:** PARTIAL PASS — Governance, CRM and Publishing documentation checks PASS; CORE ACTIVE pending exact-head checks; Discovery and Presentation BLOCKED by explicit policy/licence gates.
 **Last updated:** 2026-12-28 — Independent Hub, Recovery Gate and Phase Reporting additions in Child PR #785
@@ -31,6 +32,7 @@
 | Previous final Bridge head | `b579f6f1485db6196adf03b0f9a9c78dcf7aea21` |
 | File path | `LOOP-STATE.md` (repository root) |
 | Mother | #682 — OPEN / DRAFT / UNMERGED |
+| New branch / new PR | `recovery/wave-1-final-438-reconciliation-20261228` / Child PR #788 — OPEN / DRAFT / UNMERGED; Parent Mother #682 |
 | Current state-update branch / PR | `docs/loop-state-after-dklp-0030-20261227` / #779 — OPEN / DRAFT / UNMERGED |
 
 The Owner merged Bridge PR #773 and checkpoint PR #778. This update is prepared on a new feature branch from the verified `main` head; `main` is not written directly. The state-update PR will remain Draft and unmerged for Owner review.
@@ -413,6 +415,69 @@ All new Child PRs remain DRAFT / OPEN / UNMERGED. Mother #682 remains OPEN / DRA
 - Mother #682 remains the permanent ledger and must remain OPEN / DRAFT / UNMERGED; merge is Owner-only.
 
 
+## ঢেউ ১ — Final 438-Repository Reconciliation (2026-12-28)
+
+**Status: PASS — 438/438 unique identities reconciled.**
+
+### Source and evidence
+- Search baseline: 438 unique repository identities, zero duplicate identities.
+- Mother #682 final metadata slice 421–438: [comment #8143400874](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8143400874), 18/18 individual metadata fetches and read-back PASS.
+- Mother #682 final four-way reconciliation: [comment #8143408749](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8143408749), full category-name lists and arithmetic read-back PASS.
+- First 30 use the authoritative re-fetch in [comment #8135389105](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8135389105): Fork 3, Non-fork 27. The earlier 2/28 aggregate is superseded; the miscounted historical repository identity remains UNKNOWN and is not guessed.
+- Corrected cumulative through 420: Fork 315, Non-fork 105; final 18: Fork 17, Non-fork 1.
+
+### Classification method
+As of 2026-12-28 UTC, classify Fork first and separately. For non-forks: Living = not archived and last push within 90 days; Dormant = not archived and last push more than 90 days but less than 2 years; Dead = archived or last push more than 2 years. No exact two-year boundary case occurred.
+
+### Final totals
+- Living (non-fork): **106**
+- Dormant (non-fork): **0**
+- Dead (non-fork): **0**
+- Fork: **332**
+- Total: **438**; Non-fork: **106**.
+- Missing last-push dates across all Ledgers: **0**; additional date re-fetches required: **0**.
+- Final slice 421–438: 18/18 metadata fetches successful; archived 0; owner TRTT-VOYAGE (User) 18/18.
+
+### Wave 1.5 boundary
+Wave 1.5 rating remains **NOT STARTED / WAITING FOR OWNER ORDER**. No rubric scores or Top 10 were generated. This final Wave 1 PASS supersedes the earlier Recovery Gate status recorded above; it does not authorize Wave 1.5.
+
+### Safety and lineage
+This Child PR changes **only LOOP-STATE.md**. Direct Parent: Mother PR #682. Mother #682 remains OPEN / DRAFT / UNMERGED. No repository metadata/content/settings/branches were edited; no repository was deleted, archived, renamed or otherwise changed; no merge, deployment, release or publication was performed.
+
+
+### ঢেউ ১ — Final slice independent metadata re-fetch (2026-12-28)
+
+- Re-fetched all 18 identities in Ledger 421–438 individually from GitHub repository endpoints: **18/18 SUCCESS; 0 FAIL**.
+- Re-verified fields: repository name, owner, fork, archived, pushed_at, default_branch. All 18 values match Mother Ledger comment #8143400874.
+- Slice totals: Fork **17**, Non-fork **1** (#434 TRTT-VOYAGE-GIT-ALL-BACK-UP-ONE); archived **0**; missing pushed_at **0**.
+- Missing-date recovery fetches across all Ledgers: **0** (no Ledger row lacked a last-push date). The 18 fetches above are an independent final-slice revalidation, not missing-date recovery.
+- Four-way totals remain: Living **106**, Dormant **0**, Dead **0**, Fork **332** = **438**.
+- Wave 1.5 rating remains **NOT STARTED / WAITING FOR OWNER ORDER**.
+
+
+### ঢেউ ১.৫ — কিসমিস-জাফরান মূল্যায়ন (2026-12-28)
+
+- Scope: Mother #682 Wave 1 Living non-fork list, **106/106** repositories; Wave 1 baseline remains Living 106, Dormant 0, Dead 0, Fork 332, Total 438.
+- Last-push date was excluded from scoring.
+- Scoring: own-author commits 25; README presence/structure/content-length proxy 20; source-code-extension file count 20; stars 15; unique links to other TRTT-VOYAGE repositories in README 10; repository-name clarity 10.
+- Missing scoring fields: **0**. Commit points cap at 25; where first-page commit results already exceeded 25, further pages do not change the score. README score is a measurable structure/length proxy, not a semantic correctness audit; source file count does not prove code quality or runtime behavior; README links do not prove integration.
+- **Kismis (>60): 28**. **At or below 60: 78**.
+- **Top 6 Saffron candidates (Owner makes final selection):**
+  1. TRTT-LOOP-BOSS-DISCOVERY — **86/100**
+  2. TRTT-LOOP-BOSS-CORE — **85/100**
+  3. TRTT-Voyage-Publishing-Website — **84/100**
+  4. TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6- — **83/100**
+  5. TRTT-LOOP-BOSS-CRM — **83/100**
+  6. TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER — **81/100**
+- Full 106-row score ledger, per-factor scores and one-line reasons: Mother #682 comment [#8144590573](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8144590573); read-back verified 106 rows.
+- Final Saffron selection remains **OWNER-ONLY**. Wave 2 remains **NOT STARTED**.
+
+### Child PR and execution boundary
+
+- Child PR: [#788](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/788), direct Parent Mother #682, branch `recovery/wave-1-final-438-reconciliation-20261228`.
+- This update changes only `LOOP-STATE.md`; no repository content outside this control file, metadata, settings, default branch or other branches are changed.
+- Mother #682 remains OPEN / DRAFT / UNMERGED. The Mother-specific Spider Web contract requires assistant-created Child PRs to remain Draft and reserves merge to the Owner; therefore no Ready conversion or merge was performed. If a later Owner-authorized eligible squash merge is performed, the exact required trailer is: `Co-authored-by: Abu Taher <112194363+TRTT-VOYAGE@users.noreply.github.com>`, followed by commit-message read-back verification.
+- No Wave 2 work, deployment, release, publication, deletion, archive or rename was performed.
 ## Owner Decision — Wave 1.5 Final Saffron Selection (2026-12-28)
 
 **Owner decision:** The six highest-rated candidates are accepted as the final Saffron six. This selection records their scoring status only; it does not assign a Hub role. **Hub: NOT DECIDED — awaiting a separate Owner decision.** Do not label any of these repositories as a Hub.
