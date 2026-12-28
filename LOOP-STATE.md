@@ -2,7 +2,7 @@
 
 **Owner:** ABU TAHER  
 **Control repository:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`  
-**Last updated:** 2026-12-27 — Bridge Staircase v1.0 Phase A–F checkpoint
+**Last updated:** 2026-12-28 — Wave 1 final 438-repository reconciliation; Bridge Staircase v1.0 Phase A–F checkpoint retained
 **Checkpoint status:** PARTIAL PASS — CORE, Discovery, CRM and Publishing staircase checks PASS; TheRules RECOVERY; Presentation BLOCKED by unresolved licence preflight
 
 ## 1. Authority and non-negotiable boundaries
@@ -23,7 +23,7 @@
 | Previous final Bridge head | `b579f6f1485db6196adf03b0f9a9c78dcf7aea21` |
 | File path | `LOOP-STATE.md` (repository root) |
 | Mother | #682 — OPEN / DRAFT / UNMERGED |
-| New branch / new PR | NONE |
+| New branch / new PR | `recovery/wave-1-final-438-reconciliation-20261228` / Child PR #788 — OPEN / DRAFT / UNMERGED; Parent Mother #682 |
 
 The Owner merged Bridge PR #773 after the prior checkpoint. This file is now on `main`; this update is prepared on a new feature branch so `main` is not written directly. The state-update PR will remain open for Owner review.
 
