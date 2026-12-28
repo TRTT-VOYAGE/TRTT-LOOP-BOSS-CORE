@@ -5,7 +5,7 @@
 >
 > **Purpose:** one reviewable map showing where meaningful work and Child PRs originate, how the six native Hubs and the separate Fork Bridge connect, how Parent → Child → Grandchild lineage compounds, and how evidence returns to the permanent Mother ledger.
 >
-> **Review status:** DESIGN / OWNER VISUAL APPROVAL REQUESTED. This document is a blueprint, not proof that all links are automated, all repositories are integrated, or all work is live.
+> **Review status:** OWNER APPROVED WITH TWO AMENDMENTS (2026-12-28). This remains an architecture blueprint, not proof that all links are automated, all repositories are integrated, or all work is live.
 
 ---
 
@@ -39,7 +39,7 @@ flowchart TB
     FCARE --> TREE
 
     TREE --> GATE["Exact-head validation<br/>Review · Checks · Security · Rights"]
-    GATE -->|PASS + required approvals| MERGE["Eligible merge gate<br/>scope-specific authority"]
+    GATE -->|PASS + required approvals| MERGE["Eligible merge gate<br/>Fork Bridge: DIAMOND KING<br/>Native Hubs + CRM: OWNER ONLY"]
     GATE -->|FAIL / BLOCKED| RECOVERY["Repair same task<br/>Fix → Re-test → Gate"]
     RECOVERY --> GATE
     MERGE --> RETURN["Read-back merged commit<br/>Update Mother #682 + LOOP-STATE"]
@@ -248,8 +248,10 @@ stateDiagram-v2
 ### Merge authority — deliberately scope-specific
 
 - **Mother #682:** permanently OPEN / DRAFT / UNMERGED; only the human Owner may change its state. This map never authorizes merging or closing it.
-- **Fork Bridge:** the 2026-12-28 [Fork Bridge Law](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/blob/main/governance/FORK-BRIDGE-LAW.md) delegates eligible non-Mother Child PR merges to DIAMOND KING within that exact Bridge scope, after all required platform gates.
-- **Native Spider Web / six-Hub PRs:** source documents contain conflicting merge statements (general portfolio delegation vs. Mother-body/Architecture Owner-only wording). Until the applicable native-Hub contract is reconciled, this blueprint does not grant blanket AI merge authority for those PRs. Follow the strictest applicable repository and platform gate; never infer permission from this diagram.
+- **Fork Bridge only:** DIAMOND KING may merge eligible non-Mother Child PRs inside `TRTT-OPEN-SOURCE-CONTINUATION`, strictly under the 2026-12-28 [Fork Bridge Law](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/blob/main/governance/FORK-BRIDGE-LAW.md), after every required exact-head check, review, permission, licence, privacy and security gate passes.
+- **All Native Hubs, including CRM:** merge authority belongs **only to the human Owner, Abu Taher**. DIAMOND KING may inspect, plan, implement, test, repair and prepare PRs, but must not merge a Native Hub or CRM PR. The Owner performs the merge after reviewing the evidence.
+- **Mother #682:** permanently OPEN / DRAFT / UNMERGED; only the human Owner may change its state. This map never authorizes merging or closing it.
+- No authority in this section permits self-approval, bypassing GitHub-enforced reviews/checks, weakening protections, default-branch direct writes, deployment, release or runtime activation.
 
 ## 6. Six-Hub Health, Join Gate and return loop
 
@@ -292,6 +294,7 @@ flowchart TD
 - It does not claim a live API/webhook/event bus between CORE, Hubs and Fork Bridge.
 - It does not claim automatic PR generation, automatic merging, production deployment, release or publication.
 - It does not turn a green documentation workflow into operational PASS.
+- It does not authorize DIAMOND KING to merge any Native Hub or CRM PR; those merges are Owner-only.
 - It does not authorize bypassing branch protection, required reviews, security controls or repository instructions.
 
 ## 8. Owner visual-approval checklist
