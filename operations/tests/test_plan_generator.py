@@ -78,6 +78,13 @@ class PlanGeneratorTests(unittest.TestCase):
         with self.assertRaises(PlanRequestError):
             generate_plan(request(scope=bad_scope))
 
+    def test_rejects_windows_drive_qualified_paths(self):
+        for path in ("C:/private/data.txt", "D:relative.txt"):
+            with self.subTest(path=path):
+                bad_scope = {"allowed_paths": [path], "excluded_actions": ["delete"], "constraints": []}
+                with self.assertRaisesRegex(PlanRequestError, "^allowed_path_invalid$"):
+                    generate_plan(request(scope=bad_scope))
+
     def test_rejects_invalid_risk_tier_type(self):
         with self.assertRaises(PlanRequestError):
             generate_plan(request(risk_tier=[]))
