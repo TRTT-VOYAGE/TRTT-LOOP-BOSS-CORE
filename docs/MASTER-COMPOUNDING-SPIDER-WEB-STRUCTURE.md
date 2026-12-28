@@ -163,9 +163,9 @@ flowchart TB
 7. After an eligible Child PR actually merges, read back its merge commit and exact required merge stamp/trailer; then account to Mother #682 before the next batch.
 8. Fork camp remains separate: no automatic admission into the 104 native repos, six Hubs, fifteen Teams, Kismis or Saffron.
 
-### Important source-of-truth note
+### Source-of-truth amendment — Owner approved 2026-12-28
 
-The Bridge repository's current SYNC-CONTRACT.md still names historical Mother v3 #703 as a Spider Web topology/status source. This blueprint does **not** designate #703 as a second permanent Mother. CORE Mother #682 remains the permanent execution ledger under the Owner's explicit direction. The #703 reference is a cross-document authority item that must be reconciled in source documentation before anyone treats it as an alternate command center.
+The Fork Bridge `SYNC-CONTRACT.md` is being corrected to identify CORE Mother #682 as the **single permanent Mother and execution ledger**. Historical topology snapshots remain dated archival evidence only; they are not alternate command centers and do not supersede #682.
 
 ## 4. Compounding PR growth — how new PRs emerge
 
