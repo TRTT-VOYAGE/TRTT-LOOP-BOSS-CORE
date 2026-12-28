@@ -985,3 +985,34 @@ This Child PR changes **only LOOP-STATE.md**. Direct Parent: Mother PR #682. Mot
 - **Validation at blueprint head:** Documentation Build SUCCESS; Loop Lineage SUCCESS; Independent Code Review Gate SUCCESS; Mobile Triage Report SUCCESS; Draft-only verifier SKIPPED; Owner-gated merger scenario SKIPPED. Skipped workflows are not counted as PASS.
 - **PR status:** #793 OPEN / DRAFT / UNMERGED; exact-head checks for any later head must be re-read. Native CORE is Owner-only for merge.
 - **Mother:** #682 remains OPEN / DRAFT / UNMERGED. No merge, close, deployment, release, or runtime activation occurred.
+
+
+## 2026-12-28 — Master Blueprint and Six-Hub PNG Placement Preparation
+
+**Task:** Prepare stable README locations for Owner-created PNG artwork covering the Master BLUEPRINT / BRIDGE / COMBINED views and each of the six Hubs. This is documentation/placement work only; no image files have been supplied or embedded yet.
+
+### CORE control record
+- Repository: `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`
+- Parent / visual blueprint PR: [#793](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/793) — OPEN / DRAFT / UNMERGED.
+- Current README and LOOP-STATE changes are on branch `docs/master-compounding-spider-web-blueprint-20261228`; exact head will be re-read after this checkpoint commit.
+- Four future master PNG paths are reserved in README: `docs/visuals/master-blueprint.png`, `docs/visuals/native-pr-routing.png`, `docs/visuals/fork-bridge.png`, `docs/visuals/combined-spider-web.png`.
+- CORE README also records the six Hub repositories, their recorded Team lanes and each Hub's future `assets/brand/spider-web-hub-map.png` path.
+
+### Hub README Child PRs
+| Hub | Repository / PR | Head SHA | Exact-head evidence at checkpoint |
+|---|---|---|---|
+| Governance | [TheRules #287](https://github.com/TRTT-VOYAGE/TheRules/pull/287) | `98e14380ed7a6ddbc265ebb32e00eabbad3b3d26` | Repository Quality PENDING; Next.js Hero QA IN_PROGRESS. Earlier head had trailing-whitespace failure; corrected on current head. |
+| Discovery | [Discovery #725](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/pull/725) | `5fdcf6b80f3f4ba5d5ecc740b41ffebee2192721` | Master Trigger Partitioner SUCCESS. Earlier head failed the Promotion PR body contract; required sections added. Other exact-head quality checks NOT VERIFIED. |
+| CRM | [CRM #81](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/81) | `1b777c826fb67e4fa3efd6325c48d62a8258185a` | ClientFlow CRM Test Suite SUCCESS. |
+| Publishing | [Publishing #269](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/269) | `43bbb07facacac4634ea7c780d79cd7f9f311160` | T4 Blog Wiki Validation, PR Asset & Syntax Validation, Repository CI, 24/7 Development Pipeline and Pages build/artifact workflow SUCCESS; Owner-only safe validation SKIPPED. Job read-back showed build/test and artifact upload only; no deployment step executed. |
+
+### Presentation Hub — BLOCKED / no write
+- Repository: `TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER`.
+- No README PR was opened. The prior checkpoint marks licence/provenance preflight BLOCKED; the current root `AGENTS.md` identifies a different repository, so repository instructions are inconsistent. Resolve both before writing.
+- CORE README reserves the expected future PNG path for visibility only; this does not assign a Team lane or clear the blocker.
+
+### Safety and next action
+- All PRs above remain OPEN / DRAFT / UNMERGED. Native Hub and CRM merge authority remains Owner-only. Mother #682 remains OPEN / DRAFT / UNMERGED.
+- No Blogger publication, Telegram delivery, deployment, release, branch-protection change or runtime activation was performed.
+- PNG files are NOT YET PROVIDED. When the Owner uploads each PNG to its reserved path, embed only the exact verified file and read back the rendered Markdown path.
+- Evidence/accounting comment appended to Mother #682: [comment #8156333683](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8156333683).
