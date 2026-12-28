@@ -298,3 +298,13 @@ Wave 1.5 rating remains **NOT STARTED / WAITING FOR OWNER ORDER**. No rubric sco
 
 ### Safety and lineage
 This Child PR changes **only LOOP-STATE.md**. Direct Parent: Mother PR #682. Mother #682 remains OPEN / DRAFT / UNMERGED. No repository metadata/content/settings/branches were edited; no repository was deleted, archived, renamed or otherwise changed; no merge, deployment, release or publication was performed.
+
+
+### ঢেউ ১ — Final slice independent metadata re-fetch (2026-12-28)
+
+- Re-fetched all 18 identities in Ledger 421–438 individually from GitHub repository endpoints: **18/18 SUCCESS; 0 FAIL**.
+- Re-verified fields: repository name, owner, fork, archived, pushed_at, default_branch. All 18 values match Mother Ledger comment #8143400874.
+- Slice totals: Fork **17**, Non-fork **1** (#434 TRTT-VOYAGE-GIT-ALL-BACK-UP-ONE); archived **0**; missing pushed_at **0**.
+- Missing-date recovery fetches across all Ledgers: **0** (no Ledger row lacked a last-push date). The 18 fetches above are an independent final-slice revalidation, not missing-date recovery.
+- Four-way totals remain: Living **106**, Dormant **0**, Dead **0**, Fork **332** = **438**.
+- Wave 1.5 rating remains **NOT STARTED / WAITING FOR OWNER ORDER**.
