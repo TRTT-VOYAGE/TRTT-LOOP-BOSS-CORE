@@ -4,6 +4,14 @@
 **Control repository:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`  
 **Last updated:** 2026-12-27 — Loop 016 Bridge Staircase Control & Return checkpoint
 **Checkpoint status:** PARTIAL PASS — Governance, CRM and Publishing documentation checks PASS; CORE ACTIVE pending exact-head checks; Discovery and Presentation BLOCKED by explicit policy/licence gates.
+**Last updated:** 2026-12-28 — Independent Hub, Recovery Gate and Phase Reporting additions in Child PR #785
+**Checkpoint status:** PARTIAL PASS — CORE ACTIVE; Governance, Discovery, CRM and Publishing PASS on recorded exact-head evidence; Presentation BLOCKED by unresolved licence/provenance preflight. Current Phase for all six Hubs is UNKNOWN because no phase-transition evidence was found.
+
+**Architecture map:** [ARCHITECTURE.md](ARCHITECTURE.md) — six-Hub topology, Independent Hub Execution, Recovery Gate, per-Phase Reporting, six-Hub Phase/Health snapshot and Spider Web return path; prepared in Child PR [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785), Parent Mother #682.
+**Last updated:** 2026-12-27 — after DKLP-0030 exact-head test read-back  
+**Checkpoint status:** PASS — Loop 3 blocker and Loop 4 DKLP-0030 results reconciled; Mother accounting pending
+**Last updated:** 2026-12-27 — Bridge Staircase v1.0 Phase A–F checkpoint
+**Checkpoint status:** PARTIAL PASS — CORE, Discovery, CRM and Publishing staircase checks PASS; TheRules RECOVERY; Presentation BLOCKED by unresolved licence preflight
 
 ## 1. Authority and non-negotiable boundaries
 
@@ -23,40 +31,53 @@
 | Previous final Bridge head | `b579f6f1485db6196adf03b0f9a9c78dcf7aea21` |
 | File path | `LOOP-STATE.md` (repository root) |
 | Mother | #682 — OPEN / DRAFT / UNMERGED |
-| New branch / new PR | NONE |
+| Current state-update branch / PR | `docs/loop-state-after-dklp-0030-20261227` / #779 — OPEN / DRAFT / UNMERGED |
 
-The Owner merged Bridge PR #773 after the prior checkpoint. This file is now on `main`; this update is prepared on a new feature branch so `main` is not written directly. The state-update PR will remain open for Owner review.
+The Owner merged Bridge PR #773 and checkpoint PR #778. This update is prepared on a new feature branch from the verified `main` head; `main` is not written directly. The state-update PR will remain Draft and unmerged for Owner review.
 
-## 3. Current Loop — second selected task
+## 3. Current Loop — fourth selected task
 
-**Task:** Harden audit-event text-field validation in the Immutable Audit Trail Changelog Vault.  
-**Task ID:** `DKLP-0028`.  
-**Coordinator:** `DKLP-0020` (ACTIVE Batch 3 coordinator).  
-**Repository:** `TRTT-VOYAGE/Immutable-Audit-Trail-Changelog-Vault`.  
-**Child PR:** #8 — OPEN / READY FOR REVIEW / UNMERGED.  
-**Branch:** `feature/dklp-0028-audit-event-text-validation-20261227`.  
-**Final head:** `a112fa3559fe2df22530248aec43edf217384705`.
+**Task:** Add a fail-closed publication approval gate to the news automation prototype.
+**Task ID:** `DKLP-0030`.
+**Coordinator:** `DKLP-0020` (ACTIVE Batch 3 coordinator).
+**Repository:** `TRTT-VOYAGE/news-automation`.
+**Child PR:** #11 — OPEN / DRAFT / UNMERGED.
+**Branch:** `fix/dklp-0030-fail-closed-publishing-approval-20261227`.
+**Base SHA:** `1ffa78297ceb30ff663a1dc7db3edc4c13f1839a`.
+**Final head:** `0aa7d43d831c02d35c98c9ba69ddec089455fc72`.
 
 | Step | Result | Evidence / next action |
 |---|---|---|
-| Plan | PASS | Plan recorded in Mother #682 comment #8129337140 before implementation. |
-| Arrange / First-Step Gate | PASS | Public, non-fork, active, default `main`; repository API showed admin/push permission; `protected=false`, rulesets empty; no open PRs/issues before work; no root AGENTS/CONTRIBUTING/LICENSE/SECURITY files; read-only Python test workflows inspected. |
-| RED | PASS (expected FAIL reproduced) | Test-only head `74dc9c0929c15640cd4484f2ec309ad2ebe11031`; run #52164688693 recorded 2 append input errors + 3 verifier assertion failures. |
-| Fix | PASS | `vault.py` now validates non-empty string actor/source/action in both append and verify paths. |
-| GREEN / re-test | PASS | Final head `a112fa3559fe2df22530248aec43edf217384705`; 9/9 tests on Python 3.11 and 3.12; Audit Vault Unit Tests 9/9; 3 distinct exact-head checks SUCCESS. |
-| Review / PR | PASS TO STAGE 3 | Complete patch read-back: exactly `vault.py` and `tests/test_vault.py`; PR #8 OPEN / non-Draft / mergeable. Independent human review is pending; not Stage 4. |
-| Mother accounting | PASS | Result recorded in Mother #682 comment #8129438641; reverse link to PR #8 verified. |
-| Task-pool projection | NOT UPDATED | Append-only event integrity preconditions remain unresolved; no task-pool/event-log mutation or false DONE status. |
+| Plan | PASS | Bounded plan and First-Step Gate findings recorded in Mother #682 comment #8129559092 before implementation. |
+| Arrange / First-Step Gate | PASS | Public, non-fork, active, default `main`; connected account admin/push; main unprotected, rulesets empty; no open PRs/issues at preflight; no root AGENTS/CONTRIBUTING/LICENSE/SECURITY; active offline Python test workflow inspected. Scheduled publishing workflow inspected read-only and not run. |
+| RED | PASS (expected FAIL reproduced) | Test-only head `471df08d01c9c80ecfc12061fabd597968b3ef24`; run #52165852710 failed with the expected missing-helper ImportError. |
+| Fix | PASS | Added strict case-insensitive `PUBLISH_APPROVED=true` gate; provider SDK imports, RSS fetch, Gemini call and provider requests now occur only inside `main()` after the gate. README documents fail-closed default. |
+| GREEN / re-test | PASS | Exact final head `0aa7d43d831c02d35c98c9ba69ddec089455fc72`; PR run #52166101495 SUCCESS; **7/7 Python 3.12 unit tests passed**. |
+| Safety / external services | PASS within scope | Missing approval exits before provider imports/network. No RSS fetch, Gemini/Facebook/Blogger call or publication. Explicit-true provider path remains NOT TESTED. |
+| Review / PR | PASS TO STAGE 3 | Exactly four files changed: `main.py`, `publishing_safety.py`, `tests/test_publishing_safety.py`, `README.md`. PR #11 remains OPEN / DRAFT / UNMERGED; Owner review pending. |
+| Mother accounting | PENDING | Record final checkpoint PR #779 head and read-back in Mother #682 after validation. |
+| Task-pool projection | NOT UPDATED | Append-only event-integrity preconditions remain unresolved; no task-pool/event-log mutation or false DONE status. |
 
-**Next step:** select the next queued candidate (DKLP-0029) and run its First-Step Gate; no repository work begins until its own scope, lineage, permissions, privacy, licence and tests are verified.
+**Runtime effect if Owner later merges:** the existing scheduled workflow does not pass `PUBLISH_APPROVED`, so publishing remains disabled by default until the Owner separately authorizes and configures the flag. This change does not constitute live editorial approval.
+
+## 3A. Previous candidate — DKLP-0029 BLOCKED
+
+- Repository: `TRTT-VOYAGE/Mobile-GitHub-Trigger-Console`; observed base SHA `b5a2738636892d3f0c6c0c0e1afc6da9acaf17a8`.
+- Preflight confirmed public, non-fork, active, default `main`, no open PRs/issues, no root AGENTS/CONTRIBUTING/LICENSE/SECURITY; main branch unprotected and no rulesets.
+- One Draft PR #9 exists at head `5b73b724ff9fcf5a057a076d9f060bc0defeb0bf`; it changes only `.github/workflows/build.yml` to test `npm ci` and includes a temporary artifact-bootstrap job.
+- **BLOCKED:** GitHub Actions API reports the existing build workflow as `deleted`; exact-head lookup returned zero workflow runs and zero artifacts. Local environment cannot reach npm registry. No lockfile was generated; no RED/GREEN or build success is claimed.
+- PR #9 remains OPEN / DRAFT / UNMERGED. No workflow dispatch, workflow re-enable, merge, or default-branch write. Resume only when a permitted Actions runner can execute the workflow and return the generated lockfile artifact.
+
+**Next step:** select DKLP-0031 from the queued Batch 3 candidates and run its own read-only First-Step Gate.
 
 ## 4. Live repository-side snapshot
 
-**Observed:** 21 OPEN PRs across **17 distinct repositories** in the latest organization-wide open-PR search. This count includes the newly opened Immutable Audit Vault PR #8. It does not imply 21 repositories.
+**Observed:** 22 OPEN PRs across **18 distinct repositories** in the latest organization-wide open-PR search. This count includes Mobile Console #9 and news-automation #11; Immutable Audit Vault #8 and CORE checkpoint #778 have since been merged by Owner.
 
 | Repository | Open PR(s) |
 |---|---:|
-| Immutable-Audit-Trail-Changelog-Vault | #8 |
+| Mobile-GitHub-Trigger-Console | #9 |
+| news-automation | #11 |
 | TRTT-LOOP-BOSS-CORE | #682, #772, #774, #775, #777 |
 | TheRules | #281 |
 | TRTT-LOOP-BOSS-AGENT-ENGINE | #10 |
@@ -74,10 +95,10 @@ The Owner merged Bridge PR #773 after the prior checkpoint. This file is now on 
 | TRTT-LOOP-BOSS-DISCOVERY | #724 |
 | TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER | #27 |
 
-- **Open PR count:** 21 — observed.
-- **Distinct repository count:** 17 — derived from the exact 21-result list above.
-- **21 role lanes:** still map to 16 unique Hub/Team repositories; the Immutable Audit Vault is an additional 17th repository with an open PR.
-- **21 unique repository target:** NOT VERIFIED. Do not equate 21 open PRs, 21 role lanes, or 17 current PR-bearing repositories with a 21-unique-repository approved target roster.
+- **Open PR count:** 22 — observed.
+- **Distinct repository count:** 18 — derived from the exact 22-result list above.
+- **21 role lanes:** still map to 16 unique Hub/Team repositories; the two Batch 3 repositories above are additional repository identities.
+- **21 unique repository target:** NOT VERIFIED. Do not equate 22 open PRs, 21 role lanes, or 18 current PR-bearing repositories with a 21-unique-repository approved target roster.
 - Cross-repository PR links are navigation/traceability only; they do not prove code/API/runtime integration or onboarding.
 
 ## 4A. Verified 21-lane Hub + Team bridge map
@@ -118,26 +139,32 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 
 - Mother task pool currently lists `DKLP-0126` as ACTIVE, but live GitHub read-back shows PR #761 is **CLOSED / MERGED** at merge commit `4483a5b14554d07f265efc9dee43603f9cb7a77a`. The task projection is stale and needs a controlled reconciliation; do not silently rewrite the append-only event log.
 - Mother #682 reports the event-integrity/raw-line SHA-256 anchor limitation; do not append to `events.jsonl` unless its integrity preconditions are revalidated and satisfied.
+- DKLP-0028 PR #8 was subsequently merged by Owner at `0fe27877527f0f14a3f6db4ce04d4fed29e12bc6`; task-pool/event-log projection remains NOT UPDATED because the event-integrity preconditions are unresolved.
+- DKLP-0029 remains BLOCKED with PR #9 OPEN / DRAFT; its build workflow is API-reported as `deleted`, and no exact-head run/artifact exists.
+- DKLP-0030 is implemented and tested at PR #11, but task-pool status remains unmodified pending event-integrity preconditions.
 - Wider promotion blockers remain: historical commit/tree/blob audit across 573 refs; fork content/provenance/licence audit; full current-state revalidation of the 436 public identity denominator; DKLP-0006 shard-index/materialization blocker; DKLP-0023 visibility/confidentiality conflict. Do not bypass these gates or claim technical onboarding from navigation links.
 - A blocked repository does not make an unrelated repository eligible; every candidate still needs its own First-Step Gate.
 
 ## 6. Last completed work and known test results
 
-- Latest repository-side implementation: Immutable Audit Vault PR #8, DKLP-0028, actor/source/action text validation; final head `a112fa3559fe2df22530248aec43edf217384705`, 9/9 tests on Python 3.11 and 3.12, three distinct exact-head checks SUCCESS. PR #8 remains OPEN / READY FOR REVIEW / UNMERGED; independent human review pending.
+- Latest repository-side implementation: news-automation PR #11, DKLP-0030, fail-closed publication approval gate; final head `0aa7d43d831c02d35c98c9ba69ddec089455fc72`; RED run #52165852710; final GREEN run #52166101495; **7/7 Python 3.12 tests passed**. PR #11 remains OPEN / DRAFT / UNMERGED; explicit-true provider path NOT TESTED; no live RSS/API/publishing activity occurred.
+- DKLP-0029 Mobile Console PR #9 remains OPEN / DRAFT / UNMERGED at `5b73b724ff9fcf5a057a076d9f060bc0defeb0bf`; BLOCKED by deleted Actions workflow state and unavailable npm registry network; no lockfile or test evidence.
+- Immutable Audit Vault PR #8 was merged by Owner at `0fe27877527f0f14a3f6db4ce04d4fed29e12bc6`; its final head was `a112fa3559fe2df22530248aec43edf217384705`, 9/9 tests on Python 3.11 and 3.12.
+- CORE checkpoint PR #778 was merged by Owner at `8d0ad3a58f1a25b5d75af569cfd700cba1a31686`; its state file content is the base for this update.
 - Previous implementation: CORE PR #777, Windows drive-qualified path rejection.
 - Exact final head: `bc4091c0ebe3f6734b0ec9b9eafa0ffbe0ef0208`.
 - RED evidence: 4 new regression assertions failed before the fix (2 Windows path forms × generator/validator).
 - GREEN evidence: 639/639 Python tests passed; native C build/tests with sanitizers, Python compilation, browser syntax and the listed exact-head workflows passed; one Draft-only verifier was SKIPPED and is not counted as PASS.
 - PR #777 remains OPEN / READY FOR REVIEW / UNMERGED. No merge or deployment was performed.
-- DKLP-0028 exact-head code/test read-back passed. This state-file update is separately being prepared on a feature branch; its PR/checks remain pending.
 
 ## 7. Loop ledger
 
-| Loop | Task | Stage | PASS | FAIL | Last work | Next |
+| Loop | Task | Stage | PASS | FAIL / BLOCKED | Last work | Next |
 |---|---|---|---|---|---|---|
-| First / bootstrap | LOOP-STATE-BOOTSTRAP + 21-lane map reconciliation | PASS | Plan, Arrange, Implement, exact-branch read-back, 14/14 required fields, 21/21 lane-to-PR mappings, corrected 10/10 map assertions | One checker wording mismatch and one escaped-newline formatting defect; both corrected and re-tested PASS | 2026-12-27 20:50 CET — created checkpoint and reconciled 6 Hubs + 15 Teams to 16 unique repositories/Bridge PRs | Record final lane-map evidence in Mother #682; then select next eligible lane and run its First-Step Gate |
-| Second | DKLP-0028 — audit event text validation | PASS TO PR STAGE 3 | First-Step Gate, test-first RED, fix, GREEN 9/9 on Python 3.11/3.12, 3 exact-head checks, PR #8 read-back, Mother #682 accounting | Test-authoring fixture defects corrected before clean RED; no remaining test failures | 2026-12-27 — PR #8 opened in Immutable Audit Vault, final head `a112fa3559fe2df22530248aec43edf217384705` | DKLP-0029 next queued candidate; run First-Step Gate; independent human review for #8 pending |
-
+| First / bootstrap | LOOP-STATE-BOOTSTRAP + 21-lane map reconciliation | PASS | Plan, Arrange, Implement, exact-branch read-back, 14/14 required fields, 21/21 lane-to-PR mappings, corrected 10/10 map assertions | One checker wording mismatch and one escaped-newline formatting defect; both corrected and re-tested PASS | 2026-12-27 — created checkpoint and reconciled 6 Hubs + 15 Teams to 16 unique repositories/Bridge PRs | Record final lane-map evidence in Mother #682; then select next eligible lane and run its First-Step Gate |
+| Second | DKLP-0028 — audit event text validation | PASS TO PR STAGE 3; later MERGED by Owner | First-Step Gate, test-first RED, fix, GREEN 9/9 on Python 3.11/3.12, 3 exact-head checks, PR #8 read-back, Mother #682 accounting | Test-authoring fixture defects corrected before clean RED; no remaining test failures | 2026-12-27 — PR #8 merged by Owner at `0fe27877527f0f14a3f6db4ce04d4fed29e12bc6` | Task-pool projection remains NOT UPDATED; next candidate DKLP-0029 |
+| Third | DKLP-0029 — Mobile Console reproducible npm install | BLOCKED | Public repo preflight; bounded issue and PR #9 documented | Actions workflow API state `deleted`; zero exact-head runs/artifacts; npm registry unavailable locally; no lockfile or build evidence | 2026-12-27 — PR #9 OPEN / DRAFT / UNMERGED at `5b73b724ff9fcf5a057a076d9f060bc0defeb0bf` | Continue to independent candidate DKLP-0030; do not claim a lockfile or test pass |
+| Fourth | DKLP-0030 — fail-closed news publishing approval | PASS TO PR STAGE 3 | First-Step Gate; RED reproduced; fix; final 7/7 Python 3.12 tests; exact-head PR run; four-file diff; Mother #682 plan | Expected RED ImportError on test-only head; repaired. Explicit-true provider path NOT TESTED. | 2026-12-27 — PR #11 OPEN / DRAFT / UNMERGED at `0aa7d43d831c02d35c98c9ba69ddec089455fc72` | Record final result in Mother #682; checkpoint PR #779 tracks this file; next queued candidate DKLP-0031; independent Owner review pending |
 
 **Update rule:** replace the current-state sections only with freshly verified evidence; preserve prior Loop rows as history. Never convert NOT TESTED / NOT VERIFIED / BLOCKED into PASS without a named check and read-back proof.
 
@@ -285,3 +312,577 @@ The organization-wide 21-OPEN-PR snapshot is separate: 15 OPEN Bridge PRs + five
 ### Safety boundary
 
 All new Child PRs remain DRAFT / OPEN / UNMERGED. Mother #682 remains OPEN / DRAFT / UNMERGED. No PR was merged by the assistant; no deployment, publication, workflow dispatch, secret/settings change, branch-protection change or runtime activation occurred. Navigation references do not prove technical integration or ONBOARDED status.
+## Current Loop — SIX-HUB ARCHITECTURE MAP (2026-12-28)
+
+- **Task:** Create the one-page system map in `ARCHITECTURE.md`.
+- **Child PR:** [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785) — OPEN / DRAFT / UNMERGED; direct Parent Mother #682.
+- **Branch:** `feat/six-hub-architecture-map-parent-682-20261228`.
+- **Architecture file commit:** `9b877235fd41ed8aaf15953f3b89cb7bf28b4373`.
+- **Required map sections:** Main Architecture diagram; six canonical Hub names and Bridge PR numbers; Phase A–F definitions; one evidence-backed Health State per Hub; Spider Web diagram; OWNER-LAW / LOOP-STATE / LOOP-BODY links; exact Owner closing principle.
+- **Hub Bridge PR lifecycle read-back:** CORE #773, Governance #281, Discovery #724, CRM #78, Publishing #266 and Presentation #27 are all CLOSED / MERGED. PR lifecycle does not replace Health State evidence.
+- **Health State snapshot:** CORE ACTIVE; Governance PASS; Discovery PASS; CRM PASS; Publishing PASS; Presentation BLOCKED pending licence/provenance clearance. Each state is tied to exact-head evidence in ARCHITECTURE.md. Presentation's successful package workflow does not clear the separate licence blocker.
+- **Phase F:** Owner Review only; not merge. Merge is Owner-only. Mother #682 remains OPEN / DRAFT / UNMERGED.
+- **Validation:** Structural read-back PASS: all 7 requested content groups present; six Hub/PR pairs 6/6; Phase A–F meanings 6/6; six unique Health State rows; required references resolve; both diagrams and exact closing principle present. Latest exact-head CI: 3 SUCCESS, 2 SKIPPED (not PASS), 2 IN_PROGRESS at first final-head read; no failure observed. CI completion remains pending.
+- **Files:** `ARCHITECTURE.md` (new), `LOOP-STATE.md` (updated), `spider-web/golden-child/APPENDIX-LOOP-RULE.md` (updated).
+- **Owner decision:** Requested architecture map authorized. No merge, default-branch write, deployment, release, publication, workflow dispatch or runtime activation.
+
+
+## Current Loop — INDEPENDENT HUB / RECOVERY / REPORTING CONTRACT (2026-12-28)
+
+- **Loop number:** 019.
+- **Task:** Extend CORE `ARCHITECTURE.md` with Independent Hub Execution, the Recovery Gate, and mandatory reporting after every Phase.
+- **Child PR:** [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785) — OPEN / DRAFT / UNMERGED; direct Parent Mother #682.
+- **Branch:** `feat/six-hub-architecture-map-parent-682-20261228`.
+- **Architecture commit:** `fe5eb132e51b5293384c4b20b7b54a3b5cee3d17`.
+- **Mother evidence:** [LOOP 019 structural record #8133116737](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8133116737); [corrected exact-head workflow tally #8133118227](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8133118227).
+- **Initial exact-head workflow snapshot:** 4 IN_PROGRESS, 1 PENDING, 1 QUEUED, 1 SKIPPED, 0 SUCCESS, 0 FAILURE. Pending/in-progress/queued/skipped are not PASS. A later exact-head run is required after final ledger updates.
+- **Completed exact-head workflow result on `e1a053ad51a9eb19a6f6f8a41222f643d30c7a1e`:** 5 SUCCESS, 2 SKIPPED, 0 FAILURE, 0 pending. SKIPPED checks are not PASS. This result is tied to that exact head; later ledger-only commits require their own exact-head read-back.
+- **Files updated in this loop:** `ARCHITECTURE.md`, `LOOP-STATE.md`, `spider-web/golden-child/APPENDIX-LOOP-RULE.md`.
+- **Independent Hub diagram checks:** six Hub lanes represented; JOIN GATE present; both outcomes present — all PASS after exact-file read-back.
+- **Recovery Gate checks:** VERIFIED / FAILED branches present; three-failure stop limit present; Mother #682 + LOOP-STATE update present — all PASS after exact-file read-back.
+- **Reporting checks:** Phase execution → Six Hub Health → Evidence Collection → dual ledger updates → Owner Report diagram present; 11 template fields preserved; both Owner-decision branches present — PASS after exact-file read-back.
+- **Current Hub Phase:** CORE UNKNOWN; Governance UNKNOWN; Discovery UNKNOWN; CRM UNKNOWN; Publishing UNKNOWN; Presentation UNKNOWN. No phase-transition evidence was found; no phase was inferred.
+- **Current Hub Health:** CORE ACTIVE; Governance PASS; Discovery PASS; CRM PASS; Publishing PASS; Presentation BLOCKED. Evidence is recorded in `ARCHITECTURE.md`; Presentation remains blocked by licence/provenance preflight despite a successful package-validation workflow.
+- **Recovery state:** No Hub is evidenced as currently in RECOVERY. Presentation is BLOCKED, not RECOVERY. No recovery attempt was started in this documentation task.
+- **Policy conflict:** This Owner-directed Architecture rule says one BLOCKED Hub pauses new work across the other Hubs. Existing `OWNER-LAW.md` §4 permits independent eligible work to continue. No Owner-Law edit was made; this stricter Architecture rule is recorded as this workflow's current instruction and the conflict is disclosed for governance reconciliation.
+- **Merge / activation:** No merge, default-branch write, deployment, release, publication, workflow dispatch or runtime activation. Mother #682 remains OPEN / DRAFT / UNMERGED.
+- **Next action:** Do not start new Hub work while Presentation is BLOCKED under the new Join Gate rule. Report the licence/provenance blocker and await Owner direction or approved Recovery scope.
+
+
+## Current Loop — 21-LANE / SIX-HUB / FIFTEEN-TEAM READINESS AUDIT (2026-12-28)
+
+- **Loop:** 020.
+- **Scope:** 21 role lanes = 6 Hubs + 15 Teams; 16 unique repositories / Bridge PRs.
+- **Source:** [21-Lane PageRank Audit](spider-web/audit/PAGERANK-21-LANE-20261227.md); latest exact-head audit workflow on Child #785: [run #52187851998](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/52187851998) SUCCESS.
+- **Reconciliation:** 21/21 role lanes mapped; five Hub/Team pairs co-located; 16/16 unique Bridge PRs CLOSED / MERGED.
+- **Exact Bridge-head workflows:** 27 total — 25 SUCCESS, 2 SKIPPED, 0 FAILURE, 0 pending. SKIPPED is not PASS.
+- **Six-Hub Health:** CORE ACTIVE; Governance PASS; Discovery PASS; CRM PASS; Publishing PASS; Presentation BLOCKED by unresolved licence/provenance preflight.
+- **Six-Hub Phase:** all six UNKNOWN; no current phase-transition evidence.
+- **15 Team operational Health:** T01–T15 UNKNOWN / NOT VERIFIED. Their merged Bridge records and smoke/validation workflows prove documentation/registration only, not live service, agent, API, shared data, event or end-to-end operation.
+- **Join Gate:** BLOCKED / NOT CLEARED. Whole 21-Lane system is NOT READY.
+- **Presentation evidence:** root LICENSE, LICENSE.md, LICENSE.txt and COPYING each returned 404; README labels the Spider Web relationship public navigation/discovery and technical dependency=false. Package validation success does not clear rights/provenance.
+- **Governance conflict:** OWNER-LAW.md §4 allows independent eligible work to continue; Architecture §7 pauses new Hub work when one Hub is BLOCKED. Conflict remains recorded and unresolved; no Owner Law edit.
+- **Child PR:** [#785](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/785), Parent Mother #682, OPEN / DRAFT / UNMERGED. [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) remains OPEN / DRAFT / UNMERGED.
+- **Safety:** No new PR, merge, default-branch write, workflow dispatch, deployment, release, publication, settings change or runtime activation.
+- **Next:** Keep new Hub work paused under the current Architecture Join Gate rule; resolve Presentation licence/provenance and governance conflict, then gather real Team operational evidence before READY can be considered.
+## ঢেউ ১.৫ — Rating Gate / Recovery Stop (2026-12-28)
+
+**Owner request:** Rate the 106 non-fork repositories across the specified 100-point rubric; record category totals and Top 10 only after the Wave 1 source evidence is reconciled. This checkpoint records a stop, not a rating result.
+
+### Evidence gate
+- Mother #682 comment [#8133558473](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8133558473) was re-read before work. It explicitly records Wave 1 as **FAIL / NOT YET RECONCILED**: 438 unique search identities, but per-repository metadata incomplete and the four category counts UNKNOWN.
+- The comment states that the tested list operation returned 100 records at offset 0 and 0 at offset 100; the search index did not supply all required metadata.
+- The preceding assistant statement that 438/438 metadata records were fetched and that 106/332 category totals were confirmed is not supported by that Mother comment. Treat those claimed figures as **UNVERIFIED / UNKNOWN** until an evidence-backed Recovery update is posted to Mother.
+- No newer Wave 1 Recovery PASS evidence was located in the Mother #682 comment history during this check.
+
+### Rating result
+- Non-fork denominator 106: **UNKNOWN / NOT VERIFIED** against the cited Mother evidence.
+- Per-repository rubric scores: **NOT STARTED**.
+- Best (80–100): **UNKNOWN**; Good (50–79): **UNKNOWN**; Weak (<50): **UNKNOWN**.
+- Top 10 repository names and scores: **NOT GENERATED**.
+- Wave 1.5 verdict: **BLOCKED — Recovery Gate**. No score, zero, category or ranking is inferred from missing evidence.
+
+### Scope and safety
+- This update changes only `LOOP-STATE.md` on this Child PR branch.
+- No repository metadata/content was edited; no repository was deleted, archived or renamed; no workflow was dispatched; no merge, deployment, release or publication occurred.
+- Wave 2 remains **NOT AUTHORIZED / NOT STARTED**.
+- Next action: Owner-authorized Wave 1 Recovery must provide complete per-repository metadata evidence and reconcile the four Wave 1 categories to 438 before Wave 1.5 scoring can begin.
+- Mother #682 remains the permanent ledger and must remain OPEN / DRAFT / UNMERGED; merge is Owner-only.
+
+
+## Owner Decision — Wave 1.5 Final Saffron Selection (2026-12-28)
+
+**Owner decision:** The six highest-rated candidates are accepted as the final Saffron six. This selection records their scoring status only; it does not assign a Hub role. **Hub: NOT DECIDED — awaiting a separate Owner decision.** Do not label any of these repositories as a Hub.
+
+**Wave 1.5 scoring outcome**
+- Living non-fork repositories scored: 106/106.
+- Kismis: 28 repositories (score strictly greater than 60).
+- Final Saffron six: Owner accepted the six top-rated candidates from the recorded scoring ledger.
+- Missing scoring fields: 0.
+- Full score ledger and rubric: Mother #682 comment [#8144590573](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8144590573).
+
+| Final Saffron repository | Score |
+|---|---:|
+| `TRTT-LOOP-BOSS-DISCOVERY` | 86/100 |
+| `TRTT-LOOP-BOSS-CORE` | 85/100 |
+| `TRTT-Voyage-Publishing-Website` | 84/100 |
+| `TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-` | 83/100 |
+| `TRTT-LOOP-BOSS-CRM` | 83/100 |
+| `TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER` | 81/100 |
+
+**Scope boundary**
+- This is the final Owner-approved Saffron selection; no Hub designation is made here.
+- Wave 2 remains **NOT STARTED** and requires a later explicit Owner command.
+- This update is delivered in a new Child PR; prior Child PR #788 is not modified.
+- Parent / Mother: [TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+- Merge status is recorded separately from content/read-back status. No merge is claimed unless GitHub confirms it.
+
+
+## Wave 1 — Owner Repository Inventory (Recovery)
+
+- Date: 2026-12-28. Baseline: 436 public repository identities; private repository records are intentionally excluded from this public artifact; duplicate public identities: 0.
+- Enumeration rule: Search identity list is the fixed baseline; each repository is separately fetched from `GET /repos/{owner}/{repo}`. No repository is silently omitted.
+- Classification cut-off: 2026-12-28 UTC. Forks are exclusive and never double-counted. Non-forks: LIVING = pushed within 90 days and not archived; DORMANT = >90 days and ≤2 years since push, not archived, and repository age <2 years; DEAD = archived or >2 years since push.
+- Reconciliation: LIVING 104 + DORMANT 0 + DEAD 0 + FORK 332 = 436 public repositories. Separate public metadata fetches: 436/436 success; named public fetch failures: 0.
+- Owner reconciliation: TRTT-VOYAGE account (GitHub account type User) 436 public repositories; other public owners 0; unknown public owners 0.
+- Open PR counts come from a global Search of open PRs for the Owner account: 9 total across 5 repositories. Per-repository counts are shown below; all other listed repositories have 0.
+- A GitHub language value of `null` means GitHub returned no primary language; it is not a failed metadata fetch.
+
+| Repository | Owner | Fork | Archived | Last push (UTC) | Default branch | Open PRs | Language | Category |
+|---|---|---:|---:|---|---|---:|---|---|
+| [TRTT-VoyageKit-](https://github.com/TRTT-VOYAGE/TRTT-VoyageKit-) | TRTT-VOYAGE | false | false | 2026-12-26T05:46:31Z | main | 0 | null | LIVING |
+| [TRTT-LOOP-BOSS-DISCOVERY](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY) | TRTT-VOYAGE | false | false | 2026-12-27T22:28:29Z | main | 0 | Python | LIVING |
+| [TRTT-VOYAGE-DIAMOND-KING---TRTT-MAGIC-HTML](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING---TRTT-MAGIC-HTML) | TRTT-VOYAGE | false | false | 2026-12-25T23:44:08Z | main | 0 | JavaScript | LIVING |
+| [TRTT-LOOP-BOSS-CRM](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM) | TRTT-VOYAGE | false | false | 2026-12-27T23:00:50Z | main | 1 | JavaScript | LIVING |
+| [TRTT-ASHEN-TOKEN-PROOF](https://github.com/TRTT-VOYAGE/TRTT-ASHEN-TOKEN-PROOF) | TRTT-VOYAGE | false | false | 2026-12-26T00:22:25Z | main | 0 | HTML | LIVING |
+| [TRTT-Python-100](https://github.com/TRTT-VOYAGE/TRTT-Python-100) | TRTT-VOYAGE | false | false | 2026-12-25T23:43:32Z | main | 0 | Python | LIVING |
+| [TRTT-VOYAGE-AMAZON](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AMAZON) | TRTT-VOYAGE | false | false | 2026-12-26T00:08:39Z | main | 0 | JavaScript | LIVING |
+| [TRTTVOYAGE](https://github.com/TRTT-VOYAGE/TRTTVOYAGE) | TRTT-VOYAGE | false | false | 2026-12-25T23:43:37Z | main | 0 | CSS | LIVING |
+| [TRTT-VOYAGE-WEBSITE](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-WEBSITE) | TRTT-VOYAGE | false | false | 2026-12-26T00:09:45Z | main | 0 | null | LIVING |
+| [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | TRTT-VOYAGE | false | false | 2026-12-27T23:28:57Z | main | 1 | Python | LIVING |
+| [TRTT-VOYAGE-Travelpayout](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Travelpayout) | TRTT-VOYAGE | false | false | 2026-12-25T23:43:45Z | main | 0 | JavaScript | LIVING |
+| [j2cl](https://github.com/TRTT-VOYAGE/j2cl) | TRTT-VOYAGE | true | false | 2026-12-25T21:36:17Z | master | 0 | Java | FORK |
+| [TRTT-VOYAGE-APPS](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-APPS) | TRTT-VOYAGE | false | false | 2026-12-25T23:43:16Z | main | 0 | null | LIVING |
+| [TRTT-VOYAGE-ALL-BACK-UP](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP) | TRTT-VOYAGE | false | false | 2026-12-26T00:24:18Z | main | 0 | null | LIVING |
+| [TRTT-VOYAGE-SOFTWEAR](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-SOFTWEAR) | TRTT-VOYAGE | false | false | 2026-12-26T05:46:13Z | main | 0 | null | LIVING |
+| [trtt-bootstrap-responsive-web-framework](https://github.com/TRTT-VOYAGE/trtt-bootstrap-responsive-web-framework) | TRTT-VOYAGE | false | false | 2026-12-25T23:44:58Z | main | 0 | Ruby | LIVING |
+| [TRTT-VOYAGE-CODE-CENTER](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CODE-CENTER) | TRTT-VOYAGE | false | false | 2026-12-26T05:49:23Z | main | 0 | null | LIVING |
+| [TRTT-OPEN-SOURCE-CONTINUATION](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION) | TRTT-VOYAGE | false | false | 2026-12-27T02:39:22Z | main | 0 | Python | LIVING |
+| [TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | TRTT-VOYAGE | false | false | 2026-12-27T22:59:47Z | main | 1 | HTML | LIVING |
+| [TRTT-Spider-API-Directory](https://github.com/TRTT-VOYAGE/TRTT-Spider-API-Directory) | TRTT-VOYAGE | false | false | 2026-12-26T00:11:43Z | main | 0 | Python | LIVING |
+| [TRTT-VOYAGE-AFFILIATE-COMPASS](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AFFILIATE-COMPASS) | TRTT-VOYAGE | false | false | 2026-12-26T05:50:17Z | main | 0 | Ruby | LIVING |
+| [TRTT-LOOP-BOSS-CORE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE) | TRTT-VOYAGE | false | false | 2026-12-28T00:07:44Z | main | 5 | HTML | LIVING |
+| [TRTT-VOYAGE-CRM](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CRM) | TRTT-VOYAGE | false | false | 2026-12-26T00:11:53Z | main | 0 | null | LIVING |
+| [unsloth](https://github.com/TRTT-VOYAGE/unsloth) | TRTT-VOYAGE | true | false | 2026-12-25T18:39:12Z | main | 0 | Python | FORK |
+| [THINKING-ROOM---TRTT-VOYAGE](https://github.com/TRTT-VOYAGE/THINKING-ROOM---TRTT-VOYAGE) | TRTT-VOYAGE | false | false | 2026-12-26T00:08:36Z | main | 0 | TypeScript | LIVING |
+| [trtt-schema-markup-generator](https://github.com/TRTT-VOYAGE/trtt-schema-markup-generator) | TRTT-VOYAGE | false | false | 2026-12-25T23:43:41Z | main | 0 | Python | LIVING |
+| [TRTT-VOYAGE-AGENT-WORK](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK) | TRTT-VOYAGE | false | false | 2026-12-26T00:09:00Z | main | 0 | null | LIVING |
+| [trtt-github-gitops-pr-governance](https://github.com/TRTT-VOYAGE/trtt-github-gitops-pr-governance) | TRTT-VOYAGE | false | false | 2026-12-26T00:09:25Z | main | 0 | null | LIVING |
+| [TRTT-VOYAGE-VOLT-OS](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-VOLT-OS) | TRTT-VOYAGE | false | false | 2026-12-26T05:50:13Z | main | 0 | HTML | LIVING |
+| [TRTT-LOOP-BOSS-PROJECT-DIRECTORY](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY) | TRTT-VOYAGE | false | false | 2026-12-27T22:27:59Z | main | 0 | Python | LIVING |
+| [TRTT-VOYAGE-BLOGGER-BACK-UP](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-BLOGGER-BACK-UP) | TRTT-VOYAGE | false | false | 2026-12-26T05:46:06Z | main | 0 | null | LIVING |
+| [trtt-tailwind-css-design-framework](https://github.com/TRTT-VOYAGE/trtt-tailwind-css-design-framework) | TRTT-VOYAGE | false | false | 2026-12-26T00:22:14Z | main | 0 | null | LIVING |
+| [TRTT-VOYAGE-CODE-BACK-UP](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CODE-BACK-UP) | TRTT-VOYAGE | false | false | 2026-12-26T05:43:11Z | main | 0 | null | LIVING |
+| [TRTT-VOYAGE-DIAMOND-GIFT-STUDIO](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-GIFT-STUDIO) | TRTT-VOYAGE | false | false | 2026-12-26T05:49:29Z | main | 0 | HTML | LIVING |
+| [TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-) | TRTT-VOYAGE | false | false | 2026-12-27T02:33:45Z | main | 0 | HTML | LIVING |
+| [TRTT-VOYAGE-Decision-Evidence-Logs](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs) | TRTT-VOYAGE | false | false | 2026-12-26T05:42:06Z | main | 0 | null | LIVING |
+| [TRTT-LOOP-BOSS-FRAMEWORK](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK) | TRTT-VOYAGE | false | false | 2026-12-27T22:28:03Z | main | 0 | Python | LIVING |
+| [TRTT-VOYAGE-DIAMOND-MEMORY-DIARY](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-MEMORY-DIARY) | TRTT-VOYAGE | false | false | 2026-12-26T05:45:13Z | main | 0 | HTML | LIVING |
+| [trtt-telegram-bot-miniapp-platform](https://github.com/TRTT-VOYAGE/trtt-telegram-bot-miniapp-platform) | TRTT-VOYAGE | false | false | 2026-12-26T00:11:31Z | main | 0 | null | LIVING |
+| [mermaid](https://github.com/TRTT-VOYAGE/mermaid) | TRTT-VOYAGE | true | false | 2026-12-27T02:37:52Z | develop | 0 | TypeScript | FORK |
+| [TRTT-VOYAGE-urban-octo-lamp](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-urban-octo-lamp) | TRTT-VOYAGE | false | false | 2026-12-26T05:42:45Z | main | 0 | null | LIVING |
+| [trtt-erp-crm-business-platform](https://github.com/TRTT-VOYAGE/trtt-erp-crm-business-platform) | TRTT-VOYAGE | false | false | 2026-12-26T00:24:10Z | main | 0 | null | LIVING |
+| [TRTT-VOYAGE-animated-computing-machine](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-animated-computing-machine) | TRTT-VOYAGE | false | false | 2026-12-26T05:40:44Z | main | 0 | null | LIVING |
+| [trtt-local-ai-model-runner](https://github.com/TRTT-VOYAGE/trtt-local-ai-model-runner) | TRTT-VOYAGE | false | false | 2026-12-26T00:08:56Z | main | 0 | null | LIVING |
+| [TRTT-VOYAGE-NEWS-BOT-BACKUP-787950](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-BOT-BACKUP-787950) | TRTT-VOYAGE | false | false | 2026-12-25T23:43:57Z | main | 0 | HTML | LIVING |
+| [TRTT-AIOS-FACTORY-CONTROL-PLANE](https://github.com/TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE) | TRTT-VOYAGE | false | false | 2026-12-26T00:09:42Z | main | 0 | null | LIVING |
+| [TRTT-VOYAGE-GIT-ALL-BACK-UP-THREE](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-THREE) | TRTT-VOYAGE | false | false | 2026-12-26T05:48:10Z | main | 0 | null | LIVING |
+| [TRTT-VOYAGE-GIT-ALL-BACK-UP-ONE](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-ONE) | TRTT-VOYAGE | false | false | 2026-12-26T00:08:32Z | main | 0 | Ruby | LIVING |
+| [TRTT-VOYAGE-GIT-ALL-BACK-UP-TWO](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-TWO) | TRTT-VOYAGE | false | false | 2026-12-26T00:07:44Z | main | 0 | null | LIVING |
+| [trtt-text-to-diagram-flowchart-engine](https://github.com/TRTT-VOYAGE/trtt-text-to-diagram-flowchart-engine) | TRTT-VOYAGE | false | false | 2026-12-26T05:46:52Z | main | 0 | null | LIVING |
+| [TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE) | TRTT-VOYAGE | false | false | 2026-12-26T00:08:16Z | main | 0 | null | LIVING |
+| [trtt-website-sitemap-robots-manager](https://github.com/TRTT-VOYAGE/trtt-website-sitemap-robots-manager) | TRTT-VOYAGE | false | false | 2026-12-26T05:46:48Z | main | 0 | null | LIVING |
+| [TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-) | TRTT-VOYAGE | false | false | 2026-12-26T05:53:22Z | main | 0 | HTML | LIVING |
+| [TRTT-LOOP-BOSS-GRAPH-ENGINE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE) | TRTT-VOYAGE | false | false | 2026-12-27T22:28:10Z | main | 0 | Python | LIVING |
+| [TRTT-VOYAGE-GIT-ALL-BACK-UP-FOUR](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-FOUR) | TRTT-VOYAGE | false | false | 2026-12-26T05:47:47Z | main | 0 | null | LIVING |
+| [prompt-eng-interactive-tutorial](https://github.com/TRTT-VOYAGE/prompt-eng-interactive-tutorial) | TRTT-VOYAGE | true | false | 2026-08-28T05:31:39Z | master | 0 | null | FORK |
+| [trtt-blogger-publishing-automation](https://github.com/TRTT-VOYAGE/trtt-blogger-publishing-automation) | TRTT-VOYAGE | false | false | 2026-12-26T00:26:33Z | main | 0 | null | LIVING |
+| [DR-DK-SAAS-NEW](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW) | TRTT-VOYAGE | false | false | 2026-12-27T14:55:27Z | main | 0 | HTML | LIVING |
+| [trtt-proofdesk](https://github.com/TRTT-VOYAGE/trtt-proofdesk) | TRTT-VOYAGE | false | false | 2026-12-26T00:26:29Z | main | 0 | HTML | LIVING |
+| [TRTT-BUSINESS-OS](https://github.com/TRTT-VOYAGE/TRTT-BUSINESS-OS) | TRTT-VOYAGE | false | false | 2026-12-26T00:10:07Z | main | 0 | null | LIVING |
+| [TRTT-AIOS-QUALITY-GATES](https://github.com/TRTT-VOYAGE/TRTT-AIOS-QUALITY-GATES) | TRTT-VOYAGE | false | false | 2026-12-25T23:43:12Z | main | 0 | null | LIVING |
+| [trtt-free-programming-learning-platform](https://github.com/TRTT-VOYAGE/trtt-free-programming-learning-platform) | TRTT-VOYAGE | false | false | 2026-12-26T05:40:40Z | main | 0 | null | LIVING |
+| [intern-backend-practise](https://github.com/TRTT-VOYAGE/intern-backend-practise) | TRTT-VOYAGE | true | false | 2026-12-14T23:17:44Z | main | 0 | TypeScript | FORK |
+| [TRTT-Spider-SEO-Portal](https://github.com/TRTT-VOYAGE/TRTT-Spider-SEO-Portal) | TRTT-VOYAGE | false | false | 2026-12-26T00:27:58Z | main | 0 | null | LIVING |
+| [TRTT-LOOP-BOSS-WORKFLOW-ENGINE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE) | TRTT-VOYAGE | false | false | 2026-12-27T22:27:42Z | main | 0 | Python | LIVING |
+| [TRTT-README](https://github.com/TRTT-VOYAGE/TRTT-README) | TRTT-VOYAGE | true | false | 2026-12-25T22:11:50Z | main | 0 | null | FORK |
+| [TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | TRTT-VOYAGE | false | false | 2026-12-27T22:39:44Z | main | 0 | HTML | LIVING |
+| [GNM](https://github.com/TRTT-VOYAGE/GNM) | TRTT-VOYAGE | true | false | 2026-12-25T22:13:43Z | main | 0 | Python | FORK |
+| [DK-IDEAS-GODOWN](https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN) | TRTT-VOYAGE | false | false | 2026-12-26T05:58:14Z | main | 0 | HTML | LIVING |
+| [TRTT-AIOS-BLUEPRINT-ENGINE](https://github.com/TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE) | TRTT-VOYAGE | false | false | 2026-12-26T05:49:00Z | main | 0 | HTML | LIVING |
+| [ABU-TAHER](https://github.com/TRTT-VOYAGE/ABU-TAHER) | TRTT-VOYAGE | false | false | 2026-12-26T10:45:24Z | main | 0 | Python | LIVING |
+| [trtt-headless-content-publishing-pipeline](https://github.com/TRTT-VOYAGE/trtt-headless-content-publishing-pipeline) | TRTT-VOYAGE | false | false | 2026-12-26T00:21:19Z | main | 0 | null | LIVING |
+| [Affiliate-Offer-Truth-Verifier](https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier) | TRTT-VOYAGE | false | false | 2026-12-26T00:21:16Z | main | 0 | null | LIVING |
+| [TRTT-LOOP-BOSS-AGENT-ENGINE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE) | TRTT-VOYAGE | false | false | 2026-12-27T22:28:14Z | main | 0 | Python | LIVING |
+| [TRTT-AIOS-REPOSITORY-REGISTRY](https://github.com/TRTT-VOYAGE/TRTT-AIOS-REPOSITORY-REGISTRY) | TRTT-VOYAGE | false | false | 2026-12-26T05:43:39Z | main | 0 | null | LIVING |
+| [TRTT-LOOP-BOSS-GITHUB-INSIGHTS](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS) | TRTT-VOYAGE | false | false | 2026-12-27T22:28:07Z | main | 0 | Python | LIVING |
+| [trtt-react-ui-component-library](https://github.com/TRTT-VOYAGE/trtt-react-ui-component-library) | TRTT-VOYAGE | false | false | 2026-12-26T05:42:17Z | main | 0 | null | LIVING |
+| [trtt-nextjs-web-application-framework](https://github.com/TRTT-VOYAGE/trtt-nextjs-web-application-framework) | TRTT-VOYAGE | false | false | 2026-12-26T05:42:10Z | main | 0 | null | LIVING |
+| [TRTT-GitHub-Studio](https://github.com/TRTT-VOYAGE/TRTT-GitHub-Studio) | TRTT-VOYAGE | false | false | 2026-12-26T05:46:19Z | main | 0 | TypeScript | LIVING |
+| [TRTT-BANGLADESH-PAYMENT-HUB](https://github.com/TRTT-VOYAGE/TRTT-BANGLADESH-PAYMENT-HUB) | TRTT-VOYAGE | false | false | 2026-12-26T05:41:38Z | main | 0 | null | LIVING |
+| [trtt-motherbox-survival](https://github.com/TRTT-VOYAGE/trtt-motherbox-survival) | TRTT-VOYAGE | false | false | 2026-12-26T05:41:43Z | main | 0 | null | LIVING |
+| [TRTT-AIOS-GITOPS-ENGINE](https://github.com/TRTT-VOYAGE/TRTT-AIOS-GITOPS-ENGINE) | TRTT-VOYAGE | false | false | 2026-12-26T05:48:05Z | main | 0 | HTML | LIVING |
+| [trtt-ai-web-crawler-data-extractor](https://github.com/TRTT-VOYAGE/trtt-ai-web-crawler-data-extractor) | TRTT-VOYAGE | false | false | 2026-12-26T05:42:42Z | main | 0 | null | LIVING |
+| [TRTT-50-Projects](https://github.com/TRTT-VOYAGE/TRTT-50-Projects) | TRTT-VOYAGE | true | false | 2026-12-25T22:12:14Z | master | 0 | CSS | FORK |
+| [TRTT-Spider-Repo-Standards](https://github.com/TRTT-VOYAGE/TRTT-Spider-Repo-Standards) | TRTT-VOYAGE | false | false | 2026-12-26T05:44:48Z | main | 0 | null | LIVING |
+| [trtt-ai-model-framework](https://github.com/TRTT-VOYAGE/trtt-ai-model-framework) | TRTT-VOYAGE | false | false | 2026-12-26T05:43:08Z | main | 0 | null | LIVING |
+| [TRTT-Spider-Knowledge-Library](https://github.com/TRTT-VOYAGE/TRTT-Spider-Knowledge-Library) | TRTT-VOYAGE | false | false | 2026-12-26T05:46:59Z | main | 0 | null | LIVING |
+| [device-infra](https://github.com/TRTT-VOYAGE/device-infra) | TRTT-VOYAGE | true | false | 2026-12-25T21:43:14Z | main | 0 | Java | FORK |
+| [trtt-travel-affiliate-link-manager](https://github.com/TRTT-VOYAGE/trtt-travel-affiliate-link-manager) | TRTT-VOYAGE | false | false | 2026-12-26T05:43:42Z | main | 0 | null | LIVING |
+| [trtt-python-django-backend-framework](https://github.com/TRTT-VOYAGE/trtt-python-django-backend-framework) | TRTT-VOYAGE | false | false | 2026-12-26T05:43:27Z | main | 0 | null | LIVING |
+| [news-automation](https://github.com/TRTT-VOYAGE/news-automation) | TRTT-VOYAGE | false | false | 2026-12-27T20:21:04Z | main | 1 | Python | LIVING |
+| [TRTTcontributions](https://github.com/TRTT-VOYAGE/TRTTcontributions) | TRTT-VOYAGE | false | false | 2026-12-26T05:45:10Z | main | 0 | Python | LIVING |
+| [trtt-free-programming-books-library](https://github.com/TRTT-VOYAGE/trtt-free-programming-books-library) | TRTT-VOYAGE | false | false | 2026-12-26T05:44:53Z | main | 0 | null | LIVING |
+| [TRTT-Spider-DOM-Parser](https://github.com/TRTT-VOYAGE/TRTT-Spider-DOM-Parser) | TRTT-VOYAGE | false | false | 2026-12-26T05:46:55Z | main | 0 | null | LIVING |
+| [Private-Algorithm-Free-Utility-Hub](https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub) | TRTT-VOYAGE | false | false | 2026-12-27T22:27:46Z | main | 0 | HTML | LIVING |
+| [trtt-free-api-directory](https://github.com/TRTT-VOYAGE/trtt-free-api-directory) | TRTT-VOYAGE | false | false | 2026-12-26T05:44:59Z | main | 0 | null | LIVING |
+| [financial-services](https://github.com/TRTT-VOYAGE/financial-services) | TRTT-VOYAGE | true | false | 2026-12-25T21:41:18Z | main | 0 | Python | FORK |
+| [AI-Hallucination-Fact-Check-Gatekeeper](https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper) | TRTT-VOYAGE | false | false | 2026-12-26T05:46:20Z | main | 0 | null | LIVING |
+| [Scrapling](https://github.com/TRTT-VOYAGE/Scrapling) | TRTT-VOYAGE | true | false | 2026-12-25T23:59:01Z | main | 0 | Python | FORK |
+| [trtt-seo-technical-audit-engine](https://github.com/TRTT-VOYAGE/trtt-seo-technical-audit-engine) | TRTT-VOYAGE | false | false | 2026-12-26T00:09:13Z | main | 0 | null | LIVING |
+| [trtt-google-search-console-insights](https://github.com/TRTT-VOYAGE/trtt-google-search-console-insights) | TRTT-VOYAGE | false | false | 2026-12-26T00:09:57Z | main | 0 | null | LIVING |
+| [termux-packages](https://github.com/TRTT-VOYAGE/termux-packages) | TRTT-VOYAGE | true | false | 2026-12-02T08:43:27Z | master | 0 | null | FORK |
+| [guava](https://github.com/TRTT-VOYAGE/guava) | TRTT-VOYAGE | true | false | 2026-12-25T21:38:04Z | master | 0 | Java | FORK |
+| [free-programming-books](https://github.com/TRTT-VOYAGE/free-programming-books) | TRTT-VOYAGE | true | false | 2026-12-25T21:40:23Z | main | 0 | Python | FORK |
+| [project-based-learning](https://github.com/TRTT-VOYAGE/project-based-learning) | TRTT-VOYAGE | true | false | 2026-12-25T21:28:28Z | master | 0 | Python | FORK |
+| [closure-compiler](https://github.com/TRTT-VOYAGE/closure-compiler) | TRTT-VOYAGE | true | false | 2026-12-25T21:46:40Z | master | 0 | JavaScript | FORK |
+| [Privacy-Ownership-Controls](https://github.com/TRTT-VOYAGE/Privacy-Ownership-Controls) | TRTT-VOYAGE | false | false | 2026-12-26T00:09:10Z | main | 0 | null | LIVING |
+| [opencv](https://github.com/TRTT-VOYAGE/opencv) | TRTT-VOYAGE | true | false | 2026-12-26T00:13:16Z | 5.x | 0 | C++ | FORK |
+| [computer-science-flash-cards](https://github.com/TRTT-VOYAGE/computer-science-flash-cards) | TRTT-VOYAGE | true | false | 2026-12-26T05:59:02Z | main | 0 | HTML | FORK |
+| [CS-Notes](https://github.com/TRTT-VOYAGE/CS-Notes) | TRTT-VOYAGE | true | false | 2026-11-27T19:44:25Z | master | 0 | null | FORK |
+| [pytorch](https://github.com/TRTT-VOYAGE/pytorch) | TRTT-VOYAGE | true | false | 2026-11-28T03:10:36Z | main | 0 | null | FORK |
+| [courses](https://github.com/TRTT-VOYAGE/courses) | TRTT-VOYAGE | true | false | 2021-03-30T06:51:57Z | master | 0 | null | FORK |
+| [watchface](https://github.com/TRTT-VOYAGE/watchface) | TRTT-VOYAGE | true | false | 2026-12-25T18:33:51Z | main | 0 | Kotlin | FORK |
+| [tunix](https://github.com/TRTT-VOYAGE/tunix) | TRTT-VOYAGE | true | false | 2026-12-25T18:40:45Z | main | 0 | Python | FORK |
+| [Python](https://github.com/TRTT-VOYAGE/Python) | TRTT-VOYAGE | true | false | 2026-12-25T22:12:39Z | master | 0 | Python | FORK |
+| [DeepSelect](https://github.com/TRTT-VOYAGE/DeepSelect) | TRTT-VOYAGE | true | false | 2026-12-25T22:13:56Z | main | 0 | C++ | FORK |
+| [flirextractor](https://github.com/TRTT-VOYAGE/flirextractor) | TRTT-VOYAGE | true | false | 2026-12-25T21:41:14Z | master | 0 | Python | FORK |
+| [javascript-algorithms](https://github.com/TRTT-VOYAGE/javascript-algorithms) | TRTT-VOYAGE | true | false | 2026-12-25T21:35:57Z | master | 0 | JavaScript | FORK |
+| [personal-management-system](https://github.com/TRTT-VOYAGE/personal-management-system) | TRTT-VOYAGE | true | false | 2026-12-25T21:29:19Z | main | 0 | PHP | FORK |
+| [seeder](https://github.com/TRTT-VOYAGE/seeder) | TRTT-VOYAGE | true | false | 2026-12-26T06:45:09Z | master | 0 | PHP | FORK |
+| [opensre](https://github.com/TRTT-VOYAGE/opensre) | TRTT-VOYAGE | true | false | 2026-12-26T05:48:45Z | main | 0 | Python | FORK |
+| [code-catalog-python](https://github.com/TRTT-VOYAGE/code-catalog-python) | TRTT-VOYAGE | true | false | 2026-12-26T06:48:59Z | master | 0 | Python | FORK |
+| [stitch-skills](https://github.com/TRTT-VOYAGE/stitch-skills) | TRTT-VOYAGE | true | false | 2026-12-26T00:26:51Z | main | 0 | TypeScript | FORK |
+| [instagram-agent-skill](https://github.com/TRTT-VOYAGE/instagram-agent-skill) | TRTT-VOYAGE | true | false | 2026-12-26T00:26:11Z | main | 0 | Python | FORK |
+| [posthog-js](https://github.com/TRTT-VOYAGE/posthog-js) | TRTT-VOYAGE | true | false | 2026-12-24T10:07:34Z | main | 0 | TypeScript | FORK |
+| [Python-100-Days](https://github.com/TRTT-VOYAGE/Python-100-Days) | TRTT-VOYAGE | true | false | 2026-07-29T15:18:29Z | master | 0 | null | FORK |
+| [works](https://github.com/TRTT-VOYAGE/works) | TRTT-VOYAGE | true | false | 2026-12-25T23:55:11Z | develop | 0 | TypeScript | FORK |
+| [gh-aw-mcpg](https://github.com/TRTT-VOYAGE/gh-aw-mcpg) | TRTT-VOYAGE | true | false | 2026-12-26T00:03:59Z | main | 0 | Go | FORK |
+| [adk-go](https://github.com/TRTT-VOYAGE/adk-go) | TRTT-VOYAGE | true | false | 2026-12-25T22:16:20Z | main | 0 | Go | FORK |
+| [awesome-python](https://github.com/TRTT-VOYAGE/awesome-python) | TRTT-VOYAGE | true | false | 2026-12-25T22:11:07Z | master | 0 | Python | FORK |
+| [claude-plugins-official](https://github.com/TRTT-VOYAGE/claude-plugins-official) | TRTT-VOYAGE | true | false | 2026-12-25T21:47:13Z | main | 0 | Python | FORK |
+| [bootstrap](https://github.com/TRTT-VOYAGE/bootstrap) | TRTT-VOYAGE | true | false | 2026-12-25T22:10:19Z | main | 0 | JavaScript | FORK |
+| [basalt](https://github.com/TRTT-VOYAGE/basalt) | TRTT-VOYAGE | true | false | 2026-12-25T22:11:03Z | main | 0 | C++ | FORK |
+| [trtt-gitops-evidence-ledger](https://github.com/TRTT-VOYAGE/trtt-gitops-evidence-ledger) | TRTT-VOYAGE | false | false | 2026-12-26T00:07:48Z | main | 0 | null | LIVING |
+| [gitignore](https://github.com/TRTT-VOYAGE/gitignore) | TRTT-VOYAGE | true | false | 2026-12-25T21:38:56Z | main | 0 | null | FORK |
+| [spring-framework](https://github.com/TRTT-VOYAGE/spring-framework) | TRTT-VOYAGE | true | false | 2026-12-25T18:56:42Z | main | 0 | Java | FORK |
+| [diagram-design](https://github.com/TRTT-VOYAGE/diagram-design) | TRTT-VOYAGE | true | false | 2026-12-26T05:52:53Z | main | 0 | HTML | FORK |
+| [swot](https://github.com/TRTT-VOYAGE/swot) | TRTT-VOYAGE | true | false | 2026-12-25T18:53:39Z | master | 0 | Ruby | FORK |
+| [You-Dont-Know-JS](https://github.com/TRTT-VOYAGE/You-Dont-Know-JS) | TRTT-VOYAGE | true | false | 2026-12-25T22:15:12Z | 2nd-ed | 0 | null | FORK |
+| [reactionview](https://github.com/TRTT-VOYAGE/reactionview) | TRTT-VOYAGE | true | false | 2026-12-25T19:07:31Z | main | 0 | Ruby | FORK |
+| [github-readme-stats](https://github.com/TRTT-VOYAGE/github-readme-stats) | TRTT-VOYAGE | true | false | 2026-12-25T21:38:59Z | master | 0 | JavaScript | FORK |
+| [Trtt-frok-from-skill](https://github.com/TRTT-VOYAGE/Trtt-frok-from-skill) | TRTT-VOYAGE | true | false | 2026-12-25T22:11:41Z | main | 0 | Shell | FORK |
+| [akaunting](https://github.com/TRTT-VOYAGE/akaunting) | TRTT-VOYAGE | true | false | 2026-12-25T22:15:02Z | master | 0 | PHP | FORK |
+| [XNNPACK](https://github.com/TRTT-VOYAGE/XNNPACK) | TRTT-VOYAGE | true | false | 2026-12-25T22:15:17Z | master | 0 | C | FORK |
+| [TRTT-OS](https://github.com/TRTT-VOYAGE/TRTT-OS) | TRTT-VOYAGE | true | false | 2026-12-25T22:11:54Z | master | 0 | C | FORK |
+| [TileKernels](https://github.com/TRTT-VOYAGE/TileKernels) | TRTT-VOYAGE | true | false | 2026-12-25T22:11:46Z | main | 0 | Python | FORK |
+| [claude-cookbooks](https://github.com/TRTT-VOYAGE/claude-cookbooks) | TRTT-VOYAGE | true | false | 2026-12-25T21:47:48Z | main | 0 | Jupyter Notebook | FORK |
+| [ARTEX](https://github.com/TRTT-VOYAGE/ARTEX) | TRTT-VOYAGE | true | false | 2026-12-26T05:56:21Z | main | 0 | Go | FORK |
+| [Zero-Trust-Secret-Backup-Guardian](https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian) | TRTT-VOYAGE | false | false | 2026-12-27T22:27:55Z | main | 0 | null | LIVING |
+| [termux.github.io](https://github.com/TRTT-VOYAGE/termux.github.io) | TRTT-VOYAGE | true | false | 2026-07-14T20:53:02Z | master | 0 | null | FORK |
+| [advisory-database](https://github.com/TRTT-VOYAGE/advisory-database) | TRTT-VOYAGE | true | false | 2026-12-25T23:59:04Z | main | 0 | null | FORK |
+| [InvoicePlane](https://github.com/TRTT-VOYAGE/InvoicePlane) | TRTT-VOYAGE | true | false | 2026-12-23T05:30:55Z | develop | 0 | null | FORK |
+| [AFFiNE](https://github.com/TRTT-VOYAGE/AFFiNE) | TRTT-VOYAGE | true | false | 2026-12-24T10:07:12Z | canary | 0 | TypeScript | FORK |
+| [agency-agents](https://github.com/TRTT-VOYAGE/agency-agents) | TRTT-VOYAGE | true | false | 2026-12-25T22:15:22Z | main | 0 | Shell | FORK |
+| [auto-registrar](https://github.com/TRTT-VOYAGE/auto-registrar) | TRTT-VOYAGE | true | false | 2026-12-25T22:11:22Z | master | 0 | Python | FORK |
+| [odoo](https://github.com/TRTT-VOYAGE/odoo) | TRTT-VOYAGE | true | false | 2026-12-25T21:29:46Z | 20.0 | 0 | Python | FORK |
+| [goonami-scanner](https://github.com/TRTT-VOYAGE/goonami-scanner) | TRTT-VOYAGE | true | false | 2026-12-25T21:38:30Z | main | 0 | Go | FORK |
+| [register](https://github.com/TRTT-VOYAGE/register) | TRTT-VOYAGE | true | false | 2026-12-25T19:06:47Z | main | 0 | JavaScript | FORK |
+| [nginx](https://github.com/TRTT-VOYAGE/nginx) | TRTT-VOYAGE | true | false | 2026-12-26T00:05:05Z | master | 0 | C | FORK |
+| [AvaTax-Calc-REST-PHP](https://github.com/TRTT-VOYAGE/AvaTax-Calc-REST-PHP) | TRTT-VOYAGE | true | false | 2026-12-26T00:22:57Z | master | 0 | PHP | FORK |
+| [patchwork](https://github.com/TRTT-VOYAGE/patchwork) | TRTT-VOYAGE | true | false | 2025-12-27T18:07:17Z | gh-pages | 0 | null | FORK |
+| [gh-aw](https://github.com/TRTT-VOYAGE/gh-aw) | TRTT-VOYAGE | true | false | 2026-12-26T00:21:52Z | main | 0 | Go | FORK |
+| [minimind](https://github.com/TRTT-VOYAGE/minimind) | TRTT-VOYAGE | true | false | 2026-12-26T00:12:01Z | master | 0 | Python | FORK |
+| [zx](https://github.com/TRTT-VOYAGE/zx) | TRTT-VOYAGE | true | false | 2026-12-25T18:17:05Z | main | 0 | JavaScript | FORK |
+| [TRTT-LANGCHIAN](https://github.com/TRTT-VOYAGE/TRTT-LANGCHIAN) | TRTT-VOYAGE | true | false | 2026-12-25T22:12:01Z | master | 0 | Python | FORK |
+| [SoulPlayer](https://github.com/TRTT-VOYAGE/SoulPlayer) | TRTT-VOYAGE | true | false | 2026-12-25T22:12:31Z | main | 0 | HTML | FORK |
+| [core](https://github.com/TRTT-VOYAGE/core) | TRTT-VOYAGE | true | false | 2026-12-25T21:45:25Z | dev | 0 | Python | FORK |
+| [jbbmo-Introduction-to-Git-and-GitHub](https://github.com/TRTT-VOYAGE/jbbmo-Introduction-to-Git-and-GitHub) | TRTT-VOYAGE | true | false | 2026-12-25T21:35:33Z | master | 0 | Python | FORK |
+| [kickstart.nvim](https://github.com/TRTT-VOYAGE/kickstart.nvim) | TRTT-VOYAGE | true | false | 2026-12-25T21:35:07Z | master | 0 | Lua | FORK |
+| [MoonTV](https://github.com/TRTT-VOYAGE/MoonTV) | TRTT-VOYAGE | true | false | 2026-12-25T22:13:23Z | main | 0 | TypeScript | FORK |
+| [remark-mermaid-dataurl](https://github.com/TRTT-VOYAGE/remark-mermaid-dataurl) | TRTT-VOYAGE | true | false | 2026-12-25T19:06:08Z | master | 0 | JavaScript | FORK |
+| [llm-usage-bar](https://github.com/TRTT-VOYAGE/llm-usage-bar) | TRTT-VOYAGE | true | false | 2026-12-25T21:33:31Z | main | 0 | Swift | FORK |
+| [edgetunnel](https://github.com/TRTT-VOYAGE/edgetunnel) | TRTT-VOYAGE | true | false | 2026-12-25T21:42:18Z | main | 0 | JavaScript | FORK |
+| [adk-web](https://github.com/TRTT-VOYAGE/adk-web) | TRTT-VOYAGE | true | false | 2026-12-25T22:16:03Z | main | 0 | TypeScript | FORK |
+| [LibreTV](https://github.com/TRTT-VOYAGE/LibreTV) | TRTT-VOYAGE | true | false | 2026-12-25T22:13:27Z | main | 0 | TypeScript | FORK |
+| [cluster-api](https://github.com/TRTT-VOYAGE/cluster-api) | TRTT-VOYAGE | true | false | 2026-12-26T00:05:08Z | main | 0 | Go | FORK |
+| [CLI-Anything](https://github.com/TRTT-VOYAGE/CLI-Anything) | TRTT-VOYAGE | true | false | 2026-12-26T05:57:34Z | main | 0 | Python | FORK |
+| [next.js](https://github.com/TRTT-VOYAGE/next.js) | TRTT-VOYAGE | true | false | 2026-12-25T21:31:20Z | canary | 0 | JavaScript | FORK |
+| [wacrm](https://github.com/TRTT-VOYAGE/wacrm) | TRTT-VOYAGE | true | false | 2026-12-25T18:35:00Z | main | 0 | TypeScript | FORK |
+| [startbootstrap-agency](https://github.com/TRTT-VOYAGE/startbootstrap-agency) | TRTT-VOYAGE | true | false | 2026-12-25T18:54:50Z | master | 0 | Pug | FORK |
+| [stable-diffusion-webui](https://github.com/TRTT-VOYAGE/stable-diffusion-webui) | TRTT-VOYAGE | true | false | 2026-12-25T18:55:32Z | master | 0 | Python | FORK |
+| [sherlock](https://github.com/TRTT-VOYAGE/sherlock) | TRTT-VOYAGE | true | false | 2026-12-25T19:02:34Z | master | 0 | Python | FORK |
+| [BPB-Worker-Panel](https://github.com/TRTT-VOYAGE/BPB-Worker-Panel) | TRTT-VOYAGE | true | false | 2026-12-25T22:14:50Z | main | 0 | TypeScript | FORK |
+| [ant-design](https://github.com/TRTT-VOYAGE/ant-design) | TRTT-VOYAGE | true | false | 2026-12-25T22:11:31Z | master | 0 | TypeScript | FORK |
+| [AntennaPod](https://github.com/TRTT-VOYAGE/AntennaPod) | TRTT-VOYAGE | true | false | 2026-12-25T22:16:27Z | develop | 0 | Java | FORK |
+| [adk-js](https://github.com/TRTT-VOYAGE/adk-js) | TRTT-VOYAGE | true | false | 2026-12-25T22:16:16Z | main | 0 | TypeScript | FORK |
+| [SuiteCRM](https://github.com/TRTT-VOYAGE/SuiteCRM) | TRTT-VOYAGE | true | false | 2026-12-25T22:12:19Z | hotfix | 0 | PHP | FORK |
+| [dolibarr](https://github.com/TRTT-VOYAGE/dolibarr) | TRTT-VOYAGE | true | false | 2026-12-25T23:58:25Z | develop | 0 | PHP | FORK |
+| [DeepTutor](https://github.com/TRTT-VOYAGE/DeepTutor) | TRTT-VOYAGE | true | false | 2026-12-26T05:53:00Z | main | 0 | Python | FORK |
+| [termux-app](https://github.com/TRTT-VOYAGE/termux-app) | TRTT-VOYAGE | true | false | 2026-11-05T09:38:22Z | master | 0 | null | FORK |
+| [github-mcp-server](https://github.com/TRTT-VOYAGE/github-mcp-server) | TRTT-VOYAGE | true | false | 2026-12-25T23:58:22Z | main | 0 | Go | FORK |
+| [analytics](https://github.com/TRTT-VOYAGE/analytics) | TRTT-VOYAGE | true | false | 2026-12-26T00:06:43Z | master | 0 | JavaScript | FORK |
+| [DR-DK-MEMORY-VAULT](https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT) | TRTT-VOYAGE | false | false | 2026-12-26T05:46:10Z | main | 0 | null | LIVING |
+| [javascript-exercises](https://github.com/TRTT-VOYAGE/javascript-exercises) | TRTT-VOYAGE | true | false | 2026-12-25T21:35:54Z | main | 0 | JavaScript | FORK |
+| [magpie](https://github.com/TRTT-VOYAGE/magpie) | TRTT-VOYAGE | true | false | 2026-12-25T21:32:47Z | main | 0 | Go | FORK |
+| [deepseek-recipe](https://github.com/TRTT-VOYAGE/deepseek-recipe) | TRTT-VOYAGE | true | false | 2026-12-25T21:44:12Z | main | 0 | Rust | FORK |
+| [skills](https://github.com/TRTT-VOYAGE/skills) | TRTT-VOYAGE | true | false | 2026-12-26T06:49:37Z | main | 0 | Python | FORK |
+| [wp-erp](https://github.com/TRTT-VOYAGE/wp-erp) | TRTT-VOYAGE | true | false | 2026-12-26T06:45:20Z | develop | 0 | PHP | FORK |
+| [machine-learning](https://github.com/TRTT-VOYAGE/machine-learning) | TRTT-VOYAGE | true | false | 2026-12-26T06:45:20Z | master | 0 | MATLAB | FORK |
+| [Premium-blogger-templates](https://github.com/TRTT-VOYAGE/Premium-blogger-templates) | TRTT-VOYAGE | true | false | 2026-12-26T06:12:26Z | main | 0 | JavaScript | FORK |
+| [JavaScript30](https://github.com/TRTT-VOYAGE/JavaScript30) | TRTT-VOYAGE | true | false | 2026-06-01T07:32:38Z | master | 0 | null | FORK |
+| [worldmonitor](https://github.com/TRTT-VOYAGE/worldmonitor) | TRTT-VOYAGE | true | false | 2026-12-25T18:32:32Z | main | 0 | TypeScript | FORK |
+| [awesome](https://github.com/TRTT-VOYAGE/awesome) | TRTT-VOYAGE | true | false | 2026-12-25T22:11:18Z | main | 0 | null | FORK |
+| [DietPi](https://github.com/TRTT-VOYAGE/DietPi) | TRTT-VOYAGE | true | false | 2026-12-26T00:05:51Z | dev | 0 | Shell | FORK |
+| [hallmark](https://github.com/TRTT-VOYAGE/hallmark) | TRTT-VOYAGE | true | false | 2026-12-26T00:05:57Z | main | 0 | CSS | FORK |
+| [machine-learning-for-software-engineers](https://github.com/TRTT-VOYAGE/machine-learning-for-software-engineers) | TRTT-VOYAGE | true | false | 2026-12-26T00:28:20Z | master | 0 | null | FORK |
+| [macro](https://github.com/TRTT-VOYAGE/macro) | TRTT-VOYAGE | true | false | 2026-12-25T23:56:29Z | main | 0 | Rust | FORK |
+| [erpnext](https://github.com/TRTT-VOYAGE/erpnext) | TRTT-VOYAGE | true | false | 2026-12-26T00:00:57Z | develop | 0 | Python | FORK |
+| [cpp-experiments](https://github.com/TRTT-VOYAGE/cpp-experiments) | TRTT-VOYAGE | true | false | 2026-12-26T06:45:22Z | master | 0 | C++ | FORK |
+| [octocat.github.io](https://github.com/TRTT-VOYAGE/octocat.github.io) | TRTT-VOYAGE | true | false | 2024-08-11T11:57:01Z | master | 0 | null | FORK |
+| [rails-jsdom](https://github.com/TRTT-VOYAGE/rails-jsdom) | TRTT-VOYAGE | true | false | 2026-12-25T19:09:43Z | main | 0 | Ruby | FORK |
+| [ScrewFast](https://github.com/TRTT-VOYAGE/ScrewFast) | TRTT-VOYAGE | true | false | 2026-12-25T22:12:35Z | main | 0 | Astro | FORK |
+| [practice-cpp](https://github.com/TRTT-VOYAGE/practice-cpp) | TRTT-VOYAGE | true | false | 2026-12-26T06:49:09Z | master | 0 | C++ | FORK |
+| [HTMLpaper](https://github.com/TRTT-VOYAGE/HTMLpaper) | TRTT-VOYAGE | true | false | 2022-08-17T09:00:35Z | master | 0 | null | FORK |
+| [openblocks](https://github.com/TRTT-VOYAGE/openblocks) | TRTT-VOYAGE | true | false | 2026-12-25T21:30:34Z | develop | 0 | TypeScript | FORK |
+| [context-mode](https://github.com/TRTT-VOYAGE/context-mode) | TRTT-VOYAGE | true | false | 2026-12-25T21:46:03Z | main | 0 | JavaScript | FORK |
+| [Strata](https://github.com/TRTT-VOYAGE/Strata) | TRTT-VOYAGE | true | false | 2026-12-25T22:12:26Z | main | 0 | C++ | FORK |
+| [ollama](https://github.com/TRTT-VOYAGE/ollama) | TRTT-VOYAGE | true | false | 2026-12-25T21:30:58Z | main | 0 | Go | FORK |
+| [node](https://github.com/TRTT-VOYAGE/node) | TRTT-VOYAGE | true | false | 2026-12-25T21:31:01Z | main | 0 | JavaScript | FORK |
+| [security-audit-skill](https://github.com/TRTT-VOYAGE/security-audit-skill) | TRTT-VOYAGE | true | false | 2026-12-26T00:26:08Z | main | 0 | JavaScript | FORK |
+| [Immutable-Audit-Trail-Changelog-Vault](https://github.com/TRTT-VOYAGE/Immutable-Audit-Trail-Changelog-Vault) | TRTT-VOYAGE | false | false | 2026-12-27T20:15:07Z | main | 0 | Python | LIVING |
+| [system-design-primer](https://github.com/TRTT-VOYAGE/system-design-primer) | TRTT-VOYAGE | true | false | 2026-09-15T01:10:09Z | master | 0 | null | FORK |
+| [c-note](https://github.com/TRTT-VOYAGE/c-note) | TRTT-VOYAGE | true | false | 2026-12-21T16:14:42Z | master | 0 | C | FORK |
+| [vue-element-admin](https://github.com/TRTT-VOYAGE/vue-element-admin) | TRTT-VOYAGE | true | false | 2026-12-25T18:35:44Z | master | 0 | Vue | FORK |
+| [tailwindcss](https://github.com/TRTT-VOYAGE/tailwindcss) | TRTT-VOYAGE | true | false | 2026-12-25T18:47:43Z | main | 0 | TypeScript | FORK |
+| [idurar-erp-crm](https://github.com/TRTT-VOYAGE/idurar-erp-crm) | TRTT-VOYAGE | true | false | 2026-12-25T21:37:10Z | master | 0 | TypeScript | FORK |
+| [prettier](https://github.com/TRTT-VOYAGE/prettier) | TRTT-VOYAGE | true | false | 2026-12-25T21:28:32Z | main | 0 | JavaScript | FORK |
+| [django](https://github.com/TRTT-VOYAGE/django) | TRTT-VOYAGE | true | false | 2026-12-25T21:43:10Z | main | 0 | Python | FORK |
+| [cgm-remote-monitor](https://github.com/TRTT-VOYAGE/cgm-remote-monitor) | TRTT-VOYAGE | true | false | 2026-12-25T21:48:41Z | master | 0 | JavaScript | FORK |
+| [DeskcommCRM](https://github.com/TRTT-VOYAGE/DeskcommCRM) | TRTT-VOYAGE | true | false | 2026-12-26T00:00:19Z | main | 0 | TypeScript | FORK |
+| [TRTT-EvidenceLedger](https://github.com/TRTT-VOYAGE/TRTT-EvidenceLedger) | TRTT-VOYAGE | false | false | 2026-12-26T05:47:50Z | main | 0 | Ruby | LIVING |
+| [employee-switching](https://github.com/TRTT-VOYAGE/employee-switching) | TRTT-VOYAGE | true | false | 2026-12-26T05:56:24Z | master | 0 | PHP | FORK |
+| [or-tools](https://github.com/TRTT-VOYAGE/or-tools) | TRTT-VOYAGE | true | false | 2026-12-25T21:29:43Z | main | 0 | C++ | FORK |
+| [material-ui](https://github.com/TRTT-VOYAGE/material-ui) | TRTT-VOYAGE | true | false | 2026-12-25T21:32:22Z | master | 0 | JavaScript | FORK |
+| [immers](https://github.com/TRTT-VOYAGE/immers) | TRTT-VOYAGE | true | false | 2026-12-25T21:37:07Z | master | 0 | JavaScript | FORK |
+| [freeradius-server](https://github.com/TRTT-VOYAGE/freeradius-server) | TRTT-VOYAGE | true | false | 2026-12-26T00:04:56Z | master | 0 | C | FORK |
+| [plannotator](https://github.com/TRTT-VOYAGE/plannotator) | TRTT-VOYAGE | true | false | 2026-12-26T00:24:53Z | main | 0 | TypeScript | FORK |
+| [firecrawl](https://github.com/TRTT-VOYAGE/firecrawl) | TRTT-VOYAGE | true | false | 2026-12-26T00:24:50Z | main | 0 | TypeScript | FORK |
+| [scikit-learn](https://github.com/TRTT-VOYAGE/scikit-learn) | TRTT-VOYAGE | true | false | 2026-12-25T19:03:18Z | main | 0 | Python | FORK |
+| [DeepInfer](https://github.com/TRTT-VOYAGE/DeepInfer) | TRTT-VOYAGE | true | false | 2026-12-25T22:14:00Z | main | 0 | Python | FORK |
+| [NextChat](https://github.com/TRTT-VOYAGE/NextChat) | TRTT-VOYAGE | true | false | 2026-12-25T22:13:19Z | main | 0 | TypeScript | FORK |
+| [paperclip](https://github.com/TRTT-VOYAGE/paperclip) | TRTT-VOYAGE | true | false | 2026-12-25T21:29:22Z | master | 0 | TypeScript | FORK |
+| [coding-interview-university](https://github.com/TRTT-VOYAGE/coding-interview-university) | TRTT-VOYAGE | true | false | 2026-12-26T00:06:46Z | main | 0 | null | FORK |
+| [vue](https://github.com/TRTT-VOYAGE/vue) | TRTT-VOYAGE | true | false | 2026-12-25T18:36:35Z | main | 0 | TypeScript | FORK |
+| [tailwind-nextjs-starter-blog](https://github.com/TRTT-VOYAGE/tailwind-nextjs-starter-blog) | TRTT-VOYAGE | true | false | 2026-12-25T19:18:36Z | main | 0 | TypeScript | FORK |
+| [openvino](https://github.com/TRTT-VOYAGE/openvino) | TRTT-VOYAGE | true | false | 2026-12-26T00:05:02Z | master | 0 | C++ | FORK |
+| [claw-code](https://github.com/TRTT-VOYAGE/claw-code) | TRTT-VOYAGE | true | false | 2026-12-26T00:25:00Z | main | 0 | Rust | FORK |
+| [DR-DK-AGENT-REGISTRY](https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY) | TRTT-VOYAGE | false | false | 2026-12-26T05:47:36Z | main | 0 | null | LIVING |
+| [potential-octo-computing-machine](https://github.com/TRTT-VOYAGE/potential-octo-computing-machine) | TRTT-VOYAGE | false | false | 2026-12-26T05:47:40Z | main | 0 | null | LIVING |
+| [RepData_PeerAssessment1](https://github.com/TRTT-VOYAGE/RepData_PeerAssessment1) | TRTT-VOYAGE | true | false | 2024-08-17T20:06:41Z | master | 0 | null | FORK |
+| [markdown-core](https://github.com/TRTT-VOYAGE/markdown-core) | TRTT-VOYAGE | true | false | 2024-10-10T15:42:09Z | master | 0 | null | FORK |
+| [cpp-practice](https://github.com/TRTT-VOYAGE/cpp-practice) | TRTT-VOYAGE | true | false | 2026-12-24T10:05:22Z | master | 0 | C++ | FORK |
+| [transformers](https://github.com/TRTT-VOYAGE/transformers) | TRTT-VOYAGE | true | false | 2026-12-25T18:42:21Z | main | 0 | Python | FORK |
+| [solid_cable](https://github.com/TRTT-VOYAGE/solid_cable) | TRTT-VOYAGE | true | false | 2026-12-25T19:00:42Z | main | 0 | Ruby | FORK |
+| [enums](https://github.com/TRTT-VOYAGE/enums) | TRTT-VOYAGE | true | false | 2026-12-25T21:41:44Z | master | 0 | PHP | FORK |
+| [newspaper-bot-tg](https://github.com/TRTT-VOYAGE/newspaper-bot-tg) | TRTT-VOYAGE | true | false | 2026-12-25T21:31:24Z | main | 0 | Python | FORK |
+| [gh-ost](https://github.com/TRTT-VOYAGE/gh-ost) | TRTT-VOYAGE | true | false | 2026-12-25T23:56:26Z | master | 0 | Go | FORK |
+| [trtt-legacy](https://github.com/TRTT-VOYAGE/trtt-legacy) | TRTT-VOYAGE | false | false | 2026-12-26T05:47:33Z | main | 0 | HTML | LIVING |
+| [genomic-read-matching](https://github.com/TRTT-VOYAGE/genomic-read-matching) | TRTT-VOYAGE | true | false | 2026-12-26T06:43:59Z | master | 0 | Python | FORK |
+| [astro-paper](https://github.com/TRTT-VOYAGE/astro-paper) | TRTT-VOYAGE | true | false | 2026-12-25T22:11:26Z | main | 0 | Astro | FORK |
+| [angular](https://github.com/TRTT-VOYAGE/angular) | TRTT-VOYAGE | true | false | 2026-12-25T22:11:37Z | main | 0 | TypeScript | FORK |
+| [erp-utils](https://github.com/TRTT-VOYAGE/erp-utils) | TRTT-VOYAGE | true | false | 2026-12-26T00:28:27Z | main | 0 | null | FORK |
+| [kubernetes](https://github.com/TRTT-VOYAGE/kubernetes) | TRTT-VOYAGE | true | false | 2026-12-25T21:34:43Z | master | 0 | Go | FORK |
+| [three.js](https://github.com/TRTT-VOYAGE/three.js) | TRTT-VOYAGE | true | false | 2026-12-25T18:43:40Z | dev | 0 | JavaScript | FORK |
+| [nocobase](https://github.com/TRTT-VOYAGE/nocobase) | TRTT-VOYAGE | true | false | 2026-12-23T10:35:25Z | v3 | 0 | null | FORK |
+| [practice-python](https://github.com/TRTT-VOYAGE/practice-python) | TRTT-VOYAGE | true | false | 2026-12-24T10:05:27Z | master | 0 | Python | FORK |
+| [tauri](https://github.com/TRTT-VOYAGE/tauri) | TRTT-VOYAGE | true | false | 2026-12-25T18:48:40Z | dev | 0 | Rust | FORK |
+| [spring-petclinic](https://github.com/TRTT-VOYAGE/spring-petclinic) | TRTT-VOYAGE | true | false | 2026-12-25T18:56:04Z | main | 0 | CSS | FORK |
+| [varar](https://github.com/TRTT-VOYAGE/varar) | TRTT-VOYAGE | true | false | 2026-12-25T18:37:53Z | main | 0 | TypeScript | FORK |
+| [vscode](https://github.com/TRTT-VOYAGE/vscode) | TRTT-VOYAGE | true | false | 2026-12-25T18:37:15Z | main | 0 | TypeScript | FORK |
+| [tenancy](https://github.com/TRTT-VOYAGE/tenancy) | TRTT-VOYAGE | true | false | 2026-12-25T18:46:15Z | master | 0 | PHP | FORK |
+| [simple-java-maven-app](https://github.com/TRTT-VOYAGE/simple-java-maven-app) | TRTT-VOYAGE | true | false | 2026-12-25T19:01:23Z | master | 0 | Shell | FORK |
+| [open-design](https://github.com/TRTT-VOYAGE/open-design) | TRTT-VOYAGE | true | false | 2026-12-25T21:30:37Z | main | 0 | TypeScript | FORK |
+| [crm](https://github.com/TRTT-VOYAGE/crm) | TRTT-VOYAGE | true | false | 2026-12-26T00:21:58Z | develop | 0 | JavaScript | FORK |
+| [element-bend-libs](https://github.com/TRTT-VOYAGE/element-bend-libs) | TRTT-VOYAGE | true | false | 2026-12-25T21:42:15Z | main | 0 | Bend | FORK |
+| [system-prompts-and-models-of-ai-tools](https://github.com/TRTT-VOYAGE/system-prompts-and-models-of-ai-tools) | TRTT-VOYAGE | true | false | 2026-12-25T18:46:52Z | main | 0 | null | FORK |
+| [autoclip](https://github.com/TRTT-VOYAGE/autoclip) | TRTT-VOYAGE | true | false | 2026-12-26T05:41:01Z | main | 0 | Python | FORK |
+| [SmartThingsPublic](https://github.com/TRTT-VOYAGE/SmartThingsPublic) | TRTT-VOYAGE | true | false | 2023-07-18T18:42:27Z | master | 0 | null | FORK |
+| [build-your-own-x](https://github.com/TRTT-VOYAGE/build-your-own-x) | TRTT-VOYAGE | true | false | 2026-11-19T05:32:02Z | master | 0 | null | FORK |
+| [teams](https://github.com/TRTT-VOYAGE/teams) | TRTT-VOYAGE | true | false | 2026-12-25T18:49:29Z | develop | 0 | TypeScript | FORK |
+| [rea](https://github.com/TRTT-VOYAGE/rea) | TRTT-VOYAGE | true | false | 2026-12-25T19:09:06Z | main | 0 | TypeScript | FORK |
+| [proot-distro](https://github.com/TRTT-VOYAGE/proot-distro) | TRTT-VOYAGE | true | false | 2026-12-25T19:19:10Z | master | 0 | Python | FORK |
+| [kubevirt](https://github.com/TRTT-VOYAGE/kubevirt) | TRTT-VOYAGE | true | false | 2026-12-26T00:04:59Z | main | 0 | Go | FORK |
+| [orca](https://github.com/TRTT-VOYAGE/orca) | TRTT-VOYAGE | true | false | 2026-12-26T00:20:30Z | main | 0 | TypeScript | FORK |
+| [hermes-agent](https://github.com/TRTT-VOYAGE/hermes-agent) | TRTT-VOYAGE | true | false | 2026-12-25T21:37:36Z | main | 0 | Python | FORK |
+| [bumble](https://github.com/TRTT-VOYAGE/bumble) | TRTT-VOYAGE | true | false | 2026-12-25T22:10:15Z | main | 0 | Python | FORK |
+| [Decepticon](https://github.com/TRTT-VOYAGE/Decepticon) | TRTT-VOYAGE | true | false | 2026-12-25T22:14:36Z | main | 0 | Python | FORK |
+| [agent-browser](https://github.com/TRTT-VOYAGE/agent-browser) | TRTT-VOYAGE | true | false | 2026-12-26T05:58:18Z | main | 0 | Rust | FORK |
+| [BeepAssignment](https://github.com/TRTT-VOYAGE/BeepAssignment) | TRTT-VOYAGE | true | false | 2026-12-15T00:07:45Z | main | 0 | null | FORK |
+| [twenty](https://github.com/TRTT-VOYAGE/twenty) | TRTT-VOYAGE | true | false | 2026-12-23T10:25:55Z | main | 0 | null | FORK |
+| [lubanovic-python](https://github.com/TRTT-VOYAGE/lubanovic-python) | TRTT-VOYAGE | true | false | 2026-12-24T10:06:38Z | master | 0 | Python | FORK |
+| [dsh-our-free-model](https://github.com/TRTT-VOYAGE/dsh-our-free-model) | TRTT-VOYAGE | true | false | 2026-12-24T10:04:44Z | main | 0 | JavaScript | FORK |
+| [traduora](https://github.com/TRTT-VOYAGE/traduora) | TRTT-VOYAGE | true | false | 2026-12-25T18:52:37Z | develop | 0 | TypeScript | FORK |
+| [herb](https://github.com/TRTT-VOYAGE/herb) | TRTT-VOYAGE | true | false | 2026-12-25T22:10:05Z | main | 0 | TypeScript | FORK |
+| [gauzy](https://github.com/TRTT-VOYAGE/gauzy) | TRTT-VOYAGE | true | false | 2026-12-25T21:39:52Z | develop | 0 | TypeScript | FORK |
+| [deno](https://github.com/TRTT-VOYAGE/deno) | TRTT-VOYAGE | true | false | 2026-12-25T21:43:40Z | main | 0 | Rust | FORK |
+| [ksp](https://github.com/TRTT-VOYAGE/ksp) | TRTT-VOYAGE | true | false | 2026-12-25T21:35:03Z | main | 0 | Kotlin | FORK |
+| [opencode](https://github.com/TRTT-VOYAGE/opencode) | TRTT-VOYAGE | true | false | 2026-12-25T21:30:16Z | dev | 0 | TypeScript | FORK |
+| [mermaid-v13](https://github.com/TRTT-VOYAGE/mermaid-v13) | TRTT-VOYAGE | true | false | 2026-12-25T21:32:01Z | mermaid-v13 | 0 | TypeScript | FORK |
+| [linkedom](https://github.com/TRTT-VOYAGE/linkedom) | TRTT-VOYAGE | true | false | 2026-12-25T21:54:22Z | main | 0 | HTML | FORK |
+| [git](https://github.com/TRTT-VOYAGE/git) | TRTT-VOYAGE | true | false | 2026-12-25T21:39:26Z | master | 0 | C | FORK |
+| [IPSender](https://github.com/TRTT-VOYAGE/IPSender) | TRTT-VOYAGE | true | false | 2026-12-26T00:06:00Z | master | 0 | Python | FORK |
+| [awesome-travel-blogging](https://github.com/TRTT-VOYAGE/awesome-travel-blogging) | TRTT-VOYAGE | true | false | 2026-12-26T06:12:31Z | main | 0 | Python | FORK |
+| [erp-cleaner](https://github.com/TRTT-VOYAGE/erp-cleaner) | TRTT-VOYAGE | true | false | 2026-12-26T06:45:05Z | master | 0 | PHP | FORK |
+| [Mobile-GitHub-Trigger-Console](https://github.com/TRTT-VOYAGE/Mobile-GitHub-Trigger-Console) | TRTT-VOYAGE | false | false | 2026-12-27T22:40:26Z | main | 0 | TypeScript | LIVING |
+| [barebones](https://github.com/TRTT-VOYAGE/barebones) | TRTT-VOYAGE | true | false | 2026-12-26T06:49:20Z | master | 0 | CSS | FORK |
+| [claude-mem](https://github.com/TRTT-VOYAGE/claude-mem) | TRTT-VOYAGE | true | false | 2026-12-26T05:41:04Z | main | 0 | TypeScript | FORK |
+| [magnitude](https://github.com/TRTT-VOYAGE/magnitude) | TRTT-VOYAGE | true | false | 2026-12-25T21:33:07Z | main | 0 | Rust | FORK |
+| [jekyll-now](https://github.com/TRTT-VOYAGE/jekyll-now) | TRTT-VOYAGE | true | false | 2026-12-25T21:35:30Z | master | 0 | SCSS | FORK |
+| [linux](https://github.com/TRTT-VOYAGE/linux) | TRTT-VOYAGE | true | false | 2026-12-25T21:33:39Z | master | 0 | C | FORK |
+| [free-nextjs-admin-dashboard](https://github.com/TRTT-VOYAGE/free-nextjs-admin-dashboard) | TRTT-VOYAGE | true | false | 2026-12-25T21:40:46Z | main | 0 | TypeScript | FORK |
+| [LangBot](https://github.com/TRTT-VOYAGE/LangBot) | TRTT-VOYAGE | true | false | 2026-12-25T22:13:31Z | master | 0 | Python | FORK |
+| [ECC](https://github.com/TRTT-VOYAGE/ECC) | TRTT-VOYAGE | true | false | 2026-12-25T22:13:47Z | main | 0 | JavaScript | FORK |
+| [bb-cli](https://github.com/TRTT-VOYAGE/bb-cli) | TRTT-VOYAGE | true | false | 2026-12-25T22:10:59Z | main | 0 | Shell | FORK |
+| [convert2mermaid](https://github.com/TRTT-VOYAGE/convert2mermaid) | TRTT-VOYAGE | true | false | 2026-12-25T21:45:59Z | main | 0 | TypeScript | FORK |
+| [public-apis](https://github.com/TRTT-VOYAGE/public-apis) | TRTT-VOYAGE | true | false | 2026-12-25T19:12:28Z | master | 0 | Python | FORK |
+| [Personal-AI-Governance-Memory-Vault](https://github.com/TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault) | TRTT-VOYAGE | false | false | 2026-12-27T22:27:51Z | main | 0 | null | LIVING |
+| [models](https://github.com/TRTT-VOYAGE/models) | TRTT-VOYAGE | true | false | 2026-11-16T22:46:00Z | master | 0 | null | FORK |
+| [DO180-apps](https://github.com/TRTT-VOYAGE/DO180-apps) | TRTT-VOYAGE | true | false | 2026-08-04T16:12:17Z | master | 0 | null | FORK |
+| [dify](https://github.com/TRTT-VOYAGE/dify) | TRTT-VOYAGE | true | false | 2026-12-23T10:44:37Z | main | 0 | null | FORK |
+| [OpenMausBot](https://github.com/TRTT-VOYAGE/OpenMausBot) | TRTT-VOYAGE | true | false | 2026-12-26T05:51:03Z | main | 0 | TypeScript | FORK |
+| [docker-ghost-template](https://github.com/TRTT-VOYAGE/docker-ghost-template) | TRTT-VOYAGE | true | false | 2026-12-26T06:12:21Z | master | 0 | JavaScript | FORK |
+| [casper-startup-next-door](https://github.com/TRTT-VOYAGE/casper-startup-next-door) | TRTT-VOYAGE | true | false | 2026-12-26T06:12:16Z | master | 0 | CSS | FORK |
+| [erp-api](https://github.com/TRTT-VOYAGE/erp-api) | TRTT-VOYAGE | true | false | 2026-12-26T00:28:23Z | master | 0 | API Blueprint | FORK |
+| [openworker](https://github.com/TRTT-VOYAGE/openworker) | TRTT-VOYAGE | true | false | 2026-12-26T00:13:13Z | main | 0 | Python | FORK |
+| [platform](https://github.com/TRTT-VOYAGE/platform) | TRTT-VOYAGE | true | false | 2026-12-25T21:29:01Z | develop | 0 | TypeScript | FORK |
+| [awesome-design-md](https://github.com/TRTT-VOYAGE/awesome-design-md) | TRTT-VOYAGE | true | false | 2026-12-25T22:11:14Z | main | 0 | null | FORK |
+| [model-viewer](https://github.com/TRTT-VOYAGE/model-viewer) | TRTT-VOYAGE | true | false | 2026-12-25T21:31:42Z | master | 0 | TypeScript | FORK |
+| [docs](https://github.com/TRTT-VOYAGE/docs) | TRTT-VOYAGE | true | false | 2026-12-25T21:42:45Z | main | 0 | TypeScript | FORK |
+| [css-exercises](https://github.com/TRTT-VOYAGE/css-exercises) | TRTT-VOYAGE | true | false | 2026-12-25T21:44:48Z | main | 0 | HTML | FORK |
+| [material-design-icons](https://github.com/TRTT-VOYAGE/material-design-icons) | TRTT-VOYAGE | true | false | 2026-12-25T21:32:25Z | master | 0 | null | FORK |
+| [stimulus](https://github.com/TRTT-VOYAGE/stimulus) | TRTT-VOYAGE | true | false | 2026-12-25T18:54:08Z | main | 0 | TypeScript | FORK |
+| [Claude-BugHunter](https://github.com/TRTT-VOYAGE/Claude-BugHunter) | TRTT-VOYAGE | true | false | 2026-12-25T22:14:41Z | main | 0 | Python | FORK |
+| [termux-tools](https://github.com/TRTT-VOYAGE/termux-tools) | TRTT-VOYAGE | true | false | 2026-12-25T18:44:59Z | master | 0 | Shell | FORK |
+| [adk-recipes](https://github.com/TRTT-VOYAGE/adk-recipes) | TRTT-VOYAGE | true | false | 2026-12-25T22:16:07Z | main | 0 | Python | FORK |
+| [TRTT-GSTACK](https://github.com/TRTT-VOYAGE/TRTT-GSTACK) | TRTT-VOYAGE | true | false | 2026-12-25T22:12:05Z | main | 0 | TypeScript | FORK |
+| [deepseek-harness](https://github.com/TRTT-VOYAGE/deepseek-harness) | TRTT-VOYAGE | true | false | 2026-12-25T21:44:15Z | master | 0 | TypeScript | FORK |
+| [laravel-crm](https://github.com/TRTT-VOYAGE/laravel-crm) | TRTT-VOYAGE | true | false | 2026-12-25T21:34:19Z | 2.2 | 0 | PHP | FORK |
+| [websites](https://github.com/TRTT-VOYAGE/websites) | TRTT-VOYAGE | true | false | 2024-08-21T11:46:47Z | master | 0 | null | FORK |
+| [styleguide](https://github.com/TRTT-VOYAGE/styleguide) | TRTT-VOYAGE | true | false | 2026-12-17T00:45:41Z | gh-pages | 0 | null | FORK |
+| [assembly-and-c](https://github.com/TRTT-VOYAGE/assembly-and-c) | TRTT-VOYAGE | true | false | 2026-12-24T10:05:05Z | master | 0 | Assembly | FORK |
+| [free-programming-books-zh_CN](https://github.com/TRTT-VOYAGE/free-programming-books-zh_CN) | TRTT-VOYAGE | true | false | 2026-12-25T21:40:20Z | main | 0 | null | FORK |
+| [daily_stock_analysis](https://github.com/TRTT-VOYAGE/daily_stock_analysis) | TRTT-VOYAGE | true | false | 2026-12-25T21:44:45Z | main | 0 | Python | FORK |
+| [gatherpress](https://github.com/TRTT-VOYAGE/gatherpress) | TRTT-VOYAGE | true | false | 2026-12-26T00:05:54Z | develop | 0 | PHP | FORK |
+| [nanoclaw](https://github.com/TRTT-VOYAGE/nanoclaw) | TRTT-VOYAGE | true | false | 2026-12-26T00:17:47Z | main | 0 | TypeScript | FORK |
+| [it-cert-automation-practice](https://github.com/TRTT-VOYAGE/it-cert-automation-practice) | TRTT-VOYAGE | true | false | 2026-12-25T21:36:21Z | master | 0 | Python | FORK |
+| [generative-ai-for-beginners](https://github.com/TRTT-VOYAGE/generative-ai-for-beginners) | TRTT-VOYAGE | true | false | 2026-12-25T21:39:29Z | main | 0 | Jupyter Notebook | FORK |
+| [impeccable](https://github.com/TRTT-VOYAGE/impeccable) | TRTT-VOYAGE | true | false | 2026-12-26T05:58:14Z | main | 0 | Rust | FORK |
+| [practice-go](https://github.com/TRTT-VOYAGE/practice-go) | TRTT-VOYAGE | true | false | 2026-12-26T06:49:14Z | master | 0 | Go | FORK |
+| [TRTT-AI-TEAM-PLATFORM](https://github.com/TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM) | TRTT-VOYAGE | false | false | 2026-12-27T22:27:39Z | main | 0 | Python | LIVING |
+| [Complete-Python-3-Bootcamp](https://github.com/TRTT-VOYAGE/Complete-Python-3-Bootcamp) | TRTT-VOYAGE | true | false | 2025-06-24T04:54:16Z | master | 0 | null | FORK |
+| [DR-DK-CORE-KERNEL](https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL) | TRTT-VOYAGE | false | false | 2026-12-26T05:44:45Z | main | 0 | Python | LIVING |
+| [aureuserp](https://github.com/TRTT-VOYAGE/aureuserp) | TRTT-VOYAGE | true | false | 2026-12-26T00:21:55Z | master | 0 | PHP | FORK |
+| [framework](https://github.com/TRTT-VOYAGE/framework) | TRTT-VOYAGE | true | false | 2026-12-26T00:24:57Z | 13.x | 0 | PHP | FORK |
+| [JavaGuide](https://github.com/TRTT-VOYAGE/JavaGuide) | TRTT-VOYAGE | true | false | 2026-12-25T22:13:36Z | main | 0 | JavaScript | FORK |
+| [avatar-service](https://github.com/TRTT-VOYAGE/avatar-service) | TRTT-VOYAGE | true | false | 2026-12-26T06:49:26Z | master | 0 | Python | FORK |
+| [spring-boot](https://github.com/TRTT-VOYAGE/spring-boot) | TRTT-VOYAGE | true | false | 2026-12-25T18:57:26Z | main | 0 | Java | FORK |
+| [flutter](https://github.com/TRTT-VOYAGE/flutter) | TRTT-VOYAGE | true | false | 2026-12-25T21:40:50Z | master | 0 | Dart | FORK |
+| [lean-virtio](https://github.com/TRTT-VOYAGE/lean-virtio) | TRTT-VOYAGE | true | false | 2026-12-25T21:34:16Z | main | 0 | Lean | FORK |
+| [freeCodeCamp](https://github.com/TRTT-VOYAGE/freeCodeCamp) | TRTT-VOYAGE | true | false | 2026-12-25T21:39:56Z | main | 0 | TypeScript | FORK |
+| [mall](https://github.com/TRTT-VOYAGE/mall) | TRTT-VOYAGE | true | false | 2026-12-25T21:32:44Z | master | 0 | Java | FORK |
+| [codex-autorunner](https://github.com/TRTT-VOYAGE/codex-autorunner) | TRTT-VOYAGE | true | false | 2026-12-25T21:46:37Z | main | 0 | Python | FORK |
+| [agent_skills](https://github.com/TRTT-VOYAGE/agent_skills) | TRTT-VOYAGE | true | false | 2026-12-25T22:15:06Z | master | 0 | null | FORK |
+| [superpowers](https://github.com/TRTT-VOYAGE/superpowers) | TRTT-VOYAGE | true | false | 2026-12-26T05:57:27Z | main | 0 | Shell | FORK |
+| [awesome-cheatsheet](https://github.com/TRTT-VOYAGE/awesome-cheatsheet) | TRTT-VOYAGE | true | false | 2026-12-26T06:00:07Z | master | 0 | Python | FORK |
+| [santa-tracker-web](https://github.com/TRTT-VOYAGE/santa-tracker-web) | TRTT-VOYAGE | true | false | 2026-12-22T10:42:16Z | main | 0 | JavaScript | FORK |
+| [bengalgram-ai-automation](https://github.com/TRTT-VOYAGE/bengalgram-ai-automation) | TRTT-VOYAGE | true | false | 2026-12-24T00:02:19Z | main | 0 | Python | FORK |
+| [pwt](https://github.com/TRTT-VOYAGE/pwt) | TRTT-VOYAGE | true | false | 2026-12-25T19:11:48Z | main | 0 | Shell | FORK |
+| [pretender](https://github.com/TRTT-VOYAGE/pretender) | TRTT-VOYAGE | true | false | 2026-12-25T21:28:36Z | master | 0 | Ruby | FORK |
+| [bkash](https://github.com/TRTT-VOYAGE/bkash) | TRTT-VOYAGE | true | false | 2026-12-25T22:10:23Z | master | 0 | PHP | FORK |
+| [caprover](https://github.com/TRTT-VOYAGE/caprover) | TRTT-VOYAGE | true | false | 2026-12-25T22:10:09Z | master | 0 | TypeScript | FORK |
+| [agentfinder-catalog](https://github.com/TRTT-VOYAGE/agentfinder-catalog) | TRTT-VOYAGE | true | false | 2026-12-26T00:00:22Z | main | 0 | Python | FORK |
+| [gh-aw-firewall](https://github.com/TRTT-VOYAGE/gh-aw-firewall) | TRTT-VOYAGE | true | false | 2026-12-25T23:56:56Z | main | 0 | TypeScript | FORK |
+| [dio-lab-open-source](https://github.com/TRTT-VOYAGE/dio-lab-open-source) | TRTT-VOYAGE | true | false | 2026-07-20T14:15:33Z | main | 0 | null | FORK |
+| [termux-boot](https://github.com/TRTT-VOYAGE/termux-boot) | TRTT-VOYAGE | true | false | 2026-01-20T04:43:00Z | master | 0 | null | FORK |
+| [deployment-tracker](https://github.com/TRTT-VOYAGE/deployment-tracker) | TRTT-VOYAGE | true | false | 2026-12-25T23:57:16Z | main | 0 | Go | FORK |
+| [last30days-skill](https://github.com/TRTT-VOYAGE/last30days-skill) | TRTT-VOYAGE | true | false | 2026-12-26T00:26:55Z | main | 0 | Python | FORK |
+| [cpython](https://github.com/TRTT-VOYAGE/cpython) | TRTT-VOYAGE | true | false | 2026-12-26T00:18:04Z | main | 0 | Python | FORK |
+| [t3code](https://github.com/TRTT-VOYAGE/t3code) | TRTT-VOYAGE | true | false | 2026-12-26T00:04:06Z | main | 0 | TypeScript | FORK |
+| [horologist](https://github.com/TRTT-VOYAGE/horologist) | TRTT-VOYAGE | true | false | 2026-12-25T23:54:09Z | main | 0 | Kotlin | FORK |
+| [adk-kotlin](https://github.com/TRTT-VOYAGE/adk-kotlin) | TRTT-VOYAGE | true | false | 2026-12-25T22:16:12Z | main | 0 | Kotlin | FORK |
+| [tutorials](https://github.com/TRTT-VOYAGE/tutorials) | TRTT-VOYAGE | true | false | 2026-12-25T18:39:56Z | master | 0 | Java | FORK |
+| [react](https://github.com/TRTT-VOYAGE/react) | TRTT-VOYAGE | true | false | 2026-12-25T19:08:03Z | main | 0 | JavaScript | FORK |
+| [choosealicense.com](https://github.com/TRTT-VOYAGE/choosealicense.com) | TRTT-VOYAGE | true | false | 2026-12-25T21:48:38Z | gh-pages | 0 | HTML | FORK |
+| [demand](https://github.com/TRTT-VOYAGE/demand) | TRTT-VOYAGE | true | false | 2026-12-25T21:43:44Z | develop | 0 | TypeScript | FORK |
+| [billboard.js](https://github.com/TRTT-VOYAGE/billboard.js) | TRTT-VOYAGE | true | false | 2026-12-25T22:10:54Z | master | 0 | TypeScript | FORK |
+| [app-store-compliance](https://github.com/TRTT-VOYAGE/app-store-compliance) | TRTT-VOYAGE | true | false | 2026-12-26T05:52:57Z | main | 0 | Shell | FORK |
+| [TRTT-DEALS-HUB](https://github.com/TRTT-VOYAGE/TRTT-DEALS-HUB) | TRTT-VOYAGE | false | false | 2026-12-26T05:48:14Z | main | 0 | HTML | LIVING |
+| [plugins](https://github.com/TRTT-VOYAGE/plugins) | TRTT-VOYAGE | true | false | 2026-12-26T06:52:57Z | main | 0 | TypeScript | FORK |
+| [lightflow](https://github.com/TRTT-VOYAGE/lightflow) | TRTT-VOYAGE | true | false | 2026-12-26T07:14:32Z | main | 0 | Python | FORK |
+| [digraph-degree-distribution](https://github.com/TRTT-VOYAGE/digraph-degree-distribution) | TRTT-VOYAGE | true | false | 2026-12-26T06:48:52Z | master | 0 | Python | FORK |
+| [sentiment-classifier-service](https://github.com/TRTT-VOYAGE/sentiment-classifier-service) | TRTT-VOYAGE | true | false | 2026-12-26T06:49:31Z | master | 0 | Shell | FORK |
+| [spark](https://github.com/TRTT-VOYAGE/spark) | TRTT-VOYAGE | true | false | 2026-12-25T18:57:58Z | master | 0 | Scala | FORK |
+| [qmk_firmware](https://github.com/TRTT-VOYAGE/qmk_firmware) | TRTT-VOYAGE | true | false | 2026-12-25T19:11:11Z | master | 0 | C | FORK |
+| [lecture-reference](https://github.com/TRTT-VOYAGE/lecture-reference) | TRTT-VOYAGE | true | false | 2026-12-26T06:44:36Z | master | 0 | null | FORK |
+| [pm-slop](https://github.com/TRTT-VOYAGE/pm-slop) | TRTT-VOYAGE | true | false | 2026-12-25T21:28:58Z | main | 0 | JavaScript | FORK |
+| [infisical](https://github.com/TRTT-VOYAGE/infisical) | TRTT-VOYAGE | true | false | 2026-12-25T21:36:46Z | main | 0 | TypeScript | FORK |
+| [TRTT-AI-Apps](https://github.com/TRTT-VOYAGE/TRTT-AI-Apps) | TRTT-VOYAGE | true | false | 2026-12-25T22:12:10Z | main | 0 | Python | FORK |
+| [googletest](https://github.com/TRTT-VOYAGE/googletest) | TRTT-VOYAGE | true | false | 2026-12-25T21:38:34Z | main | 0 | C++ | FORK |
+| [COMP3206MachineLearningLabs](https://github.com/TRTT-VOYAGE/COMP3206MachineLearningLabs) | TRTT-VOYAGE | true | false | 2017-02-23T11:23:11Z | master | 0 | null | FORK |
+| [flutter_login_ui](https://github.com/TRTT-VOYAGE/flutter_login_ui) | TRTT-VOYAGE | true | false | 2019-09-02T01:33:48Z | master | 0 | null | FORK |
+| [openclaw](https://github.com/TRTT-VOYAGE/openclaw) | TRTT-VOYAGE | true | false | 2026-12-26T00:04:02Z | main | 0 | TypeScript | FORK |
+| [ProgrammingAssignment2](https://github.com/TRTT-VOYAGE/ProgrammingAssignment2) | TRTT-VOYAGE | true | false | 2026-12-26T06:45:22Z | master | 0 | R | FORK |
+| [practice-c](https://github.com/TRTT-VOYAGE/practice-c) | TRTT-VOYAGE | true | false | 2026-12-26T06:49:03Z | master | 0 | C | FORK |
+| [Ghost-Downloader-3](https://github.com/TRTT-VOYAGE/Ghost-Downloader-3) | TRTT-VOYAGE | true | false | 2026-12-26T06:00:49Z | main | 0 | Python | FORK |
+| [tensorflow](https://github.com/TRTT-VOYAGE/tensorflow) | TRTT-VOYAGE | true | false | 2026-12-25T18:45:41Z | master | 0 | C++ | FORK |
+| [roundhouse](https://github.com/TRTT-VOYAGE/roundhouse) | TRTT-VOYAGE | true | false | 2026-12-25T19:05:11Z | main | 0 | Rust | FORK |
+| [gpui](https://github.com/TRTT-VOYAGE/gpui) | TRTT-VOYAGE | true | false | 2026-12-25T21:38:07Z | main | 0 | Rust | FORK |
+| [claude-code-action](https://github.com/TRTT-VOYAGE/claude-code-action) | TRTT-VOYAGE | true | false | 2026-12-25T21:47:52Z | main | 0 | TypeScript | FORK |
+| [bitcoin](https://github.com/TRTT-VOYAGE/bitcoin) | TRTT-VOYAGE | true | false | 2026-12-25T22:10:28Z | master | 0 | C++ | FORK |
+| [developer-roadmap](https://github.com/TRTT-VOYAGE/developer-roadmap) | TRTT-VOYAGE | true | false | 2026-11-27T18:47:20Z | master | 0 | null | FORK |
+| [scientist](https://github.com/TRTT-VOYAGE/scientist) | TRTT-VOYAGE | true | false | 2026-12-25T19:03:51Z | main | 0 | Ruby | FORK |
+| [cli](https://github.com/TRTT-VOYAGE/cli) | TRTT-VOYAGE | true | false | 2026-12-25T21:47:10Z | trunk | 0 | Go | FORK |
+| [eu-air-traffic](https://github.com/TRTT-VOYAGE/eu-air-traffic) | TRTT-VOYAGE | true | false | 2026-12-25T21:41:41Z | main | 0 | Python | FORK |
+| [dotfiles](https://github.com/TRTT-VOYAGE/dotfiles) | TRTT-VOYAGE | true | false | 2026-12-25T21:42:42Z | master | 0 | Shell | FORK |
+| [ipaddr](https://github.com/TRTT-VOYAGE/ipaddr) | TRTT-VOYAGE | true | false | 2026-12-25T22:10:00Z | master | 0 | Ruby | FORK |
+| [C4-PlantUML](https://github.com/TRTT-VOYAGE/C4-PlantUML) | TRTT-VOYAGE | true | false | 2026-12-25T22:14:45Z | master | 0 | PlantUML | FORK |
+| [saas-starter](https://github.com/TRTT-VOYAGE/saas-starter) | TRTT-VOYAGE | true | false | 2026-12-25T19:04:30Z | main | 0 | TypeScript | FORK |
+| [espocrm](https://github.com/TRTT-VOYAGE/espocrm) | TRTT-VOYAGE | true | false | 2026-12-26T00:00:54Z | master | 0 | PHP | FORK |
+| [undici](https://github.com/TRTT-VOYAGE/undici) | TRTT-VOYAGE | true | false | 2026-12-26T05:51:38Z | main | 0 | JavaScript | FORK |
+| [datasharing](https://github.com/TRTT-VOYAGE/datasharing) | TRTT-VOYAGE | true | false | 2026-12-26T06:44:13Z | master | 0 | null | FORK |
+| [docker-nuke](https://github.com/TRTT-VOYAGE/docker-nuke) | TRTT-VOYAGE | true | false | 2020-02-12T03:06:13Z | master | 0 | null | FORK |
+| [ExData_Plotting1](https://github.com/TRTT-VOYAGE/ExData_Plotting1) | TRTT-VOYAGE | true | false | 2024-07-04T20:52:28Z | master | 0 | null | FORK |
+| [erp-pdf-invoice](https://github.com/TRTT-VOYAGE/erp-pdf-invoice) | TRTT-VOYAGE | true | false | 2026-12-26T06:12:36Z | master | 0 | PHP | FORK |
+| [monica](https://github.com/TRTT-VOYAGE/monica) | TRTT-VOYAGE | true | false | 2026-12-25T23:55:14Z | main | 0 | PHP | FORK |
+| [Agent-Reach](https://github.com/TRTT-VOYAGE/Agent-Reach) | TRTT-VOYAGE | true | false | 2026-12-26T00:22:40Z | main | 0 | Python | FORK |
+| [locally-uncensored](https://github.com/TRTT-VOYAGE/locally-uncensored) | TRTT-VOYAGE | true | false | 2026-12-25T21:33:10Z | master | 0 | TypeScript | FORK |
+| [text-to-diagram-site](https://github.com/TRTT-VOYAGE/text-to-diagram-site) | TRTT-VOYAGE | true | false | 2026-12-25T18:44:24Z | master | 0 | TypeScript | FORK |
+| [training-kit](https://github.com/TRTT-VOYAGE/training-kit) | TRTT-VOYAGE | true | false | 2026-12-25T18:41:33Z | main | 0 | HTML | FORK |
+| [n8n](https://github.com/TRTT-VOYAGE/n8n) | TRTT-VOYAGE | true | false | 2026-11-27T22:35:13Z | master | 0 | null | FORK |
+| [casper-gah](https://github.com/TRTT-VOYAGE/casper-gah) | TRTT-VOYAGE | true | false | 2026-12-26T05:57:31Z | master | 0 | CSS | FORK |
+| [rails](https://github.com/TRTT-VOYAGE/rails) | TRTT-VOYAGE | true | false | 2026-12-25T19:10:36Z | main | 0 | Ruby | FORK |
+| [Casper](https://github.com/TRTT-VOYAGE/Casper) | TRTT-VOYAGE | true | false | 2026-12-26T00:06:40Z | master | 0 | CSS | FORK |
+| [langextract](https://github.com/TRTT-VOYAGE/langextract) | TRTT-VOYAGE | true | false | 2026-12-25T21:34:40Z | main | 0 | Python | FORK |
+| [DefinitelyTyped](https://github.com/TRTT-VOYAGE/DefinitelyTyped) | TRTT-VOYAGE | true | false | 2026-12-25T22:13:51Z | master | 0 | TypeScript | FORK |
+| [AutoGPT](https://github.com/TRTT-VOYAGE/AutoGPT) | TRTT-VOYAGE | true | false | 2026-12-25T22:14:54Z | master | 0 | Python | FORK |
+
+
+## Wave 1 — OWNER REPORT (2026-12-28)
+
+- **Loop নম্বর:** Wave 1 Recovery
+- **তারিখ:** 2026-12-28
+- **কোন Hub, কোন Phase:** Repository Inventory / READ-ONLY; Hub Phase: UNKNOWN / NOT PART OF THIS WAVE
+- **কি কাম হইলো:** Public inventory baseline: 436 public identities; each public repository metadata fetched separately; full public per-repository table above; 436/436 public metadata fetch success; 0 named public failures; open PR total 9 across 5 public repositories.
+- **প্রমাণ:** Child PR #787; public duplicate identities 0; exact public table row count 436. Private records are excluded from this public evidence artifact.
+- **চার ভাগ:** LIVING 104; DORMANT 0; DEAD 0; FORK 332. Reconciliation: 104 + 0 + 0 + 332 = 436 public repositories (**PASS**).
+- **Owner অনুযায়ী:** TRTT-VOYAGE (GitHub User account) 436 public repositories; other public owners 0; unknown 0.
+- **Open PRs:** 9 total — CORE 5, CRM 1, Publishing 1, TheRules 1, news-automation 1; other listed repositories 0.
+- **SIX HUB HEALTH:** CORE UNKNOWN; Governance UNKNOWN; Discovery UNKNOWN; CRM UNKNOWN; Publishing UNKNOWN; Presentation UNKNOWN (not reassessed by this repository inventory wave).
+- **BLOCKER আছে কিনা:** No metadata fetch blocker. Language `null` values are GitHub's valid response meaning no primary language detected, not fetch failures.
+- **Mother #682 update:** YES — final evidence comment [#8134149523](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682#issuecomment-8134149523); Mother remains OPEN / DRAFT / UNMERGED.
+- **LOOP-STATE update:** YES — this file only, on Child PR #787.
+- **পরের Loop-এ কি হইবো:** STOP after Wave 1; no Wave 2 until Owner reviews the inventory and explicitly authorizes it.
+- **Owner-এর সিদ্ধান্ত লাগবো কিনা:** হ্যাঁ — review Child PR #787 and decide whether to authorize Wave 2.
+
+**Safety:** No repository was deleted, archived, renamed or edited. No other CORE file changed. No merge, workflow dispatch, deployment, release, publication, settings change or runtime activation. Wave 2 NOT STARTED.
