@@ -308,7 +308,8 @@ Please review the diagram as a structure proposal. Mark corrections before this 
 - [ ] Fork batches are capped at 20 distinct repositories per Child PR.
 - [ ] Parent → Child → Grandchild growth is based on distinct useful work, not artificial multiplication.
 - [ ] Every PR has direct Parent lineage, exact-head checks, rights/security review and return evidence.
-- [ ] Scope-specific merge authority and unresolved policy conflicts are accurately shown.
+- [x] Scope-specific merge authority is accurately shown: Fork Bridge delegation only; Native Hubs and CRM are Owner-only.
+- [ ] Any remaining Hub pause/continuation policy conflict is reconciled before the affected lane starts work.
 - [ ] No automatic sync, runtime integration or deployment is falsely implied.
 
 ## 9. Canonical source documents
