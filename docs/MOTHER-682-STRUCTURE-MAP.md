@@ -172,8 +172,7 @@ A new commit changes the head and invalidates affected exact-head evidence. Re-r
 | `spider-web/mother-task-pool/task-pool.json` | Current task projection |
 | `spider-web/mother-task-pool/task-pool.schema.json` | Task-pool data contract |
 | `spider-web/mother-task-pool/events.jsonl` | Append-only event history |
-| `spider-web/mother-task-pool/event-integrity-overlay.json` | Integrity overlay for documented historical records |
-| `spider-web/mother-task-pool/event-integrity-overlay.json` | Event-integrity overlay; does not replace raw-line SHA-256 proof |
+| `spider-web/mother-task-pool/event-integrity-overlay.json` | Integrity overlay for documented historical records; does not replace raw-line SHA-256 proof |
 
 Recorded task-pool snapshot: **126 tasks** (37 DONE, 1 ACTIVE, 86 QUEUED, 2 BLOCKED, 0 WAITING_FOR_OWNER). Treat this as a dated checkpoint, not a live count; read the current files before making a new status claim.
 
