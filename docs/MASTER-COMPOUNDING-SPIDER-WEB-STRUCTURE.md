@@ -171,40 +171,122 @@ These are historical Bridge registration PRs, not a claim that each Hub is curre
 
 **Graph arithmetic:** 6 Hub lanes + 15 Team lanes = 21 role lanes. Five Hub/Team pairs share a repository/Bridge PR, so the 21 lanes map to 16 unique repository/Bridge targets. The 104-repository native target pool is broader than this 16-target lane registration table; exact per-Hub assignment of every one of the 104 is **NOT ASSERTED** by this diagram and must come from the canonical registry.
 
-### Native PR routing
+### Native PR routing — expanded PNG layout
+
+This section is deliberately split into **three zoomable panels**. Render each Mermaid block separately for a readable PNG; use the combined routing panel for the full Native path. The six Hubs and fifteen Team lanes below follow the recorded 21-lane roster. The 104-repository pool is a target inventory, not a verified one-to-one assignment table.
+
+#### NATIVE ROUTING — PANEL A: six-Hub overview
+
+~~~mermaid
+flowchart TB
+    OWNER["HUMAN OWNER<br/>sets priority and scope"]
+    M["PERMANENT MOTHER #682<br/>OPEN · DRAFT · UNMERGED<br/>execution ledger"]
+    OWNER --> M
+    M --> POOL["104 NATIVE REPOSITORY TARGET POOL<br/>dated inventory baseline"]
+
+    POOL --> CORE["HUB 01 · CORE"]
+    POOL --> GOV["HUB 02 · GOVERNANCE"]
+    POOL --> DISC["HUB 03 · DISCOVERY"]
+    POOL --> CRM["HUB 04 · CRM"]
+    POOL --> PUB["HUB 05 · PUBLISHING"]
+    POOL --> PRES["HUB 06 · PRESENTATION"]
+
+    CORE --> CORELANE["T14 · T13 · T15"]
+    GOV --> GOVLANE["T05 · T06 · T09 · T10"]
+    DISC --> DISCLANE["T01 · T02 · T03 · T04"]
+    CRM --> CRMLANE["T11 · T12"]
+    PUB --> PUBLANE["T07 · T08"]
+    PRES --> PRESLANE["No Team lane assigned in the recorded 15-lane roster"]
+
+    CORELANE --> RETURN["Evidence and status return"]
+    GOVLANE --> RETURN
+    DISCLANE --> RETURN
+    CRMLANE --> RETURN
+    PUBLANE --> RETURN
+    PRESLANE --> RETURN
+    RETURN --> M
+~~~
+
+#### NATIVE ROUTING — PANEL B: Team-lane directory by Hub
+
+~~~mermaid
+flowchart LR
+    subgraph H1["HUB 01 · CORE"]
+        direction TB
+        T14["T14 · CORE / Loop Boss"]
+        T13["T13 · Bounded Automation / QA"]
+        T15["T15 · Evidence / Owner Decision"]
+    end
+    subgraph H2["HUB 02 · GOVERNANCE"]
+        direction TB
+        T05["T05 · TheRules"]
+        T06["T06 · Child PR Contract"]
+        T09["T09 · Feedback / Decision Memory"]
+        T10["T10 · Quality / Trust / Resilience"]
+    end
+    subgraph H3["HUB 03 · DISCOVERY"]
+        direction TB
+        T01["T01 · Discovery"]
+        T02["T02 · Graph Integrity"]
+        T03["T03 · Public Registry"]
+        T04["T04 · Task Planning"]
+    end
+    subgraph H4["HUB 04 · CRM"]
+        direction TB
+        T11["T11 · CRM"]
+        T12["T12 · EPM / ERP Utility"]
+    end
+    subgraph H5["HUB 05 · PUBLISHING"]
+        direction TB
+        T07["T07 · Publishing"]
+        T08["T08 · Publishing Workflow"]
+    end
+    subgraph H6["HUB 06 · PRESENTATION"]
+        direction TB
+        P6["Presentation Hub"]
+        P6NOTE["No Team lane assigned<br/>in the recorded roster"]
+        P6 --> P6NOTE
+    end
+~~~
+
+#### NATIVE ROUTING — PANEL C: task-to-PR lifecycle and evidence return
 
 ~~~mermaid
 flowchart TD
-    M["Mother #682<br/>permanent ledger"] --> H1["CORE Hub"]
-    M --> H2["Governance Hub"]
-    M --> H3["Discovery Hub"]
-    M --> H4["CRM Hub"]
-    M --> H5["Publishing Hub"]
-    M --> H6["Presentation Hub"]
+    INTAKE["Owner-approved request / documented priority"]
+    SCOPE["Select one Native Hub and a mapped Team lane<br/>or record Presentation as Hub-only"]
+    TASK["Define one bounded task<br/>repository · acceptance criteria · evidence plan"]
+    PARENT["Create / identify Parent PR<br/>link direct Parent + Mother #682"]
+    CHILD["Implement one coherent change<br/>one repository · feature branch"]
+    EXACT["Read back exact PR head SHA<br/>diff · changed paths · scope"]
+    CHECKS["Run required checks and tests"]
+    RIGHTS["Review security · privacy · provenance<br/>permissions · repository policy"]
+    GATE{"All mandatory gates pass<br/>on the exact current head?"}
+    REPAIR["Repair the same task / PR<br/>then re-run exact-head checks"]
+    OWNER["OWNER MERGE ONLY<br/>Native Hubs and CRM"]
+    READBACK["Read back merge commit<br/>verify resulting tree"]
+    REPORT["Return evidence, status and next action<br/>to Mother #682 + LOOP-STATE"]
 
-    H1 --> T14["T14 CORE / Loop Boss"]
-    H2 --> T05["T05 Governance"]
-    H3 --> T01["T01 Discovery"]
-    H3 --> T02["T02 Graph Integrity"]
-    H3 --> T03["T03 Public Registry"]
-    H3 --> T04["T04 Task Planning"]
-    H2 --> T06["T06 Child PR Contract"]
-    H5 --> T07["T07 Publishing"]
-    H5 --> T08["T08 Publishing Workflow"]
-    H2 --> T09["T09 Feedback / Decision Memory"]
-    H2 --> T10["T10 Quality / Trust / Resilience"]
-    H4 --> T11["T11 CRM"]
-    H4 --> T12["T12 EPM / ERP Utility"]
-    H1 --> T13["T13 Bounded Automation / QA"]
-    H1 --> T15["T15 Evidence / Owner Decision"]
-
-    TASK["One bounded, evidence-backed task"] --> H1
-    TASK --> H2
-    TASK --> H3
-    TASK --> H4
-    TASK --> H5
-    TASK --> H6
+    INTAKE --> SCOPE --> TASK --> PARENT --> CHILD --> EXACT --> CHECKS --> RIGHTS --> GATE
+    GATE -->|No · failing / missing / stale| REPAIR
+    REPAIR --> EXACT
+    GATE -->|Yes · eligible| OWNER --> READBACK --> REPORT --> M
 ~~~
+
+#### Native routing legend and boundaries
+
+| Element | Meaning |
+|---|---|
+| Mother #682 | Single permanent execution ledger; remains OPEN / DRAFT / UNMERGED |
+| 104 Native pool | Dated target inventory; not proof every repository is assigned or active |
+| Six Hubs | CORE, Governance, Discovery, CRM, Publishing, Presentation |
+| Fifteen Team lanes | T01–T15, grouped exactly as Panels A and B show |
+| Presentation Hub | Present in the six-Hub map; no Team lane is assigned in the currently recorded 15-lane roster |
+| Parent → Child → Grandchild | Meaningful, distinct task lineage; not automatic code or branch ancestry |
+| Native merge authority | Human Owner only, including CRM |
+| Return path | Exact-head evidence, merge read-back, blockers and next action return to Mother #682 |
+
+**PNG suggestion:** export Panel A as the Native overview, Panel B as the Team directory, and Panel C as the operational PR flow. Use a wide landscape canvas for Panel B and a tall canvas for Panels A and C. Do not combine all three into one tiny diagram; the separate panels are intentionally legible at presentation scale.
 
 The role-to-Hub grouping above is a routing view based on the recorded lane structure. It does not prove that the linked repository has a running agent, service, API, shared database or production integration.
 
