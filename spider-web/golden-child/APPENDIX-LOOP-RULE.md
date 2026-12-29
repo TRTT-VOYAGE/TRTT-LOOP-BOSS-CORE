@@ -331,3 +331,19 @@
 - **Files changed:** ARCHITECTURE.md, LOOP-STATE.md, spider-web/golden-child/APPENDIX-LOOP-RULE.md.
 - **Screenshot evidence:** NONE.
 - **Owner decision:** No merge or activation. No new PR was opened. Await Owner decision on the governance conflict and Presentation licence/provenance disposition.
+
+
+## LOOP 021 — DIAMOND KING Permanent Compounding Execution Constitution (2026-12-29)
+
+- **Loop number:** 021
+- **Date:** 2026-12-29
+- **Title:** Add the DIAMOND KING Permanent Compounding Execution Constitution to LOOP BOSS CORE.
+- **PR:** [CORE Child #798](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/798) · Parent / permanent Mother [#682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+- **Status:** OPEN / DRAFT / UNMERGED — Owner review required; local Spider Web Draft-only rule preserved.
+- **Files changed:** `docs/governance/DIAMOND-KING-PERMANENT-CONSTITUTION-v1.md` (new); `README.md`; `LOOP-STATE.md`; this Appendix.
+- **Source provenance:** exact source document blob SHA `ed5c7665ae122ab82c87a1e82f9e681bbf575d27` from `TRTT-DIAMOND-AI-PLATFORM`. Original source text preserved verbatim; local applicability addendum appended.
+- **Local governance:** source Mother #53 is not the local Mother. CORE Mother #682 remains OPEN / DRAFT / UNMERGED. Local law/state/AGENTS and the local Draft-only / Owner-review rule remain controlling.
+- **Checks:** final exact-head checks PENDING; earlier commits are not evidence for the final head. Structural source-preservation and README-link construction were checked; final GitHub read-back and CI must be verified before closure.
+- **Screenshot evidence:** NONE.
+- **Owner decision:** placement authorized; no merge, Ready conversion, deployment, release, publication, workflow dispatch, default-branch write or runtime activation.
+- **Evidence:** [CORE Child #798](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/798) · [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).

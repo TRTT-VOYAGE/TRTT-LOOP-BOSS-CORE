@@ -1027,3 +1027,51 @@ This Child PR changes **only LOOP-STATE.md**. Direct Parent: Mother PR #682. Mot
 - The supplied count phrase “438 repositories. 6 Hubs. 15 Teams.” is retained as Owner framing, explicitly not represented as a live-verified count.
 - No family-member identities or additional private details were added. No default branch was written directly; no merge, release, deployment or external publication action occurred.
 - The inbox review's 22 held images remain held; no unsupported 1-trillion, integration, status, performance or security claims were promoted.
+
+
+## LOOP 021 — DIAMOND KING Permanent Compounding Execution Constitution
+
+- **Date:** 2026-12-29
+- **Title:** Add the Owner-led DIAMOND KING Permanent Compounding Execution Constitution to LOOP BOSS CORE with a local applicability addendum.
+- **PR:** [CORE Child #798](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/798) · Parent / permanent ledger [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+- **Status:** OPEN / DRAFT / UNMERGED — Owner review required. This repository's Spider Web contract keeps assistant-created PRs Draft; no Ready conversion or merge.
+- **Branch:** `docs/add-diamond-king-constitution-20261229`.
+- **Initial implementation head before this checkpoint:** `576fd614677ae4d536f2c7812e0bf53786101cf2`.
+- **Files changed:** `docs/governance/DIAMOND-KING-PERMANENT-CONSTITUTION-v1.md` (new); `README.md`; `LOOP-STATE.md`; `spider-web/golden-child/APPENDIX-LOOP-RULE.md`.
+- **Source provenance:** exact source text from `TRTT-VOYAGE/TRTT-DIAMOND-AI-PLATFORM/DIAMOND-KING-PERMANENT-CONSTITUTION-v1.md`, source blob SHA `ed5c7665ae122ab82c87a1e82f9e681bbf575d27`. Source text retained verbatim; target-repository applicability addendum appended.
+- **Local governance mapping:** source Mother #53 belongs to DIAMOND AI Platform; local permanent Mother is #682. Mother #682 remains OPEN / DRAFT / UNMERGED. Local Owner Law, LOOP-STATE, AGENTS, Mother and platform gates remain controlling. Local Spider Web PR remains Draft / Owner-review-only.
+- **README:** added a prominent link to the full governance document; no image, workflow, application/runtime, secret, setting, branch protection, deployment or release changed.
+- **Checks:** exact-head workflow validation for final PR head PENDING at this checkpoint. Structural source-preservation and Markdown-link read-back performed in the implementation script; independent final read-back and CI result to be recorded in Mother #682.
+- **Owner decision:** placement requested and authorized; PR remains Draft / Unmerged for review. No production or cross-repository action authorized.
+- **Screenshot evidence:** NONE.
+- **Next:** verify final PR head, changed paths, source-preservation, README link, exact-head workflows and Mother #682 ledger. Do not mark DONE until final evidence is reconciled.
+
+
+## LOOP 022 — Meta AI PNG Design Brief for DIAMOND KING Constitution
+
+- **Date:** 2026-12-29
+- **Parent / permanent Mother:** [#682 — MOTHER PR — DIAMOND KING Central PR Ledger & Bridge-to-Loop Control](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+- **Constitution placement Child:** [#798 — CONSTITUTION-021](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/798), OPEN / DRAFT / UNMERGED.
+- **Artifact:** `docs/governance/DIAMOND-KING-CONSTITUTION-PNG-DESIGN-BRIEF.md`.
+- **README:** added direct link to the Meta AI PNG Design Brief.
+- **Purpose:** provide exact poster title, Owner/operations identity, local Mother PR #682 number and full exact title, status lock, compounding-loop copy, visual direction and anti-hallucination rules.
+- **Mother identity rule:** CORE Mother is #682 — “MOTHER PR — DIAMOND KING Central PR Ledger & Bridge-to-Loop Control”. Source-repository Mother #53 must not be mislabeled as CORE Mother.
+- **Status:** design brief prepared for Meta AI; PNG itself NOT GENERATED / NOT ADDED.
+- **Scope:** documentation only; no image generation, GitHub publication, deployment, release, or Mother state change.
+- **Validation:** final exact-head CI and read-back pending; report only after verified.
+
+---
+
+## LOOP 023 — Constitution PNG placed in CORE README
+
+- **Task:** Display the DIAMOND KING Permanent Compounding Execution Constitution image in the README beside the complete Constitution document.
+- **Repository:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`.
+- **Parent / permanent ledger:** Mother PR [#682 — MOTHER PR — DIAMOND KING Central PR Ledger & Bridge-to-Loop Control](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682), permanently OPEN / DRAFT / UNMERGED.
+- **Child PR:** [#798 — CONSTITUTION-021](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/798), OPEN / DRAFT / UNMERGED; this is an additive update to the same Constitution PR, not a duplicate PR.
+- **Image source:** `assets/DIAMOND-KING-PERMANENT-CONSTITUTION-v1png.jpeg`; copied byte-for-byte from the verified existing `main` asset into this PR branch because it was not present at the PR's original base.
+- **README:** added a linked image embed under “DIAMOND KING — Permanent Compounding Execution Constitution”; retained the complete Constitution and PNG design-brief links.
+- **Constitution document:** `docs/governance/DIAMOND-KING-PERMANENT-CONSTITUTION-v1.md` remains included in Child PR #798.
+- **Validation:** source asset fetched from `main`; post-commit README, LOOP-STATE and image-path read-back required. CI/review status must be checked against the new exact head; earlier-head results do not carry forward.
+- **State:** proposed on the existing Child PR branch; not merged or published. Mother #682 remains OPEN / DRAFT / UNMERGED.
+
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
