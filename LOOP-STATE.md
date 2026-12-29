@@ -1027,3 +1027,21 @@ This Child PR changes **only LOOP-STATE.md**. Direct Parent: Mother PR #682. Mot
 - The supplied count phrase “438 repositories. 6 Hubs. 15 Teams.” is retained as Owner framing, explicitly not represented as a live-verified count.
 - No family-member identities or additional private details were added. No default branch was written directly; no merge, release, deployment or external publication action occurred.
 - The inbox review's 22 held images remain held; no unsupported 1-trillion, integration, status, performance or security claims were promoted.
+
+
+## LOOP 021 — DIAMOND KING Permanent Compounding Execution Constitution
+
+- **Date:** 2026-12-29
+- **Title:** Add the Owner-led DIAMOND KING Permanent Compounding Execution Constitution to LOOP BOSS CORE with a local applicability addendum.
+- **PR:** [CORE Child #798](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/798) · Parent / permanent ledger [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+- **Status:** OPEN / DRAFT / UNMERGED — Owner review required. This repository's Spider Web contract keeps assistant-created PRs Draft; no Ready conversion or merge.
+- **Branch:** `docs/add-diamond-king-constitution-20261229`.
+- **Initial implementation head before this checkpoint:** `576fd614677ae4d536f2c7812e0bf53786101cf2`.
+- **Files changed:** `docs/governance/DIAMOND-KING-PERMANENT-CONSTITUTION-v1.md` (new); `README.md`; `LOOP-STATE.md`; `spider-web/golden-child/APPENDIX-LOOP-RULE.md`.
+- **Source provenance:** exact source text from `TRTT-VOYAGE/TRTT-DIAMOND-AI-PLATFORM/DIAMOND-KING-PERMANENT-CONSTITUTION-v1.md`, source blob SHA `ed5c7665ae122ab82c87a1e82f9e681bbf575d27`. Source text retained verbatim; target-repository applicability addendum appended.
+- **Local governance mapping:** source Mother #53 belongs to DIAMOND AI Platform; local permanent Mother is #682. Mother #682 remains OPEN / DRAFT / UNMERGED. Local Owner Law, LOOP-STATE, AGENTS, Mother and platform gates remain controlling. Local Spider Web PR remains Draft / Owner-review-only.
+- **README:** added a prominent link to the full governance document; no image, workflow, application/runtime, secret, setting, branch protection, deployment or release changed.
+- **Checks:** exact-head workflow validation for final PR head PENDING at this checkpoint. Structural source-preservation and Markdown-link read-back performed in the implementation script; independent final read-back and CI result to be recorded in Mother #682.
+- **Owner decision:** placement requested and authorized; PR remains Draft / Unmerged for review. No production or cross-repository action authorized.
+- **Screenshot evidence:** NONE.
+- **Next:** verify final PR head, changed paths, source-preservation, README link, exact-head workflows and Mother #682 ledger. Do not mark DONE until final evidence is reconciled.
