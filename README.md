@@ -29,6 +29,16 @@
 
 ## DIAMOND KING — Permanent Compounding Execution Constitution
 
+<div align="center">
+
+<a href="assets/DIAMOND-KING-PERMANENT-CONSTITUTION-v1png.jpeg">
+  <img src="assets/DIAMOND-KING-PERMANENT-CONSTITUTION-v1png.jpeg" alt="DIAMOND KING — Permanent Compounding Execution Constitution" width="100%" />
+</a>
+
+**♾️👑🔒🕸️👶➡️👶👶🔁📈➕🚫🗑️💎**
+
+</div>
+
 The Owner-led, evidence-first operating constitution is preserved as a versioned governance document, with a repository-specific applicability addendum for this CORE repository.
 
 - **[Read the complete Constitution](docs/governance/DIAMOND-KING-PERMANENT-CONSTITUTION-v1.md)**
