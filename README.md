@@ -32,6 +32,7 @@
 The Owner-led, evidence-first operating constitution is preserved as a versioned governance document, with a repository-specific applicability addendum for this CORE repository.
 
 - **[Read the complete Constitution](docs/governance/DIAMOND-KING-PERMANENT-CONSTITUTION-v1.md)**
+- **[Meta AI PNG Design Brief — Mother PR #682](docs/governance/DIAMOND-KING-CONSTITUTION-PNG-DESIGN-BRIEF.md)** — exact Mother PR name/number, visual copy, art direction and strict accuracy rules.
 - **Permanent local Mother:** [#682 — OPEN / DRAFT / UNMERGED](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682)
 
 > ♾️👑🔒🕸️👶➡️👶👶🔁📈➕🚫🗑️💎  
