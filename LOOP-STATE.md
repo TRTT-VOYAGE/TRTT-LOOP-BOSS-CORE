@@ -1045,3 +1045,17 @@ This Child PR changes **only LOOP-STATE.md**. Direct Parent: Mother PR #682. Mot
 - **Owner decision:** placement requested and authorized; PR remains Draft / Unmerged for review. No production or cross-repository action authorized.
 - **Screenshot evidence:** NONE.
 - **Next:** verify final PR head, changed paths, source-preservation, README link, exact-head workflows and Mother #682 ledger. Do not mark DONE until final evidence is reconciled.
+
+
+## LOOP 022 — Meta AI PNG Design Brief for DIAMOND KING Constitution
+
+- **Date:** 2026-12-29
+- **Parent / permanent Mother:** [#682 — MOTHER PR — DIAMOND KING Central PR Ledger & Bridge-to-Loop Control](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+- **Constitution placement Child:** [#798 — CONSTITUTION-021](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/798), OPEN / DRAFT / UNMERGED.
+- **Artifact:** `docs/governance/DIAMOND-KING-CONSTITUTION-PNG-DESIGN-BRIEF.md`.
+- **README:** added direct link to the Meta AI PNG Design Brief.
+- **Purpose:** provide exact poster title, Owner/operations identity, local Mother PR #682 number and full exact title, status lock, compounding-loop copy, visual direction and anti-hallucination rules.
+- **Mother identity rule:** CORE Mother is #682 — “MOTHER PR — DIAMOND KING Central PR Ledger & Bridge-to-Loop Control”. Source-repository Mother #53 must not be mislabeled as CORE Mother.
+- **Status:** design brief prepared for Meta AI; PNG itself NOT GENERATED / NOT ADDED.
+- **Scope:** documentation only; no image generation, GitHub publication, deployment, release, or Mother state change.
+- **Validation:** final exact-head CI and read-back pending; report only after verified.
