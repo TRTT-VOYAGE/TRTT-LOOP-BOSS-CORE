@@ -27,6 +27,18 @@
 </div>
 
 
+## DIAMOND KING — Permanent Compounding Execution Constitution
+
+The Owner-led, evidence-first operating constitution is preserved as a versioned governance document, with a repository-specific applicability addendum for this CORE repository.
+
+- **[Read the complete Constitution](docs/governance/DIAMOND-KING-PERMANENT-CONSTITUTION-v1.md)**
+- **Permanent local Mother:** [#682 — OPEN / DRAFT / UNMERGED](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682)
+
+> ♾️👑🔒🕸️👶➡️👶👶🔁📈➕🚫🗑️💎  
+> **BISMILLAH FIRST. TRUTH ALWAYS. HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+
+---
+
 ## The Heart Behind TRTT Voyage
 
 <div align="center">
