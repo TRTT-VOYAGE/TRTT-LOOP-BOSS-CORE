@@ -19,7 +19,7 @@ REQUEST_TIMEOUT_SECONDS = 30
 MAX_ATTEMPTS = 3
 BACKOFF_BASE_SECONDS = 1
 BACKOFF_MAX_SECONDS = 8
-RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
+RETRYABLE_STATUS_CODES = {408, 429, 500, 502, 503, 504}
 MARKDOWN_SPECIAL_CHARS = re.compile(r"([*_{}\[\]()#+.!|>~-])")
 
 
@@ -240,13 +240,16 @@ def write_index_if_changed(markdown, output_path=OUTPUT_PATH):
     temporary_path = None
     try:
         with tempfile.NamedTemporaryFile(
-            mode="w", encoding="utf-8", newline="\n", dir=directory,
+            mode="w+", encoding="utf-8", newline="\n", dir=directory,
             prefix=prefix, suffix=".tmp", delete=False,
         ) as temporary_file:
             temporary_path = temporary_file.name
             temporary_file.write(markdown)
             temporary_file.flush()
             os.fsync(temporary_file.fileno())
+            temporary_file.seek(0)
+            if temporary_file.read() != markdown:
+                raise OSError("Temporary index validation failed.")
         os.replace(temporary_path, destination)
         temporary_path = None
     finally:
