@@ -1111,7 +1111,7 @@ This Child PR changes **only LOOP-STATE.md**. Direct Parent: Mother PR #682. Mot
 - **Branch/base:** `docs/loop-025-copy-friendly-output-law-20270101` → `main`.
 - **Owner idea:** default every ordinary response to a copy-ready block because mobile copying is difficult.
 - **DIAMOND KING idea:** standardize one primary plain-text copy block and phone-readable evidence reports, with explicit exceptions for code, writing artifacts and requested visual/interactive outputs.
-- **Changed paths:** `governance/docs/COPY-FRIENDLY-OUTPUT-LAW.md`, `OWNER-LAW.md`, `AGENTS.md`, and this `LOOP-STATE.md) checkpoint.
+- **Changed paths:** `governance/docs/COPY-FRIENDLY-OUTPUT-LAW.md`, `OWNER-LAW.md`, `AGENTS.md`, and this `LOOP-STATE.md` checkpoint.
 - **Implementation head before this checkpoint:** `77f048000effc28a401f0756a221b470bd7c80e7`.
 - **PR state:** OPEN / DRAFT / UNMERGED; exact final head and exact-head CI must be read back after this checkpoint commit. Mother #682 remains OPEN / DRAFT / UNMERGED.
 - **Validation:** documentation structure/read-back pending; CI result NOT VERIFIED at this checkpoint.
