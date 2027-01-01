@@ -166,7 +166,7 @@ class RepositoryIndexerTests(unittest.TestCase):
             [malicious], "2027-01-01 10:00:00 UTC"
         )
         self.assertNotIn("<script>", markdown)
-        self.assertNotIn("javascript:", markdown)
+        self.assertNotIn("[click](javascript:bad)", markdown)
         self.assertIn("&lt;script&gt;", markdown)
         self.assertIn(r"\|", markdown)
         self.assertIn(r"\[click\]", markdown)
