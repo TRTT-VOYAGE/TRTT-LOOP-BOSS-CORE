@@ -32,4 +32,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run bounded regression suite
-        run: python operations/scripts/regression_test_runner.py --tests tests --timeout 900 --json
+        run: python operations/scripts/regression_test_runner.py --tests operations/tests --timeout 900 --json
