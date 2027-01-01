@@ -9,34 +9,36 @@ import regression_test_runner as runner
 
 
 class RegressionRunnerTests(unittest.TestCase):
-    def test_fixed_command_uses_no_shell(self):
+    def test_fixed_command_uses_no_shell_and_repository_root(self):
         completed = subprocess.CompletedProcess(args=[], returncode=0, stdout="OK", stderr="")
         with patch.object(runner.subprocess, "run", return_value=completed) as execute:
-            result = runner.run_regression_suite(runner.ROOT / "tests", timeout=45)
+            result = runner.run_regression_suite(runner.ROOT / "operations" / "tests", timeout=45)
         self.assertEqual(result["status"], "PASS")
         args, kwargs = execute.call_args
         self.assertEqual(args[0][1:4], ["-m", "unittest", "discover"])
         self.assertFalse(kwargs["shell"])
         self.assertEqual(kwargs["timeout"], 45)
         self.assertEqual(kwargs["cwd"], runner.ROOT)
+        self.assertIn(str(runner.ROOT / "operations"), kwargs["env"]["PYTHONPATH"].split(__import__("os").pathsep))
+        self.assertIn(str(runner.ROOT), kwargs["env"]["PYTHONPATH"].split(__import__("os").pathsep))
 
     def test_nonzero_exit_is_fail(self):
         completed = subprocess.CompletedProcess(args=[], returncode=2, stdout="", stderr="failure")
         with patch.object(runner.subprocess, "run", return_value=completed):
-            result = runner.run_regression_suite(runner.ROOT / "tests")
+            result = runner.run_regression_suite(runner.ROOT / "operations" / "tests")
         self.assertEqual(result["status"], "FAIL")
         self.assertEqual(result["return_code"], 2)
 
     def test_timeout_is_reported(self):
         with patch.object(runner.subprocess, "run", side_effect=subprocess.TimeoutExpired("python", 10, output="partial")):
-            result = runner.run_regression_suite(runner.ROOT / "tests", timeout=10)
+            result = runner.run_regression_suite(runner.ROOT / "operations" / "tests", timeout=10)
         self.assertEqual(result["status"], "TIMEOUT")
         self.assertIsNone(result["return_code"])
 
     def test_timeout_bounds_are_enforced(self):
         for value in (0, 901, True, "30"):
             with self.subTest(value=value), self.assertRaises(ValueError):
-                runner.run_regression_suite(runner.ROOT / "tests", timeout=value)
+                runner.run_regression_suite(runner.ROOT / "operations" / "tests", timeout=value)
 
     def test_rejects_directory_outside_repository(self):
         with self.assertRaises(ValueError): runner.run_regression_suite(Path("/tmp"))
