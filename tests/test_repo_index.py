@@ -4,7 +4,7 @@ import json
 import os
 import tempfile
 import unittest
-from unittest.mock import call, patch
+from unittest.mock import patch
 
 from scripts import update_repo_index
 
