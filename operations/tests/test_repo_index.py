@@ -159,7 +159,7 @@ class RepositoryIndexerTests(unittest.TestCase):
     def test_markdown_escapes_html_and_markdown_in_untrusted_fields(self):
         malicious = repository(
             name="repo[one]",
-            description="<script>alert(1)</script> | [click](javascript:bad) code **bold**",
+            description="<script>alert(1)</script> | [click](javascript:bad) " + chr(96) + "code" + chr(96) + " **bold**",
         )
         malicious["html_url"] = "https://github.com/TRTT-VOYAGE/repo[one]"
         markdown = update_repo_index.build_markdown(
