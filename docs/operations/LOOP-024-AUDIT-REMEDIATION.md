@@ -61,3 +61,15 @@ Implementation PASS requires:
 4. A separate, explicitly authorized first live sync with output and generated PR read-back. Until then, live-sync acceptance remains NOT TESTED.
 
 **Status at document creation:** IMPLEMENTATION IN PROGRESS; CI NOT YET VERIFIED; LIVE SYNC NOT TESTED.
+
+
+## Verification snapshot — source/test commit
+
+**Source/test commit:** `910165a3e6b9f0ad9d8922a60294ea1dbd7f1396`  
+**Focused indexer suite:** PASS — 15/15 tests, Python 3.11; [job log](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/53178856249/job/164677707569).  
+**Bounded regression suite:** PASS — 654 tests, 1 suite-level skip, return code 0; [job log](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/53178856196/job/164677707259).  
+**Documentation build:** PASS; [job log](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/53178856204/job/164677707513).
+
+The first test run on the earlier branch head exposed one incorrect test expectation around literal backticks. The assertion and escaping implementation were corrected, then the 15 focused tests and 654-test regression suite passed on the source/test commit above. The evidence-pack, Appendix and LOOP-STATE documentation commits that follow require their own final exact-head CI read-back; the earlier run is not substituted for that final check.
+
+The first live API sync remains **NOT TESTED**.
