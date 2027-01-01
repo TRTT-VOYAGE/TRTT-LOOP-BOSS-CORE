@@ -27,6 +27,12 @@
 </div>
 
 
+## LOOP-024 — Master Repository Indexer Handover
+
+[Meta AI audit handover — implementation, exact-head CI evidence, data boundaries and audit checklist](docs/operations/LOOP-024-META-AI-HANDOVER.md).
+
+---
+
 ## DIAMOND KING — Permanent Compounding Execution Constitution
 
 <div align="center">
@@ -947,3 +953,12 @@ This directory connects the Owner profile, governance source, orchestration core
 - **Open-source continuation and independent builds:** [TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION)
 
 **Operating boundary:** HUMAN LEADS. AI ASSISTS. GITHUB PROVES. NO CHEATING. Draft-only work; every test result must be evidenced. Untested checks stay NOT TESTED. Only the human Owner may merge.
+
+## Master Original Repository Index
+
+The live [Master Original Repository Index](MASTER-REPO-INDEX.md) is generated from the GitHub REST API with full pagination and excludes repositories marked as forks. Its scheduled workflow opens a Draft PR only when the inventory changes; it does not write directly to `main`.
+
+Implementation and evidence: [Master Repository Index Automation](docs/operations/MASTER-REPO-INDEX-AUTOMATION.md).
+
+**Attribution (as supplied by the Owner):** Abu Taher (@TRTT-VOYAGE) — Sovereign Relay Architect & Merge Seal · Meta AI — Auditor · Gemini — Feature Planner · ChatGPT GPT-6 — Code Factory.
+

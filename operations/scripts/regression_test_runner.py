@@ -8,13 +8,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_TEST_DIR = "tests"
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_TEST_DIR = "operations/tests"
 MAX_TIMEOUT_SECONDS = 900
 
 
@@ -36,9 +37,17 @@ def run_regression_suite(test_dir: Path, timeout: int = 300) -> dict:
         raise ValueError("test directory must be an existing directory inside the repository")
     relative = resolved.relative_to(ROOT)
     command = [sys.executable, "-m", "unittest", "discover", "-s", str(relative), "-v"]
+    env = os.environ.copy()
+    search_paths = [str(ROOT / "operations"), str(ROOT / "engine" / "control-plane"), str(ROOT / "engine" / "src"), str(ROOT / "engine"), str(ROOT)]
+    if env.get("PYTHONPATH"):
+        search_paths.append(env["PYTHONPATH"])
+    env["PYTHONPATH"] = os.pathsep.join(search_paths)
     started = time.monotonic()
     try:
-        completed = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=timeout, check=False, shell=False)
+        completed = subprocess.run(
+            command, cwd=ROOT, env=env, capture_output=True, text=True,
+            timeout=timeout, check=False, shell=False,
+        )
         return {"schema_version":"1.0", "status":"PASS" if completed.returncode == 0 else "FAIL", "return_code":completed.returncode, "duration_seconds":round(time.monotonic()-started,3), "timeout_seconds":timeout, "command":command, "stdout":completed.stdout, "stderr":completed.stderr}
     except subprocess.TimeoutExpired as exc:
         return {"schema_version":"1.0", "status":"TIMEOUT", "return_code":None, "duration_seconds":round(time.monotonic()-started,3), "timeout_seconds":timeout, "command":command, "stdout":exc.stdout.decode(errors="replace") if isinstance(exc.stdout,bytes) else (exc.stdout or ""), "stderr":exc.stderr.decode(errors="replace") if isinstance(exc.stderr,bytes) else (exc.stderr or "")}
