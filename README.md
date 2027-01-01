@@ -6,6 +6,10 @@
 
 </div>
 
+## Owner Law — Authority and Loop Continuity
+
+[Read OWNER-LAW.md](OWNER-LAW.md) for the human Owner's authority, permanent Mother lock, and evidence-first operating rules, including the **NOT VERIFIED external handover continuity rule**. An unavailable Gist is never treated as read or verified.
+
 <div align="center">
 
 <a href="https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/Diamond%20AI%E0%A5%A4%20%20%F0%9F%A4%96%F0%9F%92%8E.jpeg">
