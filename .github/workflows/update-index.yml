@@ -34,8 +34,6 @@ jobs:
       - name: Commit the index on a feature branch and open a Draft PR
         env:
           GH_TOKEN: ${{ github.token }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_RUN_ID: ${{ github.run_id }}
         shell: bash
         run: |
           git add -- MASTER-REPO-INDEX.md
