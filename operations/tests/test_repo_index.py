@@ -197,6 +197,42 @@ class RepositoryIndexerTests(unittest.TestCase):
             with open(output_path, "r", encoding="utf-8") as output_file:
                 self.assertEqual(output_file.read(), original)
 
+    def test_temporary_output_is_validated_before_replace(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output_path = os.path.join(directory, "MASTER-REPO-INDEX.md")
+            with open(output_path, "w", encoding="utf-8") as output_file:
+                output_file.write("old complete contents")
+            real_named_temp = update_repo_index.tempfile.NamedTemporaryFile
+
+            class CorruptingTemporaryFile:
+                def __init__(self, **kwargs):
+                    self.handle = real_named_temp(**kwargs)
+                    self.name = self.handle.name
+
+                def __enter__(self):
+                    self.handle.__enter__()
+                    return self
+
+                def __exit__(self, exc_type, exc_value, traceback):
+                    return self.handle.__exit__(exc_type, exc_value, traceback)
+
+                def __getattr__(self, name):
+                    return getattr(self.handle, name)
+
+                def read(self, *args, **kwargs):
+                    return "corrupted temporary output"
+
+            with patch(
+                "scripts.update_repo_index.tempfile.NamedTemporaryFile",
+                side_effect=lambda **kwargs: CorruptingTemporaryFile(**kwargs),
+            ), patch("scripts.update_repo_index.os.replace") as replace:
+                with self.assertRaisesRegex(OSError, "validation failed"):
+                    update_repo_index.write_index_if_changed("new contents", output_path)
+            replace.assert_not_called()
+            with open(output_path, "r", encoding="utf-8") as output_file:
+                self.assertEqual(output_file.read(), "old complete contents")
+            self.assertEqual(os.listdir(directory), ["MASTER-REPO-INDEX.md"])
+
     def test_atomic_write_replaces_complete_file(self):
         with tempfile.TemporaryDirectory() as directory:
             output_path = os.path.join(directory, "MASTER-REPO-INDEX.md")
