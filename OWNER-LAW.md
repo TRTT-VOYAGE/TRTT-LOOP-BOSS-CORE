@@ -30,3 +30,8 @@ The human Owner is the final decision-maker for project goals, priorities, desig
 
 ## 7. Evidence standard
 Record repository, branch, PR number, exact head SHA, changed paths, checks actually run, review state, blockers and next action. Use PASS, FAIL, NOT TESTED, NOT VERIFIED or BLOCKED accurately. An opened PR is not a merge, deployment, runtime integration or proof of completion.
+
+
+## 8. Copy-friendly output
+
+For user-facing project chat responses, follow [Copy-Friendly Output Law](governance/docs/COPY-FRIENDLY-OUTPUT-LAW.md). Default to one copy-ready fenced text block, especially for mobile users; avoid tables and decorative-only boxes. Keep reports concise and evidence-led. Apply the documented exceptions for code, writing artifacts, and requested visual/interactive outputs.
