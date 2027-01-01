@@ -20,7 +20,11 @@ class RegressionRunnerTests(unittest.TestCase):
         self.assertEqual(kwargs["timeout"], 45)
         self.assertEqual(kwargs["cwd"], runner.ROOT)
         self.assertIn(str(runner.ROOT / "operations"), kwargs["env"]["PYTHONPATH"].split(__import__("os").pathsep))
-        self.assertIn(str(runner.ROOT), kwargs["env"]["PYTHONPATH"].split(__import__("os").pathsep))
+        paths = kwargs["env"]["PYTHONPATH"].split(__import__("os").pathsep)
+        self.assertIn(str(runner.ROOT), paths)
+        self.assertIn(str(runner.ROOT / "engine" / "control-plane"), paths)
+        self.assertIn(str(runner.ROOT / "engine" / "src"), paths)
+        self.assertIn(str(runner.ROOT / "engine"), paths)
 
     def test_nonzero_exit_is_fail(self):
         completed = subprocess.CompletedProcess(args=[], returncode=2, stdout="", stderr="failure")
