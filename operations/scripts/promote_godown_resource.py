@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail-closed, pinned, per-file Godown -> OS-AI transfer worker."""
 from __future__ import annotations
-import argparse, base64, json, os, re, sys, urllib.error, urllib.parse, urllib.request
+import argparse, base64, hashlib, json, os, re, urllib.error, urllib.parse, urllib.request
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -9,6 +9,8 @@ MAX_FILES = 50
 MAX_FILE_BYTES = 1_000_000
 MAX_TOTAL_BYTES = 5_000_000
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+RESOURCE_ID_RE = re.compile(r"^[0-9]+$")
+DEFAULT_MANIFEST = Path(__file__).resolve().parents[2] / "governance" / "registry" / "godown-transfer-approvals.json"
 REQUIRED_REVIEWS = ("license", "provenance", "dependencies", "security_privacy", "duplicate_destination")
 BLOCKED_PARTS = {".git", ".github", "__pycache__", "node_modules"}
 BLOCKED_NAMES = {".env", ".env.local", ".npmrc", ".pypirc", "id_rsa", "id_ed25519"}
@@ -19,6 +21,8 @@ class PromotionError(ValueError):
 def safe_relative_path(value: str) -> str:
     if not isinstance(value, str) or not value or "\\" in value:
         raise PromotionError("path must be a non-empty POSIX relative path")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
+        raise PromotionError("path must not contain control characters")
     path = PurePosixPath(value)
     if path.is_absolute() or any(part in ("", ".", "..") for part in path.parts):
         raise PromotionError(f"unsafe path: {value!r}")
@@ -26,7 +30,13 @@ def safe_relative_path(value: str) -> str:
         raise PromotionError(f"blocked path: {value!r}")
     return path.as_posix()
 
+def git_blob_sha(raw: bytes) -> str:
+    header = b"blob " + str(len(raw)).encode("ascii") + b"\0"
+    return hashlib.sha1(header + raw).hexdigest()
+
 def validate_candidate(manifest: dict[str, Any], resource_id: str) -> dict[str, Any]:
+    if not RESOURCE_ID_RE.fullmatch(str(resource_id or "")):
+        raise PromotionError("resource ID must contain decimal digits only")
     if manifest.get("schema_version") != "1.0.0":
         raise PromotionError("unsupported manifest schema")
     policy = manifest.get("policy", {})
@@ -92,17 +102,48 @@ def decode_github_file(payload: dict[str,Any], expected_sha: str) -> bytes:
         raise PromotionError("source path must be a regular base64 file (symlinks/directories blocked)")
     if payload.get("sha") != expected_sha:
         raise PromotionError("source blob SHA does not match approved pin")
+    encoded = payload.get("content", "")
+    if not isinstance(encoded, str):
+        raise PromotionError("base64 source content must be text")
     try:
-        raw = base64.b64decode(payload.get("content",""),validate=False)
+        raw = base64.b64decode("".join(encoded.split()), validate=True)
     except Exception as exc:
         raise PromotionError(f"invalid base64 source content: {exc}") from exc
     if not raw or len(raw) > MAX_FILE_BYTES:
         raise PromotionError("source file is empty or exceeds 1 MB")
+    if git_blob_sha(raw) != expected_sha:
+        raise PromotionError("decoded source bytes do not match the approved Git blob SHA")
     try:
         raw.decode("utf-8")
     except UnicodeDecodeError as exc:
         raise PromotionError("binary/non-UTF-8 source files are blocked") from exc
     return raw
+
+def safe_destination(output_root: Path, relative: str, create_parent: bool = True) -> Path:
+    relative = safe_relative_path(relative)
+    root = output_root.resolve(strict=True)
+    current = root
+    parts = PurePosixPath(relative).parts
+    for part in parts[:-1]:
+        current = current / part
+        if current.is_symlink():
+            raise PromotionError(f"symlinked destination directory is blocked: {current}")
+        if create_parent:
+            current.mkdir(exist_ok=True)
+        if not current.is_dir():
+            raise PromotionError(f"destination parent is not a directory: {current}")
+        try:
+            current.resolve(strict=True).relative_to(root)
+        except (OSError, ValueError) as exc:
+            raise PromotionError("resolved destination escapes repository root") from exc
+    target = current / parts[-1]
+    if target.is_symlink():
+        raise PromotionError(f"symlinked destination file is blocked: {target}")
+    try:
+        target.resolve(strict=False).parent.relative_to(root)
+    except (OSError, ValueError) as exc:
+        raise PromotionError("resolved destination escapes repository root") from exc
+    return target
 
 class NoRedirectHandler(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, request, response, code, message, headers, new_url):
@@ -156,7 +197,7 @@ def promote(manifest:dict[str,Any],resource_id:str,token:str,output_root:Path)->
     candidate=validate_candidate(manifest,resource_id)
     fetch_repository_metadata(candidate,token)
     total=0
-    written=[]
+    payloads=[]
     for entry in candidate["files"]:
         source=safe_relative_path(entry["source_path"])
         destination=safe_relative_path(entry["destination_path"])
@@ -165,17 +206,22 @@ def promote(manifest:dict[str,Any],resource_id:str,token:str,output_root:Path)->
         total+=len(raw)
         if total>MAX_TOTAL_BYTES:
             raise PromotionError("resource exceeds 5 MB aggregate transfer limit")
-        target=output_root/destination
-        if target.exists():
-            raise PromotionError(f"refusing to overwrite existing destination: {destination}")
-        target.parent.mkdir(parents=True,exist_ok=True)
-        target.write_bytes(raw)
+        payloads.append((destination,raw))
+    written=[]
+    root=output_root.resolve(strict=True)
+    for destination,raw in payloads:
+        target=safe_destination(root,destination,create_parent=True)
+        try:
+            with target.open("xb") as stream:
+                stream.write(raw)
+        except FileExistsError as exc:
+            raise PromotionError(f"refusing to overwrite existing destination: {destination}") from exc
         written.append(destination)
     return written
 
 def main()->int:
     parser=argparse.ArgumentParser()
-    parser.add_argument("--manifest",default="registry/godown-transfer-approvals.json")
+    parser.add_argument("--manifest", default=str(DEFAULT_MANIFEST))
     parser.add_argument("--resource-id",required=True)
     parser.add_argument("--output-root",default=".")
     parser.add_argument("--token-env",default="GODOWN_READ_TOKEN")

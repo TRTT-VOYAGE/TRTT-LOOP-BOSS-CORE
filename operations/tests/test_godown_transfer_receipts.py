@@ -1,6 +1,7 @@
 import copy, tempfile, unittest
 from pathlib import Path
 from scripts.record_godown_transfer import ReceiptError, record_transfer
+from scripts.promote_godown_resource import git_blob_sha
 
 class GodownTransferReceiptTests(unittest.TestCase):
     def setUp(self):
@@ -24,7 +25,7 @@ class GodownTransferReceiptTests(unittest.TestCase):
             "owner_approval":{"approved":True,"approved_by":"ABU TAHER",
             "approval_reference":"https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/999",
             "approved_at":"2026-12-06T00:00:00Z"},
-            "files":[{"source_path":"LICENSE","source_blob_sha":"b"*40,"destination_path":dest}]
+            "files":[{"source_path":"LICENSE","source_blob_sha":git_blob_sha(b"MIT License\n"),"destination_path":dest}]
         }],"summary":{"candidate_count":1,"approved_count":1,"transferred_count":0}}
     def tearDown(self):
         self.temp.cleanup()

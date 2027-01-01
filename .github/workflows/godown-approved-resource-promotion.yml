@@ -6,52 +6,114 @@ on:
         description: "Exact repository ID from the transfer approvals manifest"
         required: true
         type: string
+
 permissions:
-  contents: write
-  pull-requests: write
+  contents: none
+
 jobs:
   promote-one-resource:
+    if: github.actor == 'TRTT-VOYAGE'
     runs-on: ubuntu-latest
     environment: godown-promotion-approval
+    permissions:
+      contents: write
+    outputs:
+      branch: ${{ steps.commit.outputs.branch }}
+      transfer_commit: ${{ steps.commit.outputs.transfer_commit }}
     steps:
       - name: Checkout OS-AI
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          persist-credentials: true
-      - uses: actions/setup-python@v5
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
       - name: Validate and fetch explicitly approved files
         env:
           GODOWN_READ_TOKEN: ${{ secrets.GODOWN_READ_TOKEN }}
-        run: python scripts/promote_godown_resource.py --resource-id "${{ inputs.resource_id }}"
-      - name: Create isolated branch and commit
+          RESOURCE_ID: ${{ inputs.resource_id }}
+          PYTHONPATH: operations
+        run: |
+          case "$RESOURCE_ID" in
+            ''|*[!0-9]*) echo "BLOCKED: resource_id must contain decimal digits only." >&2; exit 2 ;;
+          esac
+          python operations/scripts/promote_godown_resource.py --manifest governance/registry/godown-transfer-approvals.json --resource-id "$RESOURCE_ID" --output-root .
+      - name: Create isolated branch, verify exact staging and record receipt
         id: commit
         env:
           RESOURCE_ID: ${{ inputs.resource_id }}
           RUN_ID: ${{ github.run_id }}
+          PYTHONPATH: operations
+        shell: bash
         run: |
+          set -euo pipefail
+          case "$RESOURCE_ID" in
+            ''|*[!0-9]*) echo "BLOCKED: resource_id must contain decimal digits only." >&2; exit 2 ;;
+          esac
+
+          python - "$RESOURCE_ID" <<'PY' > "$RUNNER_TEMP/expected-transfer-paths.txt"
+          import json, sys
+          manifest = json.load(open("governance/registry/godown-transfer-approvals.json", encoding="utf-8"))
+          matches = [c for c in manifest["candidates"] if str(c.get("repository_id")) == sys.argv[1]]
+          if len(matches) != 1:
+              raise SystemExit("resource ID must match exactly one manifest candidate")
+          for item in matches[0]["files"]:
+              path = item["destination_path"]
+              if not isinstance(path, str) or not path.startswith("promoted/godown/") or any(ord(ch) < 32 or ord(ch) == 127 for ch in path):
+                  raise SystemExit("unsafe destination in manifest")
+              print(path)
+          PY
+          mapfile -t EXPECTED_PATHS < "$RUNNER_TEMP/expected-transfer-paths.txt"
+          test "${#EXPECTED_PATHS[@]}" -gt 0
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           BRANCH="promotion/godown-${RESOURCE_ID}-${RUN_ID}"
           git checkout -b "$BRANCH"
-          git add promoted/godown
-          git diff --cached --quiet && { echo "No new files to promote"; exit 1; }
+
+          git add -- "${EXPECTED_PATHS[@]}"
+          printf '%s\n' "${EXPECTED_PATHS[@]}" | LC_ALL=C sort > "$RUNNER_TEMP/expected-staged.txt"
+          git diff --cached --name-only | LC_ALL=C sort > "$RUNNER_TEMP/actual-staged.txt"
+          diff -u "$RUNNER_TEMP/expected-staged.txt" "$RUNNER_TEMP/actual-staged.txt"
+          git diff --cached --quiet && { echo "No approved files were staged"; exit 1; }
+
           git commit -m "feat: promote approved Godown resource ${RESOURCE_ID}"
           TRANSFER_COMMIT="$(git rev-parse HEAD)"
-          python scripts/record_godown_transfer.py --resource-id "$RESOURCE_ID" --transfer-commit "$TRANSFER_COMMIT"
-          git add registry/godown-transfer-approvals.json
+
+          python operations/scripts/record_godown_transfer.py --manifest governance/registry/godown-transfer-approvals.json --resource-id "$RESOURCE_ID" --transfer-commit "$TRANSFER_COMMIT" --root .
+          git add -- governance/registry/godown-transfer-approvals.json
+          test "$(git diff --cached --name-only)" = "governance/registry/godown-transfer-approvals.json"
           git commit -m "chore: record Godown transfer receipt ${RESOURCE_ID}"
-          git push origin "$BRANCH"
+
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           echo "transfer_commit=$TRANSFER_COMMIT" >> "$GITHUB_OUTPUT"
+
+      - name: Push isolated branch with step-scoped token
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.commit.outputs.branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          AUTH_HEADER="$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $AUTH_HEADER" push origin "$BRANCH"
+
+  open-review-pr:
+    if: github.actor == 'TRTT-VOYAGE'
+    needs: promote-one-resource
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
       - name: Open review PR
         env:
           GH_TOKEN: ${{ github.token }}
           RESOURCE_ID: ${{ inputs.resource_id }}
-          BRANCH: ${{ steps.commit.outputs.branch }}
-          TRANSFER_COMMIT: ${{ steps.commit.outputs.transfer_commit }}
+          BRANCH: ${{ needs.promote-one-resource.outputs.branch }}
+          TRANSFER_COMMIT: ${{ needs.promote-one-resource.outputs.transfer_commit }}
         run: |
           gh pr create --base main --head "$BRANCH" \
-            --title "feat: promote approved Godown resource ${RESOURCE_ID}" \
-            --body "Pinned source commit/blob SHAs, explicit file allowlist, five PASS reviews and Owner approval were validated before copying. The manifest receipt records transfer commit $TRANSFER_COMMIT and exact paths in this PR. Review provenance and exact files before merge."
+            --title "feat: promote approved Godown resource $RESOURCE_ID" \
+            --body "Pinned source commit/blob SHAs, explicit file allowlist, five PASS reviews and Owner approval were validated before copying. The receipt independently verifies destination Git blob IDs and records per-file SHA-256 digests. Review provenance and exact files before merge."

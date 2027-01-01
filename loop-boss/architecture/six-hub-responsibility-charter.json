@@ -12,7 +12,7 @@
   "principles": [
     "Each hub is accountable for its own repository source, data, licence, runtime and releases.",
     "LOOP BOSS coordinates tasks but does not acquire product ownership or repository permissions.",
-    "ABU TAHER retains final authority for governance changes, scope expansion, protected actions and all merge decisions except the narrow eligible GUP Child PR delegation explicitly recorded in TheRules PR #246.",
+    "ABU TAHER retains final authority for governance changes, scope expansion, protected actions and all merge decisions. TheRules PR #271 records a portfolio-wide delegation, but this Spider Web charter and its Spider Loop contract explicitly set assistant_merge=false; all merges in this workflow remain Owner-only. Mother PR #682 is Owner-only.",
     "A task envelope authorizes only its stated repository, branch, paths, actions, time-bounded session and acceptance criteria.",
     "A hub hand-off transfers only the declared payload; it does not transfer ownership, credentials or write authority.",
     "Unknown repository identity, stale evidence, missing approval, scope conflict or duplicate work causes HOLD."
@@ -44,7 +44,7 @@
         "Own another hub's source, data or release",
         "Grant repository permissions",
         "Bypass governance or required checks",
-        "Self-approve; merge Mother PR #616; or merge any PR outside the narrow, separately governed GUP delegation."
+        "Self-approve; merge Mother PR #682; or merge any PR under this Spider Web contract, whose local assistant_merge setting is false."
       ],
       "repository_id": 1475803227
     },
@@ -211,10 +211,10 @@
       "approval": "Repository-required review and checks"
     },
     {
-      "decision": "Merge of Mother PR #616 and all Owner-only changes",
+      "decision": "Merge of Mother PR #682 and all Owner-only changes",
       "accountable": "ABU TAHER",
       "responsible": "Owner",
-      "approval": "Owner review and merge; Mother PR #616 must remain OPEN and unmerged"
+      "approval": "Owner review and merge; Mother PR #682 must remain OPEN and unmerged"
     },
     {
       "decision": "Release/deployment or production data change",
@@ -223,10 +223,10 @@
       "approval": "Explicit authorization required"
     },
     {
-      "decision": "Eligible GUP Child PR merge within the exact seven-repository scope",
+      "decision": "Routine PR merge under TheRules PR #271 portfolio delegation, subject to local workflow restrictions",
       "accountable": "ABU TAHER through TheRules governance",
-      "responsible": "DIAMOND KING ASSISTANT only under TheRules PR #246",
-      "approval": "All exact-head, current-diff, required-check, human-review, mergeability, repository-policy and integration-permission conditions must pass; no scope expansion"
+      "responsible": "TheRules PR #271 policy only where local contract permits; current Spider Web contract keeps assistant_merge=false",
+      "approval": "All exact-head, current-diff, required-check, human-review, mergeability, repository-policy and integration-permission conditions must pass; this Spider Web workflow remains Owner-only"
     }
   ],
   "handoff_contract": {
@@ -317,7 +317,7 @@
     "authority_limits": [
       "No repository permission grants",
       "No direct default-branch writes",
-      "GUP does not self-approve or merge; assistant merge execution is permitted only under the narrow TheRules PR #246 delegation and never for Mother PR #616.",
+      "GUP does not self-approve or merge; TheRules PR #271 records a separate portfolio delegation, but this Spider Web contract sets assistant_merge=false and all merges here remain Owner-only; Mother PR #682 stays open and unmerged.",
       "No security/Mother PR under routine workflow",
       "No cross-hub data access by implication",
       "No automatic fan-out or permission renewal"

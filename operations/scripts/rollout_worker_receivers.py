@@ -25,7 +25,7 @@ DEFAULT_TARGET_SCOPE = "SINGLE_REPO"
 RECEIVER_PATH = ".github/workflows/os-ai-worker-receiver.yml"
 WORKER_PATH = ".github/os-ai/worker.py"
 BRANCH = "chore/os-ai-worker-receiver-v2"
-TEMPLATE_PATH = Path(__file__).resolve().parents[1] / ".github" / "templates" / "os-ai-worker-receiver.yml"
+TEMPLATE_PATH = Path(__file__).resolve().parents[2] / ".github" / "templates" / "os-ai-worker-receiver.yml"
 WORKER_TEMPLATE_PATH = Path(__file__).resolve().with_name("os_ai_worker.py")
 
 
@@ -114,7 +114,7 @@ def select_targets(
     raise ValueError("Unsupported target_scope.")
 
 
-REGISTRY_PATH = Path(__file__).resolve().parents[1] / "registry" / "repositories.json"
+REGISTRY_PATH = Path(__file__).resolve().parents[2] / "governance" / "registry" / "repositories.json"
 
 
 def validate_registry_enrollment(

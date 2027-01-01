@@ -29,7 +29,7 @@ This charter documents responsibilities. It does not create GitHub permissions, 
 - Route one task to one eligible hub/repository at a time.
 - Define acceptance criteria, stop conditions and evidence requirements.
 - Collect exact-head PR/check/review evidence; never infer completion.
-- Must not acquire product ownership, grant permissions, bypass checks or self-approve. The only merge exception is the narrow TheRules PR #246 GUP delegation; Mother PR #616 remains Owner-only and must stay open.
+- Must not acquire product ownership, grant permissions, bypass checks or self-approve. TheRules PR #271 records a broader portfolio delegation, but this Spider Web contract deliberately keeps assistant merge disabled; all merges here remain Owner-only. Mother PR #682 must stay open and unmerged.
 
 ### Governance / TheRules
 - Maintain authoritative policy and approval boundaries.
@@ -82,8 +82,8 @@ GUP cannot grant permissions, change another hub's ownership, access cross-hub c
 | Global governance, permissions, exclusions and scope expansion | ABU TAHER | Explicit Owner approval |
 | Task eligibility, routing and STOP/HOLD | LOOP BOSS | Existing task authorization and evidence |
 | Repository-local implementation | Owning Hub | Accepted task envelope, required checks and review |
-| Mother PR #616 and all Owner-only changes | ABU TAHER | Owner review and merge; #616 remains OPEN and unmerged |
-| Eligible GUP Child PR merges | DIAMOND KING ASSISTANT under TheRules PR #246 | Exact seven-repository scope and all required gates only |
+| Mother PR #682 and all Owner-only changes | ABU TAHER | Owner review and merge; #682 remains OPEN and unmerged |
+| Routine delegated PRs under TheRules PR #271 | DIAMOND KING ASSISTANT only where global policy and local contract both permit | This Spider Web contract sets assistant_merge=false; merges remain Owner-only here |
 | Production release/deployment or production data change | ABU TAHER unless separately delegated | Explicit authorization and release evidence |
 
 ## 5. Mandatory hand-off contract

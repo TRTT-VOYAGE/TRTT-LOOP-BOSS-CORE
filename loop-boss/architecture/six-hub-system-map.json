@@ -175,7 +175,7 @@
     "GUP plans one authorized, non-duplicate Child PR in one eligible repository per bounded task.",
     "TRTT LOOP executes the accepted task; CHECK and VERIFY return evidence to LOOP BOSS.",
     "ONE CONTINUOUS WORK CYCLE preserves verified checkpoints and proposes a next task; LOOP BOSS must independently accept it.",
-    "DIAMOND KING ASSISTANT frames tasks and reports evidence but cannot grant authority or self-approve; merge execution is allowed only under the narrow TheRules PR #246 GUP delegation and never for Mother PR #616.",
+    "DIAMOND KING ASSISTANT frames tasks and reports evidence but cannot grant authority or self-approve. TheRules PR #271 records a portfolio delegation, but this Spider Web contract sets assistant_merge=false; all merges remain Owner-only and Mother PR #682 remains open and unmerged.",
     "No direct product-to-product data flow is implied; any such interface requires a separate Owner-approved contract.",
     "A repository link, graph edge, PR or passing structure test is not proof of live runtime integration.",
     "Supporting repositories are candidate references, not extra hubs; source content, ownership, licence, status and fit must be inspected before any task routing.",

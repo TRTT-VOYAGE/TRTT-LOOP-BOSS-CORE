@@ -55,4 +55,5 @@ jobs:
           TARGET_REPO: ${{ inputs.repo_name }}
           TASK_COMMAND: ${{ inputs.task_command }}
           EVIDENCE_NOTE: ${{ inputs.evidence_note }}
+          PYTHONPATH: operations
         run: python3 -m scripts.dispatch_owned_forks
