@@ -1,0 +1,77 @@
+name: "👑💎 DR-DK — RETIRED — Legacy 100-Trigger Control Panel"
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/dk-100-trigger-control-panel.yml"
+      - "operations/scripts/dk_trigger_catalog.py"
+      - "operations/tests/test_dk_trigger_catalog.py"
+      - "docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md"
+      - "README.md"
+      - "Diamond King/memory/trtt_memory_log.md"
+      - "Diamond King/trttmagic.html"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drdk-100-trigger-control-panel-${{ github.workflow }}-${{ inputs.trigger_id || github.event.pull_request.number || 'validation' }}
+  cancel-in-progress: false
+
+jobs:
+  route-trigger:
+    name: "Validate and route selected trigger"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate preserved legacy catalogue (no manual dispatch)
+        env:
+          PYTHONPATH: operations
+        run: python -m unittest discover -s operations/tests -p 'test_dk_trigger_catalog.py' -v
+      - name: Confirm read-only routing selection
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          OWNER_CONFIRMATION: ${{ inputs.owner_confirmation }}
+        run: test "$OWNER_CONFIRMATION" = "I_CONFIRM_READ_ONLY_ROUTING"
+      - name: Generate selected trigger receipt
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          SELECTED_TRIGGER: ${{ inputs.trigger_id }}
+          REQUESTER: ${{ github.actor }}
+          TARGET_REPOSITORY: ${{ github.repository }}
+          ACTIONS_RUN_ID: ${{ github.run_id }}
+        run: |
+          python scripts/dk_trigger_catalog.py \
+            --trigger "$SELECTED_TRIGGER" \
+            --repository "$TARGET_REPOSITORY" \
+            --requester "$REQUESTER" \
+            --run-id "$ACTIONS_RUN_ID" | tee trigger-receipt.json
+      - name: Publish auditable run summary
+        if: always() && github.event_name == 'workflow_dispatch'
+        env:
+          SELECTED_TRIGGER: ${{ inputs.trigger_id }}
+          REQUESTER: ${{ github.actor }}
+          TARGET_REPOSITORY: ${{ github.repository }}
+          ACTIONS_RUN_ID: ${{ github.run_id }}
+        run: |
+          {
+            echo "# 👑💎 DR-DK Trigger Run"
+            echo "- Trigger: $SELECTED_TRIGGER"
+            echo "- Requested by: $REQUESTER"
+            echo "- Repository: $TARGET_REPOSITORY"
+            echo "- UTC timestamp: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- GitHub Actions run: $ACTIONS_RUN_ID"
+            echo "- Result: ROUTED_NOT_EXECUTED (contract routed; domain task not executed)"
+            echo ""
+            echo "## Safety"
+            echo "contents:read only; pull-request validation only; no push recursion; no mutation, merge, deployment, publishing, or ChatGPT wake-up."
+            echo ""
+            echo "## Evidence"
+            if [ -f trigger-receipt.json ]; then
+              echo '--- JSON RECEIPT ---'
+              cat trigger-receipt.json
+            else
+              echo "No receipt was produced; inspect preceding step logs."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

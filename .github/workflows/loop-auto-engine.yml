@@ -1,0 +1,91 @@
+name: One-Shot Loop Auto Engine — Draft-only verifier
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+
+concurrency:
+  group: loop-auto-engine-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  verify-l013:
+    if: >-
+      github.event_name == 'pull_request' &&
+      startsWith(github.event.pull_request.body, 'Parent-Loop: #') &&
+      contains(github.event.pull_request.body, 'Claimed-Loop: 013') &&
+      contains(github.event.pull_request.body, 'Claimed-Files: 1') &&
+      startsWith(github.event.pull_request.title, 'docs(loop-013): record third leaf')
+    name: Verify L013 identity — Draft only
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validate L013 lineage and exact one-file scope
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const body = pr.body || "";
+            const parentMatch = body.match(/^Parent-Loop:\s*#(\d+)\s*$/m);
+
+            if (!pr.draft) {
+              core.setFailed("L013 verification is Draft-only; Ready or closed PR state is not accepted.");
+              return;
+            }
+
+            if (!parentMatch ||
+                pr.base.ref !== "main" ||
+                !pr.head.ref.startsWith("docs/loop-013-connect-") ||
+                !body.includes("Claimed-Loop: 013") ||
+                !body.includes("Claimed-Files: 1") ||
+                !pr.title.startsWith("docs(loop-013): record third leaf")) {
+              core.setFailed("L013 identity, parent, branch, title, or metadata contract failed.");
+              return;
+            }
+
+            const parentNumber = Number(parentMatch[1]);
+            const parent = await github.rest.pulls.get({
+              owner, repo, pull_number: parentNumber
+            });
+            if (!parent.data.merged ||
+                !(parent.data.body || "").includes("LOOP-ENGINE-START: L012") ||
+                !/Parent-Loop:\s*#748\b/i.test(parent.data.body || "")) {
+              core.setFailed("L013 parent is not the verified merged L012 engine PR.");
+              return;
+            }
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner, repo, pull_number: pr.number, per_page: 100
+            });
+            if (files.length !== 1 ||
+                !files[0].filename.startsWith("docs/spider-web/records/")) {
+              core.setFailed("L013 must contain exactly one Spider Web evidence record.");
+              return;
+            }
+
+            await core.summary
+              .addHeading("L013 identity verification — PASS")
+              .addTable([
+                [{data:"Evidence",header:true},{data:"Verified value",header:true}],
+                ["PR", "#" + pr.number],
+                ["Parent", "#" + parentNumber + " (merged L012)"],
+                ["Head SHA", pr.head.sha],
+                ["Changed file", files[0].filename],
+                ["PR state", pr.draft ? "DRAFT" : "NOT DRAFT"],
+                ["Lifecycle action", "NONE — human Owner retains control"]
+              ])
+              .addList([
+                "No Ready transition was performed.",
+                "No merge was performed.",
+                "No child PR or target-repository write was created.",
+                "No ledger comment or issue mutation was performed."
+              ])
+              .write();
+
+            core.notice("L013 lineage verified. Draft-only: no Ready transition or merge.");

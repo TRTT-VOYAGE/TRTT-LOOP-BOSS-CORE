@@ -1,0 +1,70 @@
+name: Diamond King Hub Validation
+
+on:
+  pull_request:
+    paths:
+      - "apps/workspaces/core-os/diamond-king-hub/**"
+      - "resources/assets/diamond-king-hub.*"
+      - "trtt-owned-navigation.js"
+      - "governance/platform/navigation/**"
+      - "governance/navigation/os-ai-directory.*"
+      - "app.js"
+      - "README.md"
+      - "operations/tests/test_os_ai_directory.py"
+      - "governance/registry/godown-resource-capabilities.json"
+      - "operations/scripts/godown_resource_router.py"
+      - "operations/tests/test_godown_resource_router.py"
+      - "governance/docs/GODOWN-30-RESOURCE-CAPABILITY-ROUTER.md"
+      - "resources/diamond-king/memory/trtt_memory_log.md"
+      - ".github/workflows/diamond-king-hub-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/workspaces/core-os/diamond-king-hub/**"
+      - "resources/assets/diamond-king-hub.*"
+      - "trtt-owned-navigation.js"
+      - "governance/platform/navigation/**"
+      - "governance/navigation/os-ai-directory.*"
+      - "app.js"
+      - "README.md"
+      - "operations/tests/test_os_ai_directory.py"
+      - "governance/registry/godown-resource-capabilities.json"
+      - "operations/scripts/godown_resource_router.py"
+      - "operations/tests/test_godown_resource_router.py"
+      - "governance/docs/GODOWN-30-RESOURCE-CAPABILITY-ROUTER.md"
+      - "resources/diamond-king/memory/trtt_memory_log.md"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Validate navigation catalogue
+        env:
+          PYTHONPATH: operations
+        run: python -m unittest discover -s apps/workspaces/core-os/diamond-king-hub -p "test_navigation.py" -v
+      - name: Validate OS-AI folder directory and 30-resource menu
+        env:
+          PYTHONPATH: operations
+        run: python -m unittest discover -s operations/tests -p "test_os_ai_directory.py" -v
+      - name: Validate 30-resource capability router
+        env:
+          PYTHONPATH: operations
+        run: python -m unittest discover -s operations/tests -p "test_godown_resource_router.py" -v
+      - name: Validate registry-to-hub navigation links
+        env:
+          PYTHONPATH: operations
+        run: python -m unittest discover -s operations/tests -p 'test_navigation_registry.py' -v
+      - name: Check JavaScript syntax
+        run: node --check resources/assets/diamond-king-hub.js
+      - name: Check owned-network navigation syntax
+        run: node --check trtt-owned-navigation.js

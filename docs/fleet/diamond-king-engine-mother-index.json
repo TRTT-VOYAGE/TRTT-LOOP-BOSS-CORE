@@ -1,0 +1,1812 @@
+{
+  "schema_version": "1.0.0",
+  "index_id": "DIAMOND-KING-ENGINE-MOTHER-INDEX-20261224",
+  "owner": "ABU TAHER",
+  "assistant": "DIAMOND KING ASSISTANT",
+  "control_repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+  "parent_mother_pr": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/649",
+  "snapshot_at": "2026-12-24",
+  "scope_note": "This is a reconciled index of forty-three repository-specific Mother PRs found in the current audited scope. It includes upstream forks as metadata-only nodes and is not a complete fleet inventory or proof of 104/104 onboarding.",
+  "inventory_snapshot": {
+    "source": "GitHub connected-account repository listing, owner TRTT-VOYAGE, page_size 100, page_offset 0",
+    "accessible_repositories": 100,
+    "public": 99,
+    "private": 1,
+    "complete_fleet_reconciliation": "NOT VERIFIED",
+    "target_public_repositories": 104,
+    "target_completion": "NOT VERIFIED"
+  },
+  "totals": {
+    "mother_prs": 43,
+    "merged": 35,
+    "open": 8,
+    "closed_unmerged": 0
+  },
+  "relationship_boundary": {
+    "portfolio_membership": "documented by repository-specific Mother record",
+    "technical_dependencies": "NOT VERIFIED",
+    "api_integrations": "NOT VERIFIED",
+    "runtime_integrations": "NOT VERIFIED",
+    "deployments": "NOT VERIFIED"
+  },
+  "records": [
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-CRM",
+        "repository_id": 1477188030,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 6,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CRM/pull/6",
+        "title": "docs(engine): register TRTT Voyage CRM workspace as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/engine-mother-record-20261224",
+        "head_sha": "a4983ec610f6ed1f62914b0419cb1d93398b8365",
+        "merge_commit_sha": "d58d01287134fb3919fa0bc37ed0a518609b4801"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/trtt-erp-crm-business-platform",
+        "repository_id": 1492950828,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 6,
+        "url": "https://github.com/TRTT-VOYAGE/trtt-erp-crm-business-platform/pull/6",
+        "title": "docs(engine): register ERP CRM platform as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/engine-mother-record-20261224",
+        "head_sha": "6ceb1957b4ffee345a2f2030b9ce08fac889896a",
+        "merge_commit_sha": "90868415bc0329a0c60423311a018101ce801718"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/trtt-telegram-bot-miniapp-platform",
+        "repository_id": 1492950940,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 5,
+        "url": "https://github.com/TRTT-VOYAGE/trtt-telegram-bot-miniapp-platform/pull/5",
+        "title": "docs(engine): register Telegram Mini App platform as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/engine-mother-record-20261224",
+        "head_sha": "8c082048364d5a1ffdc2d1a02465ec8911e00b8f",
+        "merge_commit_sha": "568e02c5855bab20166b79d58f08ca19dc56183d"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE",
+        "repository_id": 1494880993,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 6,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE/pull/6",
+        "title": "docs(engine): register AIOS Factory Control Plane as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/engine-mother-record-20261224",
+        "head_sha": "0602003cd8f1db674e16030b26f3d212eef1522a",
+        "merge_commit_sha": "8b7b54519af22916ac2fdc8cb09089984d493a0d"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-AIOS-REPOSITORY-REGISTRY",
+        "repository_id": 1494908001,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 6,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-AIOS-REPOSITORY-REGISTRY/pull/6",
+        "title": "docs(engine): register AIOS Repository Registry as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/engine-mother-record-20261224",
+        "head_sha": "ff6d97d4377b5b3fe8111fa186c23bcbf530bc8b",
+        "merge_commit_sha": "92a00617424b66acc952c9f890ecba5af1f55666"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs",
+        "repository_id": 1478638989,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 6,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs/pull/6",
+        "title": "docs(engine): register Decision Evidence Logs as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/engine-mother-record-20261224",
+        "head_sha": "24f6258a2c670de687d29ac2d73b9636ee4be390",
+        "merge_commit_sha": "8f835ac4de739308ee2dad031b29d6fa2414e321"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-AIOS-QUALITY-GATES",
+        "repository_id": 1495001237,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 6,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-AIOS-QUALITY-GATES/pull/6",
+        "title": "docs(engine): register AIOS Quality Gates as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/engine-mother-record-20261224",
+        "head_sha": "fc14e25200d56f1a8ad64e8075af07eb0410cfcd",
+        "merge_commit_sha": "d0c34f2f5dc0d0f0b57cab0f18ec99ab378d9eb6"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK",
+        "repository_id": 1484102275,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 7,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK/pull/7",
+        "title": "docs(engine): register Agent Work repository as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/engine-mother-record-20261224",
+        "head_sha": "a8543c6266074c7fd09f9e151c688780412d6284",
+        "merge_commit_sha": "5b036b343878e76f574d9e5cba7239dfc7d973ee"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_APPROVAL_REQUIRED"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+        "repository_id": 1491620746,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 60,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/60",
+        "title": "docs(engine): register ClientFlow CRM product as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/engine-mother-record-20261224",
+        "head_sha": "1038fc5341a553d3aa0e3bb99633328fa302e90f",
+        "merge_commit_sha": "87b26e238f7d0df27fcb35a77ddbc93c45421b43"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [
+          {
+            "name": "ClientFlow CRM Persistence Tests",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED_FOR_THIS_DOCUMENTATION_CHANGE",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_APPROVAL_REQUIRED"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
+        "repository_id": 1492814947,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 8,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/8",
+        "title": "docs(engine): register Spider Graph Engine as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/engine-mother-record-20261224",
+        "head_sha": "0f8aaa33ee8cb85082ba8ea2f6549f345a1fe2cb",
+        "merge_commit_sha": "d6cfae0b0c29bf655fbd77e0bcb104086cb3eb70"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [
+          {
+            "name": "Graph Topology Contract",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED_FOR_THIS_DOCUMENTATION_CHANGE",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-AIOS-GITOPS-ENGINE",
+        "repository_id": 1431484065,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 9,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-AIOS-GITOPS-ENGINE/pull/9",
+        "title": "docs(engine): register GitOps Engine workspace as a Mother node",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "871a20887f3a508da3440bfbbc0ac0357775424f"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE",
+        "repository_id": 1474962096,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 30,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE/pull/30",
+        "title": "docs(engine): register Blueprint Engine as a Mother node",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "ba11027c80675518d0b8b3bd0ba1691f97f4d3f1"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/trtt-legacy",
+        "repository_id": 1431449132,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 7,
+        "url": "https://github.com/TRTT-VOYAGE/trtt-legacy/pull/7",
+        "title": "docs(engine): register TRTT Legacy archive as a Mother node",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "a80b8db4e56e1798838fc239e7306b3a3d5f40e8"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/Agent-Reach",
+        "repository_id": 1508509394,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "Panniantong/Agent-Reach"
+      },
+      "mother_pr": {
+        "number": 1,
+        "url": "https://github.com/TRTT-VOYAGE/Agent-Reach/pull/1",
+        "title": "docs(engine): register Agent Reach fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "66fed6bde21e879b050f289fb97a1d3ff68403b0",
+        "merge_commit_sha": "3e4e891a0496e9dbdc542caa37b7cd5c72308305"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "MIT",
+      "provenance": "Owner-controlled fork; no upstream source copied.",
+      "source_reuse": "NOT APPROVED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/app-store-compliance",
+        "repository_id": 1473788591,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "mjmirza/app-store-compliance"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/app-store-compliance/pull/2",
+        "title": "docs(engine): register App Store Compliance fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "23e022f98fad4eec95b7b8bc6aee5d1b8ced16c2",
+        "merge_commit_sha": "16d67c7bdf023b8e2e16a209237974e60fd18579"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "OpenRoots Agent License 2.3",
+      "provenance": "Owner-controlled fork; no upstream source copied.",
+      "source_reuse": "NOT APPROVED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/aureuserp",
+        "repository_id": 1508513094,
+        "visibility": "public",
+        "default_branch": "master",
+        "fork": true,
+        "upstream_repository": "aureuserp/aureuserp"
+      },
+      "mother_pr": {
+        "number": 1,
+        "url": "https://github.com/TRTT-VOYAGE/aureuserp/pull/1",
+        "title": "docs(engine): register AureusERP fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "980fb2d360aebab7e5813847988866ccdec83baf",
+        "merge_commit_sha": "8173ad95c17ea8a743427f9c9dcf0bda3825ea37"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "MIT",
+      "provenance": "Owner-controlled fork; README and agent-guidance framework versions conflict and are recorded as unresolved.",
+      "source_reuse": "NOT APPROVED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/autoclip",
+        "repository_id": 1473790592,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "zhouxiaoka/autoclip"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/autoclip/pull/2",
+        "title": "docs(engine): register AutoClip fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "15946fd3fff71b6785c4419940095108193e421f",
+        "merge_commit_sha": "83d764e10e65cda39580c4cb25740698c91a7d9c"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "MIT",
+      "provenance": "Owner-controlled fork; no upstream source copied.",
+      "source_reuse": "NOT APPROVED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/bengalgram-ai-automation",
+        "repository_id": 1475778015,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "zenjahid/bengalgram-ai-automation"
+      },
+      "mother_pr": {
+        "number": 1,
+        "url": "https://github.com/TRTT-VOYAGE/bengalgram-ai-automation/pull/1",
+        "title": "docs(engine): register BengalGram fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "603b7b535ab99c317d0a29754782a889cd3ef942",
+        "merge_commit_sha": "a3322def1da506a6adbc71dc84849bdadd7d4feb"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED",
+      "provenance": "Owner-controlled fork; no upstream source copied.",
+      "source_reuse": "BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/crm",
+        "repository_id": 1508514306,
+        "visibility": "public",
+        "default_branch": "develop",
+        "fork": true,
+        "upstream_repository": "frappe/crm"
+      },
+      "mother_pr": {
+        "number": 1,
+        "url": "https://github.com/TRTT-VOYAGE/crm/pull/1",
+        "title": "docs(engine): register Frappe CRM fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "9ed23fe89528a5e2007f7aefcc7713789676344b",
+        "merge_commit_sha": "584f0c2a8e9d72feac549ad150e9b15c4c05a9d6"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "AGPL-3.0",
+      "provenance": "Owner-controlled fork; no upstream source or customer data copied.",
+      "source_reuse": "NOT APPROVED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/DeepTutor",
+        "repository_id": 1473796982,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "HKUDS/DeepTutor"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/DeepTutor/pull/2",
+        "title": "docs(engine): register DeepTutor fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "97dc5ac3334c77adc449b9cf3821745ff9227a69",
+        "merge_commit_sha": "b4699b23be5af65145bdefdde80b07b59f3dd65b"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "Apache-2.0",
+      "provenance": "Owner-controlled fork; no upstream source or learner data copied.",
+      "source_reuse": "NOT APPROVED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
+        "repository_id": 1474749756,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 56,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/pull/56",
+        "title": "docs(engine): add canonical Diamond King Engine Mother record",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "3e1cbbfb13f9df560f62ca3eec3c6a5c676b8807",
+        "merge_commit_sha": "919a06f3b508f4bf9944cbcfd4f3ffd67c681b01"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [
+          {
+            "name": "Documentation Build",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT VERIFIED — no source reuse asserted"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
+        "repository_id": 1475402329,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 42,
+        "url": "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/42",
+        "title": "docs(engine): add canonical Diamond King Engine Mother record",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "691a811f815da0243f1a371eba96078cf1389bed",
+        "merge_commit_sha": "73779ccf01011c2c4e44ab8219cedacc6529610d"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [
+          {
+            "name": "Documentation Build",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "commit_statuses": [],
+        "reviews": [
+          {
+            "state": "COMMENTED",
+            "author": "TRTT-VOYAGE",
+            "submitted_at": "2026-12-23T23:38:55Z"
+          }
+        ],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT VERIFIED — no source reuse asserted"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+        "repository_id": 1397728099,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 262,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/262",
+        "title": "docs(engine): add canonical publishing website Mother record",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "f5b0cf71a323a9f6f70c77ff5a527463107c01a3",
+        "merge_commit_sha": "3693a32118877ef6e7759bb5987eaf32c79762a5"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [
+          {
+            "name": "PR Asset & Syntax Validation",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Documentation Build",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "TRTT Voyage GitHub Pages — Safe Build & Deploy",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "TRTT Safe Validation - V106 Protected (Owner Merge Only)",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "TRTT Repository CI",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "TRTT 24/7 Development Pipeline",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "commit_statuses": [
+          {
+            "context": "netlify/wondrous-phoenix-371f7c/deploy-preview",
+            "state": "success"
+          },
+          {
+            "context": "netlify/cute-fairy-a7d680/deploy-preview",
+            "state": "success"
+          }
+        ],
+        "reviews": [
+          {
+            "state": "COMMENTED",
+            "author": "TRTT-VOYAGE",
+            "submitted_at": "2026-12-23T23:36:41Z"
+          }
+        ],
+        "automated_tests": "NOT TESTED_FOR_THIS_DOCUMENTATION_CHANGE",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "MIT — scope limitations recorded in Mother record"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-NEWS-BOT-BACKUP-787950",
+        "repository_id": 1432104320,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 8,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-BOT-BACKUP-787950/pull/8",
+        "title": "docs(engine): add canonical news backup Mother record",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "7a541dfab905d2c3886f999c2a7b380f73e4f2ff",
+        "merge_commit_sha": "0d9d96d4e82c5007dc08060cc3da425cd5d66d1f"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [
+          {
+            "name": "News Bot Safety Tests",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "News Bot Empty Topic Guard Tests",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "commit_statuses": [],
+        "reviews": [
+          {
+            "state": "COMMENTED",
+            "author": "TRTT-VOYAGE",
+            "submitted_at": "2026-12-23T23:36:19Z"
+          }
+        ],
+        "automated_tests": "NOT TESTED_FOR_THIS_DOCUMENTATION_CHANGE",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-VOLT-OS",
+        "repository_id": 1421274277,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 8,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-VOLT-OS/pull/8",
+        "title": "docs(engine): add canonical Diamond King Engine Mother record",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "1c88d763a06b878c45b9645b3eefd4a6bcc3ba85",
+        "merge_commit_sha": "efc5aff4b9df2c85e68aa848f952a5336f85f855"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [
+          {
+            "name": "Volt OS Static HTML Tests",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED_FOR_THIS_DOCUMENTATION_CHANGE",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_REQUIRED"
+      },
+      "licence": "NOT VERIFIED — no source reuse asserted"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-OPEN-SOURCE-CONTRIBUTION",
+        "repository_id": 1397647593,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 11,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-OPEN-SOURCE-CONTRIBUTION/pull/11",
+        "title": "docs(engine): add canonical Diamond King Engine Mother record",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "8a1f0b87d298480cafcece63ac886676557e83a4",
+        "merge_commit_sha": "49e324dd940da633baeb91c0a808ce6b9296c96b"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [
+          {
+            "state": "COMMENTED",
+            "author": "TRTT-VOYAGE",
+            "submitted_at": "2026-12-23T23:24:14Z"
+          }
+        ],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_APPROVAL_REQUIRED"
+      },
+      "licence": "NOT SET — source reuse BLOCKED pending Owner decision"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-AFFILIATE-COMPASS",
+        "repository_id": 1474706490,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 12,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AFFILIATE-COMPASS/pull/12",
+        "title": "docs(engine): add canonical Affiliate Compass Mother record",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261223",
+        "head_sha": "7294fd91741d3cddfc40c3be4f7576a374d60651",
+        "merge_commit_sha": "7a07ee807db46a4d3bee00399dc80d68f71cfd02"
+      },
+      "scope": {
+        "changed_paths": [
+          ".github/TRTT-SPIDER-WEB-NODE.yml",
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [
+          {
+            "name": "Spider Web Node Manifest Validation",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED_FOR_THIS_DOCUMENTATION_CHANGE",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/news-automation",
+        "repository_id": 1390863032,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 8,
+        "url": "https://github.com/TRTT-VOYAGE/news-automation/pull/8",
+        "title": "docs(engine): add canonical news automation Mother record",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261223",
+        "head_sha": "26a8b5364e449f09207a8348f28a6a3d82a6ad2e",
+        "merge_commit_sha": "fb26cb8b1520823ac753b7664dc2ae0d0b115368"
+      },
+      "scope": {
+        "changed_paths": [
+          "README.md",
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [
+          {
+            "name": "Publishing Safety Tests",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED_FOR_THIS_DOCUMENTATION_CHANGE",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-MEMORY-DIARY",
+        "repository_id": 1472089172,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 13,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-MEMORY-DIARY/pull/13",
+        "title": "docs(engine): add canonical Muse Diary Mother record",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261223",
+        "head_sha": "78fa8c86f38626963dde89396ce7a0bf5cd033b9",
+        "merge_commit_sha": "6f247c2924871afdd5f85a4308eb9b93f667db71"
+      },
+      "scope": {
+        "changed_paths": [
+          ".github/TRTT-SPIDER-WEB-NODE.yml",
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [
+          {
+            "context": "Vercel",
+            "state": "success"
+          }
+        ],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/ABU-TAHER",
+        "repository_id": 529331693,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 57,
+        "url": "https://github.com/TRTT-VOYAGE/ABU-TAHER/pull/57",
+        "title": "docs(engine): add canonical founder profile Mother record",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261223",
+        "head_sha": "8d0c2829aebadc91ef6c99e3df08d8f75fbd1bcd",
+        "merge_commit_sha": "b80ea08622d14cee158f78dafb6e2418ef8e00ea"
+      },
+      "scope": {
+        "changed_paths": [
+          "README.md",
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [
+          {
+            "name": "Mobile Founder Command Trigger",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Documentation Build",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED_FOR_THIS_DOCUMENTATION_CHANGE",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "See LICENSE-AND-PROVENANCE.md; no source copied"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-GitHub-Studio",
+        "repository_id": 1440896045,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 9,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-GitHub-Studio/pull/9",
+        "title": "docs(engine): add canonical GitHub Studio Mother record",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261223",
+        "head_sha": "97cdca77c60a7e7d8f932d14ae0419f4087fbd9b",
+        "merge_commit_sha": "e5c7072b74147c3087efc921702d5b099220b011"
+      },
+      "scope": {
+        "changed_paths": [
+          "README.md",
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT VERIFIED — no source reuse asserted"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-DEALS-HUB",
+        "repository_id": 1427566231,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 10,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-DEALS-HUB/pull/10",
+        "title": "docs(engine): add canonical deals hub Mother record",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261223",
+        "head_sha": "af8142b62b9a495eb7f179f6bd8654e032e9fd65",
+        "merge_commit_sha": "25a5a327bd1bdd860e65b89589817b83e8b19986"
+      },
+      "scope": {
+        "changed_paths": [
+          "README.md",
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-BUSINESS-OS",
+        "repository_id": 1493249507,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 6,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-BUSINESS-OS/pull/6",
+        "title": "docs(engine): add canonical Business OS Mother record",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261223",
+        "head_sha": "a6697b362e1ab2fcc6b6a04e10cac2a582f1f1f7",
+        "merge_commit_sha": "46bc4bb529e6fc18390cd57bfe88e19f9abc0840"
+      },
+      "scope": {
+        "changed_paths": [
+          ".github/TRTT-SPIDER-WEB-NODE.yml",
+          "README.md",
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/trtt-motherbox-survival",
+        "repository_id": 1425494979,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 7,
+        "url": "https://github.com/TRTT-VOYAGE/trtt-motherbox-survival/pull/7",
+        "title": "docs(engine): add canonical Motherbox Mother record",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261223",
+        "head_sha": "d9cc0bc8bd6f9d051419ebbb7bb14e13372c40ea",
+        "merge_commit_sha": "1fb6f65402f93dc80a0ccc12aa3946f19d18c5da"
+      },
+      "scope": {
+        "changed_paths": [
+          ".github/TRTT-SPIDER-WEB-NODE.yml",
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-BLOGGER-BACK-UP",
+        "repository_id": 1436342111,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 10,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-BLOGGER-BACK-UP/pull/10",
+        "title": "docs(engine): add canonical Blogger backup Mother record",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261223",
+        "head_sha": "81a73b31838adac9502ca9ecf9c48ba93d90ed3e"
+      },
+      "scope": {
+        "changed_paths": [
+          ".github/TRTT-SPIDER-WEB-NODE.yml",
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS_FEATURE_BRANCH_ONLY"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-GIFT-STUDIO",
+        "repository_id": 1472071347,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 16,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-GIFT-STUDIO/pull/16",
+        "title": "docs(engine): register Diamond Gift Studio as a Mother node",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "20456d55fb054d2f6ca2955b4f9a7fa3a2de8db0"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [
+          {
+            "context": "Vercel",
+            "state": "pending"
+          }
+        ],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS_FEATURE_BRANCH_ONLY"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/security-audit-skill",
+        "repository_id": 1473793668,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "cloudflare/security-audit-skill"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/security-audit-skill/pull/2",
+        "title": "docs(engine): register Security Audit Skill fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "5a16879275ea6835006c350931e8a1b93b2382ff",
+        "merge_commit_sha": "e21a97d26bec44f40f9b63e0e33b514a71da6eb9"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "MIT",
+      "provenance": "Owner-controlled fork of cloudflare/security-audit-skill; no upstream source copied.",
+      "source_reuse": "NOT APPROVED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/instagram-agent-skill",
+        "repository_id": 1473795335,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "Jakeschincariol/instagram-agent-skill"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/instagram-agent-skill/pull/2",
+        "title": "docs(engine): register Instagram Agent Skill fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "331d3192d7606d3f3e44a60477931fad6b030e30",
+        "merge_commit_sha": "e7308d859d13a1afdcaddc61731730bff80a77c0"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "MIT",
+      "provenance": "Owner-controlled fork of Jakeschincariol/instagram-agent-skill; no upstream source copied.",
+      "source_reuse": "NOT APPROVED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/OpenMausBot",
+        "repository_id": 1473794065,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "milind-soni/OpenMausBot"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/OpenMausBot/pull/2",
+        "title": "docs(engine): register OpenMausBot fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "a966e4265d3dfb53b7e0e7e3fc33b3381d64017c",
+        "merge_commit_sha": "a0e1001097cfa04a929d6a04679d8efd7facbb80"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "Apache-2.0",
+      "provenance": "Owner-controlled fork of milind-soni/OpenMausBot; no upstream source copied.",
+      "source_reuse": "NOT APPROVED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/opensre",
+        "repository_id": 1473788973,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "Tracer-Cloud/opensre"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/opensre/pull/2",
+        "title": "docs(engine): register OpenSRE fork as a Mother node",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "d407d796eec9c3a43cdf89f333e3e622e5bc16fa"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS_FEATURE_BRANCH_ONLY"
+      },
+      "licence": "Apache-2.0",
+      "provenance": "Owner-controlled fork of Tracer-Cloud/opensre; no upstream source copied.",
+      "source_reuse": "NOT APPROVED",
+      "governance": {
+        "owner_gate": "REQUIRED_CI_AND_HUMAN_AUTOMATED_REVIEW_PENDING"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/diagram-design",
+        "repository_id": 1473787296,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "cathrynlavery/diagram-design"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/diagram-design/pull/2",
+        "title": "docs(engine): register Diagram Design fork as a Mother node",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "1d4dfe013ec08c9026937688e5bae3ca283cb5ab"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS_FEATURE_BRANCH_ONLY"
+      },
+      "licence": "MIT",
+      "provenance": "Owner-controlled fork of cathrynlavery/diagram-design; no upstream source copied.",
+      "source_reuse": "NOT APPROVED",
+      "governance": {
+        "owner_gate": "REQUIRED_FULL_CI_GATES_PENDING"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/last30days-skill",
+        "repository_id": 1473787884,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "mvanhorn/last30days-skill"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/last30days-skill/pull/2",
+        "title": "docs(engine): register Last30Days research skill fork as a Mother node",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "dff00a4a6efcea9128a33a86eb13c5673767e342"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS_FEATURE_BRANCH_ONLY"
+      },
+      "licence": "MIT",
+      "provenance": "Owner-controlled fork of mvanhorn/last30days-skill; no upstream source copied.",
+      "source_reuse": "NOT APPROVED",
+      "governance": {
+        "changelog_label": "skip-changelog",
+        "owner_gate": "REQUIRED_CI_PENDING"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/stitch-skills",
+        "repository_id": 1473788248,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "google-labs-code/stitch-skills"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/stitch-skills/pull/2",
+        "title": "docs(engine): register Stitch Skills fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "4c658e48cc7d661701210a98451e90402aead664",
+        "merge_commit_sha": "a5ea527d0baf5aac051fc0d7be08c1ce781b1e80"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "Apache-2.0",
+      "provenance": "Owner-controlled fork of google-labs-code/stitch-skills; no upstream source copied.",
+      "source_reuse": "NOT APPROVED"
+    }
+  ]
+}
