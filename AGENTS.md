@@ -1,6 +1,6 @@
 # AGENTS.md — DR-DK SOVEREIGN AI OS
 
-Read `governance/docs/OWNER-MEMORY-AND-GITHUB-RULES.md` and relevant architecture/security rules before work.
+Read `governance/docs/OWNER-MEMORY-AND-GITHUB-RULES.md`, `governance/docs/COPY-FRIENDLY-OUTPUT-LAW.md`, and relevant architecture/security rules before work. Use the Copy-Friendly Output Law for every user-facing project chat response.
 
 - This repository is the governed engineering factory and GitOps/control-plane layer for TRTT-CLIENTFLOW; the product repository remains the source of truth for product runtime, customer data and behavior.
 - Abu Taher is the human Owner. Under the 2026-12-23 portfolio delegation, AI prepares, validates and may merge eligible scoped PRs without a separate per-PR Owner review. GitHub-enforced human reviews, required checks, branch protections, rulesets and permissions remain mandatory; never bypass or weaken them.

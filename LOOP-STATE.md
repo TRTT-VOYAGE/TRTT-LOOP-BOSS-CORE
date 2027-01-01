@@ -1099,3 +1099,21 @@ This Child PR changes **only LOOP-STATE.md**. Direct Parent: Mother PR #682. Mot
 - **Next action:** provide the handover document to Meta AI for independent audit. After the first scheduled/manual sync is executed by an authorized operator, inspect its generated Draft PR and live data before declaring the inventory synchronized.
 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+
+
+---
+
+## LOOP 025 — Copy-Friendly Output Law
+
+- **Date:** 2027-01-01.
+- **Owner request:** Make every ChatGPT/project-chat response genuinely easy to copy on mobile; create a durable response-format law in both LOOP BOSS CORE and DIAMOND AI.
+- **CORE Child PR:** [#807 — Copy-Friendly Output Law](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/807), direct Parent / permanent ledger Mother #682.
+- **Branch/base:** `docs/loop-025-copy-friendly-output-law-20270101` → `main`.
+- **Owner idea:** default every ordinary response to a copy-ready block because mobile copying is difficult.
+- **DIAMOND KING idea:** standardize one primary plain-text copy block and phone-readable evidence reports, with explicit exceptions for code, writing artifacts and requested visual/interactive outputs.
+- **Changed paths:** `governance/docs/COPY-FRIENDLY-OUTPUT-LAW.md`, `OWNER-LAW.md`, `AGENTS.md`, and this `LOOP-STATE.md` checkpoint.
+- **Implementation head before this checkpoint:** `77f048000effc28a401f0756a221b470bd7c80e7`.
+- **PR state:** OPEN / DRAFT / UNMERGED; exact final head and exact-head CI must be read back after this checkpoint commit. Mother #682 remains OPEN / DRAFT / UNMERGED.
+- **Validation:** documentation structure/read-back pending; CI result NOT VERIFIED at this checkpoint.
+- **Boundary:** no direct `main` write, merge, release, deployment, publication, workflow dispatch, secret/settings change or runtime activation.
+- **Next:** read back the final PR head and changed paths, inspect exact-head checks, then append the evidence to Mother #682. Human Owner retains final review/merge authority for this Draft PR.
