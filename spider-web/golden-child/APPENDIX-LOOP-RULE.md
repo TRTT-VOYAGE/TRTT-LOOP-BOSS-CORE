@@ -391,3 +391,17 @@
 - **Data boundary:** `MASTER-REPO-INDEX.md` remains a placeholder; first live API sync NOT TESTED. No live repository count is claimed.
 - **Meta AI:** handover document prepared for Owner sharing; Meta AI audit NOT RECEIVED; ChatGPT has not directly contacted Meta AI.
 - **Evidence:** [PR #802](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/802); [PR #803](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/803); [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+
+
+## LOOP-024 — Independent indexer audit remediation
+
+- **Date:** 2027-01-01
+- **Title:** Remediate Meta AI's independent audit findings for the Master Original Repository Indexer.
+- **PR:** [CORE #806 — LOOP-024 audit remediation](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/806) · [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682)
+- **Status:** OPEN / DRAFT — Owner review required; no merge.
+- **Files changed:** `scripts/update_repo_index.py`; `operations/tests/test_repo_index.py`; `tests/test_repo_index.py`; `docs/operations/LOOP-024-AUDIT-REMEDIATION.md`; `docs/operations/LOOP-024-INDEPENDENT-AUDIT-EVIDENCE.md`; this Appendix.
+- **Checks on source/test commit `910165a3e6b9f0ad9d8922a60294ea1dbd7f1396`:** focused indexer suite 15/15 PASS; bounded regression suite 654 tests PASS (1 skipped); docs build PASS. Final PR-head checks after documentation additions: PENDING / require read-back. The initial failing escaping assertion was repaired and rerun successfully.
+- **Evidence:** [focused test log](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/53178856249/job/164677707569); [regression log](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/53178856196/job/164677707259); [remediation record](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/fix/loop-024-indexer-audit-remediation-20270101/docs/operations/LOOP-024-AUDIT-REMEDIATION.md).
+- **Screenshot evidence:** NONE.
+- **Owner decision:** PENDING. PR remains Draft under the current Mother #682 operating contract.
+- **Live boundary:** first API sync NOT TESTED; no live repository count claimed; `MASTER-REPO-INDEX.md` placeholder retained; no workflow dispatch, deployment, release, publication or runtime activation.
