@@ -1,0 +1,60 @@
+name: Auto-Update Master Original Repository Index
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: master-original-repository-index
+  cancel-in-progress: false
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate the original-repository index
+        run: python scripts/update_repo_index.py
+
+      - name: Commit the index on a feature branch and open a Draft PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        shell: bash
+        run: |
+          git add -- MASTER-REPO-INDEX.md
+          if git diff --cached --quiet; then
+            echo "Repository inventory is unchanged; no commit or PR is needed."
+            exit 0
+          fi
+
+          branch="automation/master-repo-index-${GITHUB_RUN_ID}"
+          git switch --create "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh master original repository index"
+          git push --set-upstream origin "$branch"
+
+          gh pr create \
+            --draft \
+            --repo "$GITHUB_REPOSITORY" \
+            --base main \
+            --head "$branch" \
+            --title "chore: refresh master original repository index" \
+            --body "Automated, reviewable snapshot of TRTT-VOYAGE-owned non-fork repositories. The index is generated from every page of the GitHub REST API. This workflow opens a Draft PR instead of writing directly to main. Mother #682 remains untouched."
