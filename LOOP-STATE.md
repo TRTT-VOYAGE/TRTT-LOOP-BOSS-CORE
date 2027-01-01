@@ -1099,3 +1099,16 @@ This Child PR changes **only LOOP-STATE.md**. Direct Parent: Mother PR #682. Mot
 - **Next action:** provide the handover document to Meta AI for independent audit. After the first scheduled/manual sync is executed by an authorized operator, inspect its generated Draft PR and live data before declaring the inventory synchronized.
 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+
+
+## LOOP-024 — Independent audit remediation checkpoint (2027-01-01)
+
+- **Audit disposition:** Meta AI re-run = CONDITIONAL FAIL / NOT READY FOR LIVE SYNC PASS. Four accepted defects were addressed in non-Mother PR #806: Markdown/HTML escaping and canonical link validation; strict API response/record validation; bounded retry/backoff (3 attempts, maximum 8 seconds); temporary-file + fsync + atomic replace.
+- **PR:** [#806 — LOOP-024 audit remediation](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/806), branch `fix/loop-024-indexer-audit-remediation-20270101`, base `main`, OPEN / DRAFT / UNMERGED.
+- **Changed paths:** `scripts/update_repo_index.py`; `operations/tests/test_repo_index.py`; `tests/test_repo_index.py`; `docs/operations/LOOP-024-AUDIT-REMEDIATION.md`; `docs/operations/LOOP-024-INDEPENDENT-AUDIT-EVIDENCE.md`; `spider-web/golden-child/APPENDIX-LOOP-RULE.md`; this `LOOP-STATE.md` checkpoint.
+- **Source/test verification:** commit `910165a3e6b9f0ad9d8922a60294ea1dbd7f1396`; focused indexer suite **15/15 PASS** ([job](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/53178856249/job/164677707569)); bounded regression suite **654 PASS, 1 suite-level skip, return code 0** ([job](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/53178856196/job/164677707259)); documentation build **SUCCESS** ([job](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/53178856204/job/164677707513)).
+- **Repair history:** the first CI run caught one incorrect literal-backtick assertion; the escaping code and test were corrected, and the 15 focused tests plus 654-test regression suite then passed. No failure was hidden.
+- **Final exact-head gate:** the evidence/Appendix/LOOP-STATE documentation commits were added after source/test commit `910165a3e6b9f0ad9d8922a60294ea1dbd7f1396`; final PR head checks must be read back separately before implementation acceptance.
+- **Live boundary:** first API sync NOT TESTED; live repository count NOT CLAIMED / NOT VERIFIED; `MASTER-REPO-INDEX.md` placeholder retained; private-repository indexing OUT OF SCOPE; no workflow dispatch, deployment, release, publication or runtime activation.
+- **Mother:** [#682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682) remains OPEN / DRAFT / UNMERGED and Owner-only; no state/head mutation. No merge is performed for #806 under the current Mother operating contract.
+- **Next:** re-fetch PR #806 final head, full diff, exact-head check-runs and job logs; retain Draft pending Owner review.
