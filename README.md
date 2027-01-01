@@ -954,5 +954,5 @@ The live [Master Original Repository Index](MASTER-REPO-INDEX.md) is generated f
 
 Implementation and evidence: [Master Repository Index Automation](docs/operations/MASTER-REPO-INDEX-AUTOMATION.md).
 
-**Attribution:** Abu Taher (@TRTT-VOYAGE) — Sovereign Relay Architect & Merge Seal · Meta AI — Auditor · Gemini — Feature Planner · ChatGPT GPT-6 — Code Factory.
+**Attribution (as supplied by the Owner):** Abu Taher (@TRTT-VOYAGE) — Sovereign Relay Architect & Merge Seal · Meta AI — Auditor · Gemini — Feature Planner · ChatGPT GPT-6 — Code Factory.
 
