@@ -20,7 +20,7 @@ MAX_ATTEMPTS = 3
 BACKOFF_BASE_SECONDS = 1
 BACKOFF_MAX_SECONDS = 8
 RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
-MARKDOWN_SPECIAL_CHARS = re.compile(r"([\\*_{}\[\]()#+.!|>~-])")
+MARKDOWN_SPECIAL_CHARS = re.compile(r"([*_{}\[\]()#+.!|>~-])")
 
 
 class GitHubAPIError(RuntimeError):
@@ -151,8 +151,10 @@ def _markdown_text(value):
         value = "—"
     text = str(value).replace("\r", " ").replace("\n", " ")
     text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    text = text.replace(chr(92), chr(92) * 2)
+    text = MARKDOWN_SPECIAL_CHARS.sub(lambda match: chr(92) + match.group(1), text)
     text = text.replace(chr(96), chr(92) + chr(96))
-    return MARKDOWN_SPECIAL_CHARS.sub(lambda match: chr(92) + match.group(1), text).strip()
+    return text.strip()
 
 
 def _validated_repo_url(repository):
@@ -187,7 +189,7 @@ def build_markdown(repositories, synced_at):
         f"# 👑 {USERNAME} — Master Original Repository Index",
         "",
         "**Architect:** Abu Taher (@TRTT-VOYAGE)",
-        f"**Last Auto-Synced (UTC):** {_table_cell(synced_at)}",
+        f"**Last Auto-Synced (UTC):** {synced_at}",
         f"**Total Original Repositories:** {len(repositories)} (forks excluded)",
         "",
         "| # | Repository Name | Primary Language | Stars | Last Updated | Description |",
@@ -198,7 +200,8 @@ def build_markdown(repositories, synced_at):
         url = _validated_repo_url(repository)
         language = _table_cell(repository.get("language") or "Docs/Config")
         stars = _table_cell(repository.get("stargazers_count", 0))
-        updated = _table_cell((repository.get("updated_at") or "—")[:10])
+        updated_raw = (repository.get("updated_at") or "")[:10]
+        updated = updated_raw if re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated_raw) else "—"
         description = _table_cell(repository.get("description"))
         lines.append(
             f"| {number} | [{name}](<{url}>) | {language} | "
