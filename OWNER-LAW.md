@@ -19,6 +19,16 @@ Mother PR #682 is permanently OPEN / DRAFT / UNMERGED. Only the human Owner may 
 ## 3. Blocked work and Loop continuity
 A blocked task does not automatically stop every independent task. Record the precise blocker, preserve its lineage, and continue only with a separate task that independently passes its own repository, authorization, privacy, provenance, security and quality checks. Never bypass a gate or route around a blocker by relabelling the same blocked work.
 
+## 3A. External handover source unavailable — NOT VERIFIED continuity rule
+A designated external handover source (including the Owner's public Gist) may occasionally be unavailable through the authorized tools or access path.
+
+- If the source cannot be retrieved and read, record its status exactly as **NOT VERIFIED**. Do not claim that it was read, quote or summarize unseen content, infer its current state, or represent a retrieval attempt as successful.
+- **The source being NOT VERIFIED does not, by itself, block an otherwise authorized Loop cycle or independently eligible task.** Continue the bounded work when every other applicable Owner-scope, repository-instruction, security, privacy, provenance, licensing, permission, platform, review and quality gate passes.
+- This is a standing Owner authorization. **No separate per-cycle permission is required** merely to proceed while the external handover source remains NOT VERIFIED.
+- A task whose specific acceptance criteria or safety decision materially depends on the unavailable source remains **BLOCKED** until that source or an independently authorized equivalent is readable. Do not route around that task-specific dependency.
+- Keep the source status visible in the report as **NOT VERIFIED** for each affected cycle until successfully retrieved and read. Never make a claim about the source's unseen content or state.
+- If the source later becomes available, read it and reconcile any material conflict before continuing work that depends on it. This rule does not bypass any other mandatory gate or change GitHub platform controls.
+
 ## 4. Compounding PR growth and independent Hubs
 Compounding growth of meaningful, distinct Child PRs is a core project objective. A gate or audit blocking one Hub does not, by itself, stop independent work in another Hub. Record audit status, evidence and blockers in Mother #682. Open an independent PR first only when its own scope has no unresolved security, privacy, provenance or licensing risk and all applicable authorization, repository and mandatory promotion gates permit that work. Preserve Parent → Child → Mother lineage. No duplicate, empty, artificial or count-only PRs; required checks and evidence must not be deferred or bypassed to increase PR count.
 
