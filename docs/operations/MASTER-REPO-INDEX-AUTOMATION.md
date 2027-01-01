@@ -31,6 +31,6 @@
 
 ## Verification boundary
 
-- Unit regression tests cover pagination, fork exclusion, Markdown sanitization, and unchanged-inventory behavior.
+- Unit regression tests in `operations/tests/test_repo_index.py` cover pagination, fork exclusion, Markdown sanitization, and unchanged-inventory behavior. The existing regression workflow path was corrected to call its canonical `operations/scripts/regression_test_runner.py` runner; the former workflow command referenced a nonexistent root-level path.
 - The first live API snapshot and scheduled workflow execution remain **NOT TESTED** until the workflow runs on GitHub Actions after the implementation is merged.
 - This automation does not verify private repositories, historical repository contents, fork provenance/licensing, or runtime integrations.
