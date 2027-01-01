@@ -405,3 +405,18 @@
 - **Screenshot evidence:** NONE.
 - **Owner decision:** PENDING. PR remains Draft under the current Mother #682 operating contract.
 - **Live boundary:** first API sync NOT TESTED; no live repository count claimed; `MASTER-REPO-INDEX.md` placeholder retained; no workflow dispatch, deployment, release, publication or runtime activation.
+
+
+## Additional atomic-output acceptance detail
+
+The independent audit's wording requires validating the temporary output before replacement, not merely validating API input. The writer now opens the same-directory temporary file in read/write mode, writes and flushes the complete Markdown, fsyncs it, seeks back and compares the full read-back with the intended Markdown, and only then calls `os.replace`. A read-back mismatch raises an error, removes the temporary file and leaves the prior index untouched.
+
+A regression test deliberately returns corrupted temporary-file read-back and proves that `os.replace` is not called and the prior index remains intact.
+
+- Source commit: `0b9fe2a852ee51a5b7c29031a33d3eb4566436c8`
+- Focused test commit: `3ee7a502f41999a91d9171943ee88d3f4b24605a`
+- Mirrored root-suite commit: `71e0b7569568e3fe8eb287785bae8042582b1140`
+- Focused indexer test count: **16**; final PR-head rerun is pending.
+- Added HTTP 408 to the bounded transient-status retry set.
+
+The earlier 15-test / 654-test evidence remains a verified run on the earlier source/test commit only. It is not claimed as verification of this additional atomic-readback change.
