@@ -347,3 +347,47 @@
 - **Screenshot evidence:** NONE.
 - **Owner decision:** placement authorized; no merge, Ready conversion, deployment, release, publication, workflow dispatch, default-branch write or runtime activation.
 - **Evidence:** [CORE Child #798](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/798) · [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+
+
+---
+
+## LOOP 022 — Meta AI PNG Design Brief for DIAMOND KING Constitution
+
+- **Date:** 2026-12-29
+- **Title:** Prepare the exact Meta AI PNG design brief for the DIAMOND KING Permanent Constitution.
+- **PR:** [CORE Child #798](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/798) · permanent Mother [#682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+- **Status:** CLOSED / MERGED at `5e62d47021d903da440417760bb0054f494c4756`; final head `84db2c871a4b33b463136ee926e61d5848e03566`.
+- **Files changed by PR #798 (6):** `LOOP-STATE.md`; `README.md`; `assets/DIAMOND-KING-PERMANENT-CONSTITUTION-v1png.jpeg`; `docs/governance/DIAMOND-KING-CONSTITUTION-PNG-DESIGN-BRIEF.md`; `docs/governance/DIAMOND-KING-PERMANENT-CONSTITUTION-v1.md`; this Appendix.
+- **Checks:** 22 exact-head check runs — 19 SUCCESS, 3 SKIPPED, 0 FAILURE, 0 pending. SKIPPED is not PASS; the final Ready-state Truth/Rules/Syntax rerun succeeded.
+- **Screenshot evidence:** NONE.
+- **Owner decision:** Constitution placement and Meta AI design brief authorized. The brief is prepared for the Owner to share; no direct Meta AI contact or independent Meta audit is claimed.
+- **Evidence:** [PR #798](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/798); [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+
+## LOOP 023 — Constitution PNG placed in CORE README
+
+- **Date:** 2026-12-29
+- **Title:** Display the DIAMOND KING Permanent Constitution image in the CORE README.
+- **PR:** [CORE Child #798](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/798) · permanent Mother [#682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+- **Status:** CLOSED / MERGED at `5e62d47021d903da440417760bb0054f494c4756`; final head `84db2c871a4b33b463136ee926e61d5848e03566`.
+- **Files changed by PR #798 (6):** `LOOP-STATE.md`; `README.md`; `assets/DIAMOND-KING-PERMANENT-CONSTITUTION-v1png.jpeg`; `docs/governance/DIAMOND-KING-CONSTITUTION-PNG-DESIGN-BRIEF.md`; `docs/governance/DIAMOND-KING-PERMANENT-CONSTITUTION-v1.md`; this Appendix.
+- **Checks:** 22 exact-head check runs — 19 SUCCESS, 3 SKIPPED, 0 FAILURE, 0 pending. SKIPPED is not PASS.
+- **Screenshot evidence:** Constitution image asset exists in the merged repository; no separate screenshot evidence.
+- **Owner decision:** README image placement authorized. The image asset was copied byte-for-byte from a previously verified repository asset; no claim of newly generated artwork is made.
+- **Evidence:** [PR #798](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/798); [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+
+## LOOP 024 — Master Original Repository Indexer
+
+- **Date:** 2027-01-01
+- **Title:** Implement the automated Master Original Repository Indexer and repair the regression test runner.
+- **Implementation PR:** [CORE Child #802](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/802) · permanent Mother [#682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+- **Checkpoint PR:** [CORE Child #803](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/803).
+- **Status:** #802 CLOSED / MERGED at `525d5ac6a05a05319a52b58ecda5ea5ef0e3a402`; #803 CLOSED / MERGED at `936fbee4e289e20ecba00df5e981f581c14c3703`.
+- **Exact heads:** #802 `1474f1761133caaeab51608aa2148e74b037b071`; #803 `46e2b7152f3da774492b3ce1d63033e0f7028029`.
+- **Files changed by #802 (11):** `.github/workflows/regression-test-runner.yml`; `.github/workflows/update-index.yml`; `MASTER-REPO-INDEX.md`; `README.md`; `docs/operations/LOOP-024-META-AI-HANDOVER.md`; `docs/operations/MASTER-REPO-INDEX-AUTOMATION.md`; `operations/scripts/regression_test_runner.py`; `operations/tests/test_regression_test_runner.py`; `operations/tests/test_repo_index.py`; `scripts/update_repo_index.py`; `tests/test_repo_index.py`. #803 changed only `LOOP-STATE.md`.
+- **Checks:** #802 — 20 runs: 17 SUCCESS, 3 SKIPPED, 0 FAILURE, 0 pending. #803 — 11 runs: 8 SUCCESS, 3 SKIPPED, 0 FAILURE, 0 pending. SKIPPED is never counted as PASS.
+- **Tests:** 642 regression tests completed successfully with one suite-level skipped test; focused indexer tests 3/3 passed.
+- **Screenshot evidence:** NONE.
+- **Owner decision:** Implementation and eligible non-Mother merges authorized. No workflow dispatch, deployment, release, publication, secret/settings mutation or runtime activation.
+- **Data boundary:** `MASTER-REPO-INDEX.md` remains a placeholder; first live API sync NOT TESTED. No live repository count is claimed.
+- **Meta AI:** handover document prepared for Owner sharing; Meta AI audit NOT RECEIVED; ChatGPT has not directly contacted Meta AI.
+- **Evidence:** [PR #802](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/802); [PR #803](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/803); [Mother #682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
