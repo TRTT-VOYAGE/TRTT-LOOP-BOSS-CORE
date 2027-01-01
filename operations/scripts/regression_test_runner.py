@@ -38,7 +38,7 @@ def run_regression_suite(test_dir: Path, timeout: int = 300) -> dict:
     relative = resolved.relative_to(ROOT)
     command = [sys.executable, "-m", "unittest", "discover", "-s", str(relative), "-v"]
     env = os.environ.copy()
-    search_paths = [str(ROOT / "operations"), str(ROOT)]
+    search_paths = [str(ROOT / "operations"), str(ROOT / "engine" / "control-plane"), str(ROOT / "engine" / "src"), str(ROOT / "engine"), str(ROOT)]
     if env.get("PYTHONPATH"):
         search_paths.append(env["PYTHONPATH"])
     env["PYTHONPATH"] = os.pathsep.join(search_paths)
