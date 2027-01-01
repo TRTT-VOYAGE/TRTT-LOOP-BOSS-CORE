@@ -123,3 +123,18 @@ The remediation introduces escaped Markdown/HTML text and canonical validated Gi
 - The initial remediation run had one failed backtick assertion; the code/test were corrected and the successful test runs above are from the corrected source/test commit. The first failing run is retained as a repair-history fact, not hidden.
 
 These results apply to the source/test commit named above. Appendix and evidence-document updates were added afterward, so the final PR head must receive a fresh exact-head CI read-back before implementation acceptance is upgraded. Do not treat the source/test commit's green checks as final-head proof.
+
+
+## Additional atomic-output acceptance detail
+
+The independent audit's wording requires validating the temporary output before replacement, not merely validating API input. The writer now opens the same-directory temporary file in read/write mode, writes and flushes the complete Markdown, fsyncs it, seeks back and compares the full read-back with the intended Markdown, and only then calls `os.replace`. A read-back mismatch raises an error, removes the temporary file and leaves the prior index untouched.
+
+A regression test deliberately returns corrupted temporary-file read-back and proves that `os.replace` is not called and the prior index remains intact.
+
+- Source commit: `0b9fe2a852ee51a5b7c29031a33d3eb4566436c8`
+- Focused test commit: `3ee7a502f41999a91d9171943ee88d3f4b24605a`
+- Mirrored root-suite commit: `71e0b7569568e3fe8eb287785bae8042582b1140`
+- Focused indexer test count: **16**; final PR-head rerun is pending.
+- Added HTTP 408 to the bounded transient-status retry set.
+
+The earlier 15-test / 654-test evidence remains a verified run on the earlier source/test commit only. It is not claimed as verification of this additional atomic-readback change.
