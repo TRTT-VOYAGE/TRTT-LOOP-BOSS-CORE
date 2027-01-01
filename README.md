@@ -27,6 +27,12 @@
 </div>
 
 
+## LOOP-024 — Master Repository Indexer Handover
+
+[Meta AI audit handover — implementation, exact-head CI evidence, data boundaries and audit checklist](docs/operations/LOOP-024-META-AI-HANDOVER.md).
+
+---
+
 ## DIAMOND KING — Permanent Compounding Execution Constitution
 
 <div align="center">
