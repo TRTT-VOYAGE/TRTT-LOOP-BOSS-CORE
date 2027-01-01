@@ -73,3 +73,18 @@ Implementation PASS requires:
 The first test run on the earlier branch head exposed one incorrect test expectation around literal backticks. The assertion and escaping implementation were corrected, then the 15 focused tests and 654-test regression suite passed on the source/test commit above. The evidence-pack, Appendix and LOOP-STATE documentation commits that follow require their own final exact-head CI read-back; the earlier run is not substituted for that final check.
 
 The first live API sync remains **NOT TESTED**.
+
+
+## Additional atomic-output acceptance detail
+
+The independent audit's wording requires validating the temporary output before replacement, not merely validating API input. The writer now opens the same-directory temporary file in read/write mode, writes and flushes the complete Markdown, fsyncs it, seeks back and compares the full read-back with the intended Markdown, and only then calls `os.replace`. A read-back mismatch raises an error, removes the temporary file and leaves the prior index untouched.
+
+A regression test deliberately returns corrupted temporary-file read-back and proves that `os.replace` is not called and the prior index remains intact.
+
+- Source commit: `0b9fe2a852ee51a5b7c29031a33d3eb4566436c8`
+- Focused test commit: `3ee7a502f41999a91d9171943ee88d3f4b24605a`
+- Mirrored root-suite commit: `71e0b7569568e3fe8eb287785bae8042582b1140`
+- Focused indexer test count: **16**; final PR-head rerun is pending.
+- Added HTTP 408 to the bounded transient-status retry set.
+
+The earlier 15-test / 654-test evidence remains a verified run on the earlier source/test commit only. It is not claimed as verification of this additional atomic-readback change.
